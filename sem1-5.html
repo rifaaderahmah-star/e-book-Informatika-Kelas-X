@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 5: Pengenalan Microsoft Word — Informatika Kelas X</title>
+<style>
+  :root{--primary:#0d9488;--primary-dark:#0f766e;--accent:#f59e0b;--dark:#0f172a;--gray:#475569;--light:#f8fafc;--border:#e2e8f0;--green:#16a34a;--red:#dc2626}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--dark);background:var(--light);line-height:1.7}
+  a{text-decoration:none}
+  .container{max-width:960px;margin:0 auto;padding:0 20px}
+
+  nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);color:#fff}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:960px;margin:0 auto;flex-wrap:wrap;gap:10px}
+  .nav-brand{font-weight:700;color:var(--accent)}
+  .nav-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .nav-links a{color:#cbd5e1;font-size:.9rem;transition:.2s}
+  .nav-links a:hover{color:#fff}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-accent{background:var(--accent);color:var(--dark)}
+  .btn-accent:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .btn-outline{border:2px solid var(--primary);color:var(--primary);background:#fff}
+  .btn-outline:hover{background:var(--primary);color:#fff}
+  .btn-dark{background:var(--dark);color:#fff}
+  .btn-dark:hover{background:#1e293b}
+  .nav-links .btn{padding:7px 16px;font-size:.82rem}
+
+  .hero{background:linear-gradient(135deg,var(--dark) 0%,#1e3a5f 60%,var(--primary-dark) 100%);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:var(--accent);color:var(--dark);font-weight:700;font-size:.8rem;padding:5px 16px;border-radius:20px;margin-bottom:16px;letter-spacing:.5px}
+  .hero h1{font-size:2.4rem;margin-bottom:12px}
+  .hero p{color:#cbd5e1;max-width:720px;margin:0 auto 26px;font-size:1.05rem}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  section.content{padding:50px 0}
+  h2.sec{font-size:1.7rem;color:var(--primary-dark);margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid var(--accent)}
+  h3{font-size:1.25rem;color:var(--dark);margin:28px 0 12px}
+  h4{font-size:1.05rem;color:var(--primary-dark);margin:22px 0 10px}
+  p{margin-bottom:14px;color:#334155}
+  ul,ol{margin:0 0 16px 26px;color:#334155}
+  li{margin-bottom:8px}
+
+  .box{border-radius:14px;padding:24px 26px;margin:26px 0;border-left:6px solid var(--primary);background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .box h4{margin-top:0}
+  .box.konsep{border-color:var(--accent);background:#fffbeb}
+  .box.kasus{border-color:#6366f1;background:#eef2ff}
+  .box.refleksi{border-color:#a855f7;background:#faf5ff}
+  .box.tips{border-color:var(--green);background:#f0fdf4}
+  .box.waspada{border-color:var(--red);background:#fef2f2}
+  .box.dalil{border-color:var(--primary-dark);background:#f0fdfa}
+  .box.dalil .arab{font-size:1.5rem;text-align:right;direction:rtl;font-family:'Traditional Arabic','Scheherazade',serif;line-height:2.2;color:var(--dark);margin:10px 0;background:#fff;padding:14px 18px;border-radius:10px;border:1px solid var(--border)}
+  .box.dalil .tr{font-style:italic;color:var(--gray)}
+
+  .video-card{background:var(--dark);color:#fff;border-radius:14px;padding:26px;margin:26px 0;text-align:center}
+  .video-card h4{color:var(--accent);margin:0 0 8px}
+  .video-card p{color:#cbd5e1;font-size:.9rem}
+  .video-card a{color:#fff;font-weight:700;border-bottom:2px solid var(--accent)}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06);font-size:.92rem}
+  th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left}
+  td{padding:11px 14px;border-bottom:1px solid var(--border);color:#334155;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#f8fafc}
+
+  .nav-bottom{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:20px 0 50px}
+
+  /* ===== UJI FORMATIF ===== */
+  .ujian{background:linear-gradient(180deg,#f0fdfa,#fff);border-top:4px solid var(--primary);padding:50px 0 70px}
+  .ujian-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .ujian-head{text-align:center;margin-bottom:8px}
+  .ujian-head h2{color:var(--primary-dark);font-size:1.5rem}
+  .ujian-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .ujian-tabs span{background:var(--dark);color:#fff;font-size:.8rem;font-weight:600;padding:7px 16px;border-radius:20px}
+  .ujian-note{text-align:center;font-size:.85rem;color:var(--red);font-weight:600;margin-bottom:20px}
+  fieldset{border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:26px}
+  legend{font-weight:700;color:var(--primary-dark);padding:0 10px;font-size:1.05rem}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px;color:var(--dark)}
+  .field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:.93rem;background:#fff}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .q{border:1px solid var(--border);border-radius:11px;padding:16px 18px;margin-bottom:14px;background:#fcfcfd}
+  .q p{font-weight:600;margin-bottom:10px;color:var(--dark)}
+  .q .opt{display:block;margin-bottom:7px;cursor:pointer;font-size:.92rem;color:#334155}
+  .q .opt input{width:auto;margin-right:8px;accent-color:var(--primary)}
+  .q textarea{min-height:90px}
+  .peringatan{display:none;background:#fef2f2;border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:14px 18px;margin-bottom:20px;font-weight:600;font-size:.9rem}
+  .hasil{display:none;background:var(--dark);color:#fff;border-radius:14px;padding:26px;text-align:center;margin:26px 0}
+  .hasil .num{font-size:3rem;font-weight:800;color:var(--accent)}
+  .hasil .detail{color:#cbd5e1;margin-top:6px}
+  .hasil .status{margin-top:12px;font-size:.9rem;color:#86efac}
+  .aksi{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .info-guru{margin-top:22px;background:#fffbeb;border:1px dashed var(--accent);border-radius:10px;padding:14px 18px;font-size:.85rem;color:var(--gray);text-align:center}
+
+  footer{background:var(--dark);color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem}
+  footer a{color:var(--accent)}
+
+  @media(max-width:700px){.hero h1{font-size:1.7rem}.grid2{grid-template-columns:1fr}}
+  @media print{nav,.hero-btns,.aksi,.video-card a,.peringatan{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body id="top">
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">INFORMATIKA KELAS X</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+      <a href="respon-pembaca.html" target="_blank" rel="noopener" class="btn btn-accent">💬 Respon Pembaca</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="container">
+    <span class="badge">📗 BAB 1 • SEMESTER 1 • PERTEMUAN 5</span>
+    <h1>Pengenalan Microsoft Word</h1>
+    <p>Memahami antarmuka, komponen jendela, ribbon, serta alur membuat, menyimpan, dan membuka dokumen sebagai fondasi pengolahan kata profesional</p>
+    <div class="hero-btns">
+      <a href="sem1-4.html" class="btn btn-outline" style="border-color:#fff;color:#fff">← Pertemuan 4</a>
+      <a href="#sub1" class="btn btn-accent">Mulai Membaca</a>
+      <a href="sem1-6.html" class="btn btn-primary">Pertemuan Berikutnya →</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ISI MATERI ================= -->
+<section class="content">
+  <div class="container">
+
+    <h2 class="sec">Pendahuluan</h2>
+    <p>Pada pertemuan keempat, kita telah menguasai <em>keterampilan mengetik 10 jari</em> — sebuah "senjata" yang belum lengkap tanpa medan perangnya. Pertemuan kelima ini memperkenalkan medan tersebut: <strong>Microsoft Word</strong>, aplikasi pengolahan kata (word processing) paling banyak digunakan di dunia kerja, pendidikan, dan birokrasi Indonesia.</p>
+    <p>Microsoft Word adalah program aplikasi yang digunakan untuk <strong>menulis, menyunting, memformat, menyimpan, dan mencetak dokumen teks</strong>. Sejak diluncurkan pertama kali pada tahun 1983, Word telah berevolusi dari program sederhana untuk MS-DOS menjadi aplikasi modern berbasis cloud dengan kecerdasan buatan (Copilot). Namun, esensinya tetap sama: mengubah pikiran yang abstrak menjadi dokumen tertulis yang rapi dan terstruktur.</p>
+    <p>Bagi santri dan pelajar, kemampuan mengoperasikan Word bukan sekadar keterampilan teknis. Ia adalah alat untuk <strong>mencatat ilmu, menyusun makalah, membuat surat resmi, mendokumentasikan kegiatan pesantren, hingga menulis karya dakwah digital</strong>. Allah SWT bahkan bersumpah demi pena dalam Al-Qur'an — sebuah isyarat agung tentang kemuliaan aktivitas menulis:</p>
+
+    <div class="box dalil">
+      <h4>🕌 Dalil Pembuka: Sumpah Allah demi Pena</h4>
+      <div class="arab">نۤ ۚ وَالْقَلَمِ وَمَا يَسْطُرُونَ</div>
+      <p class="tr">"Nun. Demi kalam (pena) dan apa yang mereka tulis." — (QS. Al-Qalam [68]: 1)</p>
+      <p>Allah bersumpah dengan <strong>pena</strong> — alat untuk menulis ilmu, mencatat amal, dan menyebarkan kebaikan. Microsoft Word adalah "pena" modern. Dengan memahaminya, kita menghidupkan tradisi menulis yang dimuliakan Islam: mencatat ilmu, menulis dakwah, dan meninggalkan jejak kebaikan yang bermanfaat.</p>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Mengenal Antarmuka Microsoft Word</h4>
+      <p>Tour singkat seluruh bagian jendela Word: title bar, ribbon, ruler, status bar, dan backstage view.</p>
+      <a href="https://www.youtube.com/results?search_query=pengenalan+antarmuka+microsoft+word+pemula" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <div class="box konsep">
+      <h4>🔑 Konsep Kunci</h4>
+      <p><strong>Word Processing:</strong> Aplikasi untuk membuat, menyunting, memformat, menyimpan, dan mencetak dokumen teks.</p>
+      <p><strong>Ribbon:</strong> Kumpulan tombol perintah yang dikelompokkan dalam tab-tab (Home, Insert, Design, Layout, References, Mailings, Review, View).</p>
+      <p><strong>Backstage View:</strong> Menu File berisi perintah level dokumen: New, Open, Save, Save As, Print, Share, Export, Options.</p>
+      <p><strong>.docx:</strong> Ekstensi file default Word (format XML) sejak Word 2007.</p>
+    </div>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 1: "Makalah Hilang karena Listrik Padam"</h4>
+      <p>Seorang santri bernama Zaid mengetik makalah 8 halaman untuk tugas Bahasa Arab. Ia mengetik selama dua jam tanpa pernah menekan Ctrl+S. Saat listrik padam mendadak, seluruh dokumen hilang karena belum pernah disimpan. Zaid harus menulis ulang dari nol dan kehilangan satu hari kerja. Sejak itu, ia menjadikan <strong>Ctrl+S sebagai refleks</strong> — menyimpan setiap selesai satu paragraf.</p>
+      <p><strong>Pembelajaran:</strong> Menyimpan dokumen bukan perintah opsional, melainkan kebiasaan wajib. Word menyediakan AutoRecover (default tiap 10 menit), tetapi ia bukan jaminan — Ctrl+S adalah jaminan.</p>
+    </div>
+
+    <div class="box refleksi">
+      <h4>💭 Refleksi untuk Peserta Didik &amp; Guru</h4>
+      <p>Guru dapat memulai praktik dengan tugas nyata: <em>"Ketik ulang satu paragraf kitab atau jadwal kegiatan asrama di Word, lalu simpan dengan format nama file: Sem1-5_Nama.docx."</em> Kebiasaan menamai file secara disiplin sejak pertemuan pertama akan menyelamatkan ribuan dokumen di masa depan.</p>
+    </div>
+
+    <!-- ============ 5.1 ============ -->
+    <h2 class="sec" id="sub1">5.1 Landasan Teoretis dan Sejarah Singkat Microsoft Word</h2>
+
+    <h3>5.1.1 Definisi Word Processing</h3>
+    <p><strong>Word processing</strong> (pengolahan kata) adalah penggunaan program komputer untuk membuat, menyunting, memformat, menyimpan, dan mencetak dokumen berbasis teks. Microsoft Word adalah aplikasi word processing yang dikembangkan Microsoft dan menjadi bagian dari paket <strong>Microsoft Office</strong> (kini Microsoft 365). Word menjadi standar de facto penulisan dokumen di sekolah, kampus, kantor, dan pemerintahan.</p>
+
+    <h3>5.1.2 Sejarah Singkat Word</h3>
+    <table>
+      <tr><th>Tahun</th><th>Versi</th><th>Peristiwa Penting</th></tr>
+      <tr><td>1983</td><td>Word 1.0 (MS-DOS)</td><td>Peluncuran pertama, bersaing dengan WordStar</td></tr>
+      <tr><td>1985</td><td>Word for Macintosh</td><td>Antarmuka grafis, salah satu aplikasi pertama berbasis GUI</td></tr>
+      <tr><td>1989</td><td>Word for Windows</td><td>Langkah awal dominasi di platform Windows</td></tr>
+      <tr><td>1995</td><td>Word 95 (Office 95)</td><td>Dimulai era Microsoft Office sebagai satu paket</td></tr>
+      <tr><td>2007</td><td>Word 2007</td><td>Revolusi <strong>Ribbon</strong> &amp; format file <strong>.docx</strong></td></tr>
+      <tr><td>2013</td><td>Word 2013</td><td>Dukungan layar sentuh &amp; integrasi cloud</td></tr>
+      <tr><td>2020–sekarang</td><td>Microsoft 365</td><td>Langganan cloud, kolaborasi real-time, AI (Copilot)</td></tr>
+    </table>
+
+    <h3>5.1.3 Perbandingan Word dengan Aplikasi Sejenis</h3>
+    <table>
+      <tr><th>Aspek</th><th>Microsoft Word</th><th>Google Docs</th><th>LibreOffice Writer</th><th>Notepad</th></tr>
+      <tr><td>Platform</td><td>Windows, Mac, Web, Mobile</td><td>Web (butuh internet)</td><td>Windows, Mac, Linux</td><td>Windows</td></tr>
+      <tr><td>Kerja Offline</td><td>Ya (penuh)</td><td>Terbatas</td><td>Ya (penuh)</td><td>Ya</td></tr>
+      <tr><td>Fitur Format</td><td>Lengkap &amp; profesional</td><td>Baik</td><td>Baik</td><td>Tidak ada</td></tr>
+      <tr><td>Kolaborasi</td><td>Ya (Microsoft 365)</td><td>Real-time, sangat kuat</td><td>Terbatas</td><td>Tidak ada</td></tr>
+      <tr><td>Biaya</td><td>Berbayar / langganan</td><td>Gratis</td><td>Gratis (open source)</td><td>Bawaan OS</td></tr>
+    </table>
+    <p>Word dipilih sebagai materi utama buku ini karena <strong>standar industri</strong> — sebagian besar kantor, sekolah, dan instansi di Indonesia menggunakan format Word. Namun, alternatif gratis seperti LibreOffice Writer sangat layak dipelajari sebagai latihan.</p>
+
+    <!-- ============ 5.2 ============ -->
+    <h2 class="sec" id="sub2">5.2 Antarmuka Microsoft Word</h2>
+    <p>Memahami antarmuka (interface) adalah langkah pertama sebelum bekerja. Antarmuka Word dirancang dengan prinsip <strong>ribbon</strong>: perintah dikelompokkan berdasarkan konteks, bukan menu bertingkat seperti aplikasi lama.</p>
+
+    <h3>5.2.1 Komponen Jendela Word</h3>
+    <table>
+      <tr><th>Komponen</th><th>Letak</th><th>Fungsi</th></tr>
+      <tr><td>Title Bar</td><td>Atas</td><td>Menampilkan nama file &amp; nama aplikasi</td></tr>
+      <tr><td>Quick Access Toolbar</td><td>Atas kiri</td><td>Perintah cepat yang sering dipakai (Save, Undo, Redo)</td></tr>
+      <tr><td>Ribbon</td><td>Atas</td><td>Kumpulan tombol perintah dalam tab-tab</td></tr>
+      <tr><td>Tab Ribbon</td><td>Atas</td><td>Home, Insert, Design, Layout, References, Mailings, Review, View</td></tr>
+      <tr><td>Dialog Launcher</td><td>Pojok grup ribbon</td><td>Membuka jendela pengaturan lanjutan</td></tr>
+      <tr><td>Ruler</td><td>Atas &amp; kiri area kerja</td><td>Mengatur indentasi, tab stop, dan batas margin</td></tr>
+      <tr><td>Document Area</td><td>Tengah</td><td>Kanvas tempat mengetik (halaman)</td></tr>
+      <tr><td>Cursor / Insertion Point</td><td>Area kerja</td><td>Garis berkedip penanda posisi ketik</td></tr>
+      <tr><td>Status Bar</td><td>Bawah</td><td>Halaman, jumlah kata, bahasa, indikator mode</td></tr>
+      <tr><td>View Buttons</td><td>Bawah kanan</td><td>Mode tampilan: Print Layout, Web, Read</td></tr>
+      <tr><td>Zoom Slider</td><td>Bawah kanan</td><td>Memperbesar/memperkecil tampilan halaman</td></tr>
+      <tr><td>Scroll Bar</td><td>Kanan &amp; bawah</td><td>Gulir dokumen</td></tr>
+    </table>
+
+    <h3>5.2.2 Fungsi Tab Ribbon Utama</h3>
+    <table>
+      <tr><th>Tab</th><th>Fungsi Utama</th><th>Contoh Perintah</th></tr>
+      <tr><td><strong>Home</strong></td><td>Format teks &amp; paragraf dasar</td><td>Font, Bold, warna, alignment, bullet, styles</td></tr>
+      <tr><td><strong>Insert</strong></td><td>Menyisipkan objek</td><td>Tabel, gambar, header/footer, nomor halaman, simbol</td></tr>
+      <tr><td><strong>Design</strong></td><td>Tema dokumen</td><td>Themes, colors, watermark, page border</td></tr>
+      <tr><td><strong>Layout</strong></td><td>Atur halaman</td><td>Margin, orientation, size, columns, spacing</td></tr>
+      <tr><td><strong>References</strong></td><td>Sumber &amp; daftar isi</td><td>TOC, footnote, citation, caption</td></tr>
+      <tr><td><strong>Mailings</strong></td><td>Surat massal</td><td>Mail merge, envelope, label</td></tr>
+      <tr><td><strong>Review</strong></td><td>Penyuntingan &amp; koreksi</td><td>Spelling, word count, track changes, comment</td></tr>
+      <tr><td><strong>View</strong></td><td>Tampilan kerja</td><td>Zoom, ruler, gridlines, split, macro</td></tr>
+    </table>
+    <p>Tab-tab ini akan kita dalami satu per satu pada <strong>Pertemuan 6 (File &amp; Home)</strong>, <strong>Pertemuan 7 (Insert, Design, Layout)</strong>, dan <strong>Pertemuan 8 (References, Mailings, View)</strong>.</p>
+
+    <h3>5.2.3 Backstage View (Tab File)</h3>
+    <p>Tab <strong>File</strong> membuka Backstage View — pusat perintah level dokumen: <em>New, Open, Save, Save As, Print, Share, Export, Close, Account, Options</em>. Ini berbeda dengan ribbon yang berisi perintah level konten.</p>
+
+    <!-- ============ 5.3 ============ -->
+    <h2 class="sec" id="sub3">5.3 Bekerja dengan Dokumen</h2>
+
+    <h3>5.3.1 Membuat Dokumen Baru</h3>
+    <ol>
+      <li>Klik <strong>File → New</strong> atau tekan <strong>Ctrl+N</strong>.</li>
+      <li>Pilih <strong>Blank Document</strong> atau template (resume, laporan, brosur).</li>
+      <li>Area kerja kosong siap diketik.</li>
+    </ol>
+
+    <h3>5.3.2 Mengetik dan Menyunting</h3>
+    <ul>
+      <li><strong>Mode Insert vs Overtype:</strong> default Insert (menyisipkan); Overtype (menimpa) diaktifkan lewat Options.</li>
+      <li><strong>Seleksi teks:</strong> klik-tarik, <em>double-click</em> (satu kata), <em>triple-click</em> (satu paragraf), <strong>Ctrl+A</strong> (semua).</li>
+      <li><strong>Cut/Copy/Paste:</strong> Ctrl+X / Ctrl+C / Ctrl+V.</li>
+      <li><strong>Find &amp; Replace:</strong> Ctrl+F (cari), Ctrl+H (ganti otomatis).</li>
+      <li><strong>Undo/Redo:</strong> Ctrl+Z membatalkan, Ctrl+Y mengulang.</li>
+    </ul>
+
+    <h3>5.3.3 Menyimpan Dokumen</h3>
+    <table>
+      <tr><th>Perintah</th><th>Shortcut</th><th>Perilaku</th><th>Kapan Digunakan</th></tr>
+      <tr><td><strong>Save</strong></td><td>Ctrl+S</td><td>Menimpa file yang sudah ada; jika belum pernah disimpan, berperilaku seperti Save As</td><td>Setiap beberapa menit — jadikan refleks</td></tr>
+      <tr><td><strong>Save As</strong></td><td>F12</td><td>Menyimpan salinan dengan nama/lokasi/format baru</td><td>Revisi, versi berbeda, ubah format</td></tr>
+      <tr><td><strong>AutoSave</strong></td><td>—</td><td>Simpan otomatis terus-menerus <em>hanya</em> jika file di OneDrive/SharePoint</td><td>Kolaborasi cloud</td></tr>
+      <tr><td><strong>AutoRecover</strong></td><td>—</td><td>Simpan cadangan lokal tiap 10 menit (default) untuk pemulihan saat crash</td><td>Jaring pengaman, bukan pengganti Save</td></tr>
+    </table>
+
+    <h3>5.3.4 Jenis File Word</h3>
+    <table>
+      <tr><th>Ekstensi</th><th>Bentuk</th><th>Kelebihan</th><th>Kekurangan</th></tr>
+      <tr><td><strong>.docx</strong></td><td>XML (2007+)</td><td>Ringan, default, kompatibel modern</td><td>Tidak bisa dibuka Word 97–2003 tanpa mode compat</td></tr>
+      <tr><td><strong>.doc</strong></td><td>Binary (97–2003)</td><td>Terbuka di Word lama</td><td>File lebih besar, fitur terbatas</td></tr>
+      <tr><td><strong>.pdf</strong></td><td>Fixed layout</td><td>Format terkunci, universal, aman untuk kirim</td><td>Sulit disunting</td></tr>
+      <tr><td><strong>.txt</strong></td><td>Teks polos</td><td>Ringan, terbuka di semua sistem</td><td>Tanpa format, gambar, tabel</td></tr>
+      <tr><td><strong>.dotx</strong></td><td>Template</td><td>Format siap pakai berulang</td><td>Bukan dokumen kerja langsung</td></tr>
+    </table>
+
+    <h3>5.3.5 Membuka Dokumen</h3>
+    <p>Gunakan <strong>File → Open</strong> (Ctrl+O), pilih dari daftar <em>Recent</em>, <em>This Device</em>, atau <em>OneDrive</em>. Word juga dapat dibuka langsung dari File Explorer dengan <em>double-click</em> file .docx.</p>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 2: "File Hilang di Mana?"</h4>
+      <p>Ustadzah meminta tugas dikumpulkan dengan nama file "Tugas_Nama.docx". Seorang siswa menyimpannya tanpa mengganti nama default ("Document1.docx") di folder Downloads, lalu mengirim file yang salah. Saat dicari di komputernya, ada 12 file "Document1.docx" dari berbagai tugas. Ia kebingungan dan telat mengumpulkan.</p>
+      <p><strong>Pembelajaran:</strong> Disiplin menamai file dan menentukan folder tujuan adalah bagian dari literasi digital. Kebiasaan "Save As → nama jelas → folder jelas" mencegah kekacauan arsip.</p>
+    </div>
+
+    <!-- ============ 5.4 ============ -->
+    <h2 class="sec" id="sub4">5.4 Pengaturan Dokumen Dasar</h2>
+
+    <h3>5.4.1 Page Setup Dasar</h3>
+    <ul>
+      <li><strong>Margin:</strong> batas area teks dari tepi kertas (default Normal: 2,54 cm semua sisi). Skripsi/laporan sering memakai margin kiri 4 cm.</li>
+      <li><strong>Orientation:</strong> Portrait (vertikal) atau Landscape (horizontal).</li>
+      <li><strong>Size:</strong> A4 (standar Indonesia, 21 × 29,7 cm) atau Letter (21,6 × 27,9 cm).</li>
+      <li>Pengaturan lengkap (columns, indent, spacing) dibahas pada <strong>Pertemuan 7 (Layout)</strong>.</li>
+    </ul>
+
+    <h3>5.4.2 Mode Tampilan (View)</h3>
+    <table>
+      <tr><th>Mode</th><th>Kegunaan</th></tr>
+      <tr><td>Print Layout</td><td>Tampilan sesuai hasil cetak — mode default</td></tr>
+      <tr><td>Web Layout</td><td>Pratinjau tampilan halaman web</td></tr>
+      <tr><td>Read Mode</td><td>Membaca nyaman, layar penuh</td></tr>
+      <tr><td>Outline</td><td>Menyusun kerangka/struktur dokumen</td></tr>
+      <tr><td>Draft</td><td>Mengetik cepat, hemat resource</td></tr>
+    </table>
+
+    <h3>5.4.3 Shortcut Keyboard Wajib</h3>
+    <table>
+      <tr><th>Shortcut</th><th>Fungsi</th><th>Shortcut</th><th>Fungsi</th></tr>
+      <tr><td>Ctrl+N</td><td>Dokumen baru</td><td>Ctrl+B</td><td>Bold</td></tr>
+      <tr><td>Ctrl+O</td><td>Buka file</td><td>Ctrl+I</td><td>Italic</td></tr>
+      <tr><td>Ctrl+S</td><td>Simpan</td><td>Ctrl+U</td><td>Underline</td></tr>
+      <tr><td>Ctrl+P</td><td>Cetak</td><td>Ctrl+A</td><td>Pilih semua</td></tr>
+      <tr><td>Ctrl+Z / Y</td><td>Undo / Redo</td><td>Ctrl+Home/End</td><td>Ke awal / akhir dokumen</td></tr>
+      <tr><td>Ctrl+X / C / V</td><td>Cut / Copy / Paste</td><td>Ctrl+F / H</td><td>Find / Replace</td></tr>
+    </table>
+
+    <!-- ============ 5.5 ============ -->
+    <h2 class="sec" id="sub5">5.5 Praktik: Membuat Dokumen Sederhana</h2>
+    <p><strong>Tugas praktik:</strong> Buat surat izin tidak masuk sekolah.</p>
+    <ol>
+      <li>Buka Word → Ctrl+N (Blank Document).</li>
+      <li>Atur Layout → Size: A4; Margin: Normal.</li>
+      <li>Ketik isi surat dengan mengetik 10 jari (tanpa melihat keyboard).</li>
+      <li>Format: judul <em>bold</em> &amp; center (Ctrl+B, Ctrl+E).</li>
+      <li>Cek ejaan: Review → Spelling &amp; Grammar (F7).</li>
+      <li>Simpan: F12 → nama <code>Sem1-5_Nama.docx</code> → folder "Tugas Informatika".</li>
+      <li>Export PDF: File → Save As → PDF (untuk pengumpulan).</li>
+    </ol>
+
+    <div class="box waspada">
+      <h4>⚠️ Miskonsepsi yang Sering Terjadi</h4>
+      <ul>
+        <li>"Word satu-satunya aplikasi mengetik" — ada Google Docs, LibreOffice, Pages.</li>
+        <li>"Ctrl+S sekali sudah cukup" — simpan berkala; listrik/server bisa bermasalah.</li>
+        <li>"AutoSave aktif untuk semua file" — AutoSave hanya untuk file di OneDrive/SharePoint.</li>
+        <li>"File .docx bisa dibuka di semua komputer" — butuh Word/Word Viewer/aplikasi kompatibel.</li>
+        <li>"Format akan sama di semua komputer" — font yang tidak terpasang bisa berubah tampilan.</li>
+      </ul>
+    </div>
+
+    <div class="box tips">
+      <h4>💡 Tips Praktis</h4>
+      <ul>
+        <li>Tekan <strong>Ctrl+S setiap 5 menit</strong> dan setiap selesai satu bagian.</li>
+        <li>Gunakan pola nama file: <code>Kode-Nama.docx</code> agar arsip rapi.</li>
+        <li>Manfaatkan <strong>template</strong> Word untuk laporan &amp; surat resmi.</li>
+        <li>Hafalkan 10 shortcut wajib di atas — mereka menghemat waktu berjam-jam.</li>
+        <li>Sebelum mengumpulkan, <strong>export ke PDF</strong> agar format terkunci.</li>
+        <li>Cek <strong>File → Options → Save</strong>: aktifkan AutoRecover 5 menit.</li>
+      </ul>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Membuat, Menyimpan, dan Membuka Dokumen Word</h4>
+      <p>Langkah-langkah lengkap dari dokumen baru hingga tersimpan dengan format yang benar.</p>
+      <a href="https://www.youtube.com/results?search_query=cara+membuat+menyimpan+membuka+dokumen+microsoft+word" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <h2 class="sec">Kesimpulan</h2>
+    <p>Microsoft Word adalah aplikasi word processing standar dunia untuk membuat, menyunting, memformat, menyimpan, dan mencetak dokumen. Antarmukanya dibangun di atas konsep <strong>ribbon</strong> (perintah per konteks) dan <strong>Backstage View</strong> (perintah level dokumen). Keterampilan dasar yang wajib dikuasai: membuat dokumen baru, mengetik dan menyunting, menyimpan dengan Save/Save As/AutoSave, membuka file, serta memahami jenis ekstensi .docx, .doc, .pdf, dan .txt.</p>
+    <p>Menulis adalah tradisi yang dimuliakan Islam — Allah bersumpah demi pena (QS. Al-Qalam: 1). Menguasai Word berarti melanjutkan tradisi tersebut dengan alat terbaik zaman ini: ilmu yang dicatat akan lestari, amal yang ditulis akan berjejak.</p>
+    <p>Pertemuan berikutnya — <strong>Ribbon File dan Home</strong> — akan membedah dua tab pertama secara mendalam: manajemen dokumen dan format teks/paragraf.</p>
+
+    <div class="box dalil">
+      <h4>🕌 Hikmah Penutup: Perintah untuk Mencatat</h4>
+      <div class="arab">وَأَشْهِدُوا إِذَا تَبَايَعْتُمْ وَلَا يُضَارَّ كَاتِبٌ وَلَا شَهِيدٌ</div>
+      <p class="tr">"...dan persaksikanlah apabila kamu berjual beli; dan janganlah penulis dan saksi saling sulit-menyulitkan..." — (QS. Al-Baqarah [2]: 282)</p>
+      <p>Ayat terpanjang dalam Al-Qur'an ini memerintahkan <strong>penulisan/pencatatan</strong> urusan penting. Word adalah alat pencatatan modern: dokumen resmi, administrasi pesantren, dan arsip ilmu. Catatlah dengan benar, simpanlah dengan aman, dan jangan menyulitkan orang lain dengan file yang berantakan.</p>
+    </div>
+
+    <h2 class="sec">📚 Daftar Pustaka</h2>
+    <ul>
+      <li>Al-Qur'an Al-Karim — QS. Al-Qalam [68]: 1; QS. Al-Baqarah [2]: 282.</li>
+      <li>Cox, J. (2022). <em>Microsoft Word 2019 Step by Step</em>. Microsoft Press.</li>
+      <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2021). <em>Informatika untuk SMA/MA Kelas X</em>. Jakarta: Kemdikbudristek.</li>
+      <li>Microsoft. (2024). <em>Word Help &amp; Training</em>. support.microsoft.com/word</li>
+      <li>Rebecca, M. (2020). <em>Belajar Mandiri Microsoft Word untuk Pemula</em>. Yogyakarta: Andi Offset.</li>
+      <li>Sholes, C. L. (1873). <em>Patent US159565A — Type-Writing Machine</em>. (konteks sejarah keyboard QWERTY yang dipakai di Word).</li>
+      <li>Sutanto, E. (2019). <em>Panduan Lengkap Microsoft Word 2019</em>. Bandung: Informatika.</li>
+    </ul>
+
+    <div class="nav-bottom">
+      <a href="sem1-4.html" class="btn btn-outline">← Pertemuan 4: Teknik Mengetik 10 Jari</a>
+      <a href="#top" class="btn btn-dark">↑ Ke Atas</a>
+      <a href="sem1-6.html" class="btn btn-primary">Pertemuan 6: Ribbon File dan Home →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UJI FORMATIF ================= -->
+<section class="ujian" id="ujian">
+  <div class="container">
+    <div class="ujian-card">
+      <div class="ujian-head">
+        <h2>📋 Uji Formatif 5: Pengenalan Microsoft Word</h2>
+        <div class="ujian-tabs">
+          <span>📝 Bagian A: Pilihan Ganda (10 soal, skor 10/soal)</span>
+          <span>✍️ Bagian B: Essay (5 soal, skor 20/soal)</span>
+          <span>📚 Materi: Antarmuka, komponen jendela, ribbon, membuat &amp; menyimpan dokumen</span>
+        </div>
+        <p class="ujian-note">⚠️ Mohon lengkapi semua data dan jawaban terlebih dahulu! Jawaban akan terkirim ke email guru.</p>
+      </div>
+
+      <div class="peringatan" id="peringatan"></div>
+
+      <form id="ujianForm" action="https://formsubmit.co/rifaaderahmah3@gmail.com" method="POST">
+        <!-- Konfigurasi formSubmit -->
+        <input type="hidden" name="_subject" value="Hasil Uji Formatif 5 - Pengenalan Microsoft Word - Informatika Kelas X">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="Skor_PG" id="skorPG" value="">
+        <input type="hidden" name="Status_Essay" value="Menunggu penilaian guru (maks. 100)">
+        <input type="hidden" name="Sumber_Materi" value="sem1-5.html - Buku Informatika Kelas X">
+
+        <fieldset>
+          <legend>📋 Data Peserta Didik</legend>
+          <div class="grid2">
+            <div class="field"><label>* Nama Lengkap</label><input type="text" id="nama" name="Nama" placeholder="Nama lengkap santri/siswa"></div>
+            <div class="field"><label>* NIS / NISN</label><input type="text" id="nim" name="NIS" placeholder="Nomor induk"></div>
+            <div class="field"><label>* Kelas</label><input type="text" id="kelas" name="Kelas" placeholder="Contoh: X-1"></div>
+            <div class="field"><label>* Semester</label>
+              <select id="sem" name="Semester">
+                <option value="">Pilih Semester</option>
+                <option>Ganjil (Semester 1)</option>
+                <option>Genap (Semester 2)</option>
+              </select>
+            </div>
+            <div class="field"><label>📅 Tanggal Ujian</label><input type="date" id="tanggal" name="Tanggal"></div>
+            <div class="field"><label>Asrama / Program</label><input type="text" id="asrama" name="Asrama" placeholder="Opsional — contoh: Asrama Al-Khawarizmi"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>📋 Bagian A – Pilihan Ganda</legend>
+          <div class="q"><p>1. Microsoft Word termasuk kategori perangkat lunak...</p>
+            <label class="opt"><input type="radio" name="q1" value="a"> a. Spreadsheet</label>
+            <label class="opt"><input type="radio" name="q1" value="b"> b. Word processing</label>
+            <label class="opt"><input type="radio" name="q1" value="c"> c. Database</label>
+            <label class="opt"><input type="radio" name="q1" value="d"> d. Presentation</label></div>
+          <div class="q"><p>2. Microsoft Word pertama kali dirilis pada tahun...</p>
+            <label class="opt"><input type="radio" name="q2" value="a"> a. 1975</label>
+            <label class="opt"><input type="radio" name="q2" value="b"> b. 1983</label>
+            <label class="opt"><input type="radio" name="q2" value="c"> c. 1995</label>
+            <label class="opt"><input type="radio" name="q2" value="d"> d. 2007</label></div>
+          <div class="q"><p>3. Ekstensi file default Microsoft Word sejak versi 2007 adalah...</p>
+            <label class="opt"><input type="radio" name="q3" value="a"> a. .doc</label>
+            <label class="opt"><input type="radio" name="q3" value="b"> b. .txt</label>
+            <label class="opt"><input type="radio" name="q3" value="c"> c. .docx</label>
+            <label class="opt"><input type="radio" name="q3" value="d"> d. .pdf</label></div>
+          <div class="q"><p>4. Shortcut untuk menyimpan dokumen adalah...</p>
+            <label class="opt"><input type="radio" name="q4" value="a"> a. Ctrl+P</label>
+            <label class="opt"><input type="radio" name="q4" value="b"> b. Ctrl+S</label>
+            <label class="opt"><input type="radio" name="q4" value="c"> c. Ctrl+N</label>
+            <label class="opt"><input type="radio" name="q4" value="d"> d. Ctrl+Z</label></div>
+          <div class="q"><p>5. Bagian jendela Word yang menampilkan nama file dan nama aplikasi adalah...</p>
+            <label class="opt"><input type="radio" name="q5" value="a"> a. Status bar</label>
+            <label class="opt"><input type="radio" name="q5" value="b"> b. Ruler</label>
+            <label class="opt"><input type="radio" name="q5" value="c"> c. Title bar</label>
+            <label class="opt"><input type="radio" name="q5" value="d"> d. Scroll bar</label></div>
+          <div class="q"><p>6. Kumpulan tombol perintah yang dikelompokkan dalam tab-tab (Home, Insert, dst.) disebut...</p>
+            <label class="opt"><input type="radio" name="q6" value="a"> a. Ribbon</label>
+            <label class="opt"><input type="radio" name="q6" value="b"> b. Taskbar</label>
+            <label class="opt"><input type="radio" name="q6" value="c"> c. Menu bar</label>
+            <label class="opt"><input type="radio" name="q6" value="d"> d. Status bar</label></div>
+          <div class="q"><p>7. Shortcut untuk membuka dokumen yang sudah ada adalah...</p>
+            <label class="opt"><input type="radio" name="q7" value="a"> a. Ctrl+N</label>
+            <label class="opt"><input type="radio" name="q7" value="b"> b. Ctrl+S</label>
+            <label class="opt"><input type="radio" name="q7" value="c"> c. Ctrl+O</label>
+            <label class="opt"><input type="radio" name="q7" value="d"> d. Ctrl+P</label></div>
+          <div class="q"><p>8. Fitur AutoSave bekerja penuh ketika file disimpan di...</p>
+            <label class="opt"><input type="radio" name="q8" value="a"> a. Desktop</label>
+            <label class="opt"><input type="radio" name="q8" value="b"> b. OneDrive/SharePoint</label>
+            <label class="opt"><input type="radio" name="q8" value="c"> c. Flashdisk</label>
+            <label class="opt"><input type="radio" name="q8" value="d"> d. Folder Downloads</label></div>
+          <div class="q"><p>9. Untuk menyimpan salinan dokumen dengan nama/format berbeda, gunakan perintah...</p>
+            <label class="opt"><input type="radio" name="q9" value="a"> a. Save</label>
+            <label class="opt"><input type="radio" name="q9" value="b"> b. Save As</label>
+            <label class="opt"><input type="radio" name="q9" value="c"> c. Print</label>
+            <label class="opt"><input type="radio" name="q9" value="d"> d. Close</label></div>
+          <div class="q"><p>10. Surat yang berisi sumpah Allah demi pena ("Nun, demi kalam dan apa yang mereka tulis") adalah...</p>
+            <label class="opt"><input type="radio" name="q10" value="a"> a. QS. Al-Fatihah</label>
+            <label class="opt"><input type="radio" name="q10" value="b"> b. QS. Al-Qalam</label>
+            <label class="opt"><input type="radio" name="q10" value="c"> c. QS. Al-Ikhlas</label>
+            <label class="opt"><input type="radio" name="q10" value="d"> d. QS. An-Nas</label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>✍️ Bagian B – Essay</legend>
+          <div class="q"><p>1. Jelaskan definisi word processing dan perbedaan Microsoft Word dengan Notepad! Kaitkan dengan QS. Al-Qalam [68]: 1 tentang kemuliaan pena!</p>
+            <textarea name="Essay_1" id="e1" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>2. Uraikan minimal 6 komponen utama jendela Microsoft Word beserta fungsinya! (misalnya Title bar, Ribbon, Ruler, Status bar, dst.)</p>
+            <textarea name="Essay_2" id="e2" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>3. Jelaskan perbedaan Save, Save As, AutoSave, dan AutoRecover! Kapan masing-masing sebaiknya digunakan?</p>
+            <textarea name="Essay_3" id="e3" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>4. Bandingkan ekstensi file .docx, .doc, .pdf, dan .txt dari segi kelebihan dan kekurangan! Format mana yang tepat untuk mengumpulkan tugas ke guru dan mengapa?</p>
+            <textarea name="Essay_4" id="e4" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>5. Rancang langkah-langkah membuat surat izin tidak masuk sekolah di Word, mulai dari dokumen baru hingga tersimpan dengan nama "Sem1-5_Nama.docx"! Sebutkan shortcut yang digunakan pada setiap langkah!</p>
+            <textarea name="Essay_5" id="e5" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+        </fieldset>
+
+        <!-- HASIL -->
+        <div class="hasil" id="hasil">
+          <p style="color:#cbd5e1;margin:0">📊 Hasil Uji Formatif</p>
+          <div class="num" id="hasilNum">0</div>
+          <div class="detail" id="hasilDetail">Bagian A (PG): 0/100 | Bagian B (Essay): dinilai guru (maks 100)</div>
+          <div class="status" id="hasilStatus"></div>
+        </div>
+
+        <div class="aksi">
+          <button type="button" class="btn btn-accent" onclick="kirimJawaban()">✉️ KIRIM JAWABAN &amp; LIHAT HASIL</button>
+          <button type="button" class="btn btn-primary" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-dark" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-outline" onclick="emailGuru()">✉️ KIRIM EMAIL GURU</button>
+          <button type="button" class="btn btn-outline" style="border-color:var(--red);color:var(--red)" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <div class="info-guru">
+          Jawaban terkirim ke <strong>rifaaderahmah3@gmail.com</strong> (Rifa Ade Rahmah — Pondok Pesantren ABI Center) dalam format email rapi via formSubmit.co. Bagian essay dinilai manual oleh guru.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Rifa Ade Rahmah — Pondok Pesantren ABI Center | <a href="index.html">Kembali ke Beranda</a></p>
+  <p style="font-style:italic;color:#cbd5e1">"Ilmu adalah cahaya, dan teknologi adalah sayap."</p>
+</footer>
+
+<script>
+/* ============ KONFIGURASI ============ */
+const EMAIL_GURU = "rifaaderahmah3@gmail.com";
+const KUNCI = {q1:"b",q2:"b",q3:"c",q4:"b",q5:"c",q6:"a",q7:"c",q8:"b",q9:"b",q10:"b"};
+const SOAL_PG = [
+ ["q1","Microsoft Word termasuk kategori perangkat lunak..."],
+ ["q2","Word pertama kali dirilis pada tahun..."],
+ ["q3","Ekstensi file default Word sejak 2007..."],
+ ["q4","Shortcut untuk menyimpan dokumen..."],
+ ["q5","Bagian jendela yang menampilkan nama file & aplikasi..."],
+ ["q6","Kumpulan tombol perintah dalam tab-tab disebut..."],
+ ["q7","Shortcut untuk membuka dokumen..."],
+ ["q8","AutoSave bekerja penuh ketika file di..."],
+ ["q9","Menyimpan salinan dengan nama/format berbeda..."],
+ ["q10","Surat yang berisi sumpah Allah demi pena..."]
+];
+const ESSAY_NAMA = ["e1","e2","e3","e4","e5"];
+
+/* ============ UTILITAS ============ */
+function val(id){const el=document.getElementById(id);return el?el.value.trim():"";}
+function radioVal(name){const el=document.querySelector(`input[name="${name}"]:checked`);return el?el.value:"";}
+function tampilPeringatan(pesan){
+  const p=document.getElementById("peringatan");
+  p.innerHTML=pesan;p.style.display="block";
+  p.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function sembunyikanPeringatan(){document.getElementById("peringatan").style.display="none";}
+
+function validasi(){
+  const err=[];
+  if(!val("nama"))err.push("Nama Lengkap wajib diisi");
+  if(!val("nim"))err.push("NIS/NISN wajib diisi");
+  if(!val("kelas"))err.push("Kelas wajib diisi");
+  if(!val("sem"))err.push("Semester wajib dipilih");
+  if(!val("tanggal"))err.push("Tanggal Ujian wajib diisi");
+  let pgKosong=0;
+  for(let i=1;i<=10;i++){if(!radioVal("q"+i))pgKosong++;}
+  if(pgKosong)err.push(`Masih ada ${pgKosong} soal Pilihan Ganda yang belum dijawab`);
+  let esKosong=0;
+  ESSAY_NAMA.forEach(id=>{if(val(id).length<10)esKosong++;});
+  if(esKosong)err.push(`Masih ada ${esKosong} soal Essay yang belum dijawab (minimal 10 karakter)`);
+  if(err.length){
+    tampilPeringatan("⚠️ Mohon lengkapi data dan jawaban terlebih dahulu!<br>"+err.map(e=>"• "+e).join("<br>"));
+    return false;
+  }
+  sembunyikanPeringatan();return true;
+}
+
+function hitungSkor(){
+  let skor=0;const detail=[];
+  for(let i=1;i<=10;i++){
+    const nama="q"+i,jwb=radioVal(nama);
+    const benar=KUNCI[nama];
+    if(jwb===benar)skor+=10;
+    detail.push({no:i,soal:SOAL_PG[i-1][1],jwb:jwb,benar:benar,skor:jwb===benar?10:0});
+  }
+  return {skor,detail};
+}
+
+function tampilkanHasil(skor){
+  const h=document.getElementById("hasil");
+  h.style.display="block";
+  document.getElementById("hasilNum").textContent=skor;
+  document.getElementById("hasilDetail").textContent=
+    "Bagian A (PG): "+skor+"/100 | Bagian B (Essay): dinilai guru (maks 100)";
+  document.getElementById("hasilStatus").textContent="";
+  h.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ============ AKSI UTAMA ============ */
+function kirimJawaban(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  document.getElementById("skorPG").value=skor+" / 100";
+  tampilkanHasil(skor);
+  const btn=event.target;btn.disabled=true;btn.textContent="⏳ Mengirim...";
+  const form=document.getElementById("ujianForm");
+  fetch("https://formsubmit.co/ajax/"+EMAIL_GURU,{
+    method:"POST",body:new FormData(form)
+  }).then(r=>r.json()).then(()=>{
+    document.getElementById("hasilStatus").textContent="✅ Jawaban berhasil dikirim ke email guru. Terima kasih!";
+    btn.textContent="✅ TERKIRIM";
+  }).catch(()=>{
+    document.getElementById("hasilStatus").textContent="⚠️ Kirim via AJAX gagal, beralih ke form email...";
+    form.submit();
+  });
+}
+
+function unduhPDF(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  tampilkanHasil(skor);
+  const rowsPG=detail.map(d=>`<tr><td>${d.no}</td><td>${d.soal}</td>
+    <td>${d.jwb||"—"}</td><td>${d.benar}</td><td>${d.skor}</td></tr>`).join("");
+  const es=ESSAY_NAMA.map((id,i)=>`<div class="essay"><b>${i+1}. ${["Word processing & QS Al-Qalam","Komponen jendela Word","Save vs Save As vs AutoSave vs AutoRecover","Perbandingan ekstensi .docx/.doc/.pdf/.txt","Langkah membuat surat izin di Word"][i]}</b><br><i>Jawaban:</i> ${val(id).replace(/\n/g,"<br>")}</div>`).join("");
+  const html=`<html><head><meta charset="utf-8"><title>Uji Formatif 5 - ${val("nama")}</title>
+  <style>body{font-family:Georgia,serif;padding:30px;color:#111}h1{font-size:18px}table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}th,td{border:1px solid #999;padding:6px;text-align:left}.essay{border:1px solid #ccc;padding:10px;margin:8px 0;font-size:12px}.skor{font-size:16px;font-weight:bold;color:#0f766e}</style>
+  </head><body>
+  <h1>UJI FORMATIF 5 — PENGENALAN MICROSOFT WORD<br><small>Informatika Kelas X — Rifa Ade Rahmah | Pondok Pesantren ABI Center</small></h1>
+  <p>Nama: <b>${val("nama")}</b> | NIS: ${val("nim")} | Kelas: ${val("kelas")} | Semester: ${val("sem")} | Tanggal: ${val("tanggal")}</p>
+  <p class="skor">Skor Bagian A (PG): ${skor}/100 — Bagian B (Essay): dinilai guru</p>
+  <h3>Bagian A — Pilihan Ganda</h3>
+  <table><tr><th>No</th><th>Soal</th><th>Jawaban</th><th>Kunci</th><th>Skor</th></tr>${rowsPG}</table>
+  <h3>Bagian B — Essay</h3>${es}
+  <script>window.onload=function(){window.print();}<\/script>
+  </body></html>`;
+  const w=window.open("","_blank");w.document.write(html);w.document.close();
+}
+
+function unduhSkor(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  const baris=detail.map(d=>`${d.no}. Jawaban: ${d.jwb||"—"} | Kunci: ${d.benar} | Skor: ${d.skor}`).join("\n");
+  const teks=`HASIL UJI FORMATIF 5 — PENGENALAN MICROSOFT WORD
+Informatika Kelas X — Rifa Ade Rahmah (Pondok Pesantren ABI Center)
+=====================================================
+Nama    : ${val("nama")}
+NIS     : ${val("nim")}
+Kelas   : ${val("kelas")}
+Semester: ${val("sem")}
+Tanggal : ${val("tanggal")}
+-----------------------------------------------------
+SKOR BAGIAN A (PG): ${skor}/100
+SKOR BAGIAN B (Essay): Dinilai guru (maks 100)
+-----------------------------------------------------
+${baris}`;
+  const blob=new Blob([teks],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="Skor_UjiFormatif5_"+(val("nama").replace(/\s+/g,"_")||"peserta")+".txt";
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+function emailGuru(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  const subjek=encodeURIComponent("Hasil Uji Formatif 5 - "+val("nama")+" ("+val("kelas")+")");
+  const isi=encodeURIComponent("Nama: "+val("nama")+"\nNIS: "+val("nim")+"\nKelas: "+val("kelas")+"\nSemester: "+val("sem")+"\nTanggal: "+val("tanggal")+"\n\nSkor PG: "+skor+"/100\nEssay: dinilai manual\n\n(Jawaban lengkap terkirim otomatis via tombol KIRIM JAWABAN)");
+  window.open("mailto:"+EMAIL_GURU+"?subject="+subjek+"&body="+isi,"_blank");
+}
+
+function mulaiUlang(){
+  if(!confirm("Yakin ingin mengosongkan semua jawaban dan memulai ulang?"))return;
+  document.getElementById("ujianForm").reset();
+  document.getElementById("hasil").style.display="none";
+  sembunyikanPeringatan();
+  window.scrollTo({top:document.getElementById("ujian").offsetTop-70,behavior:"smooth"});
+}
+
+/* Isi tanggal otomatis */
+document.addEventListener("DOMContentLoaded",()=>{
+  const t=document.getElementById("tanggal");
+  if(t&&!t.value)t.value=new Date().toISOString().slice(0,10);
+});
+</script>
+</body>
+</html>

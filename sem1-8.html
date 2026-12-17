@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 8: Ribbon References, Mailings, dan View — Informatika Kelas X</title>
+<style>
+  :root{--primary:#0d9488;--primary-dark:#0f766e;--accent:#f59e0b;--dark:#0f172a;--gray:#475569;--light:#f8fafc;--border:#e2e8f0;--green:#16a34a;--red:#dc2626}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--dark);background:var(--light);line-height:1.7}
+  a{text-decoration:none}
+  .container{max-width:960px;margin:0 auto;padding:0 20px}
+
+  nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);color:#fff}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:960px;margin:0 auto;flex-wrap:wrap;gap:10px}
+  .nav-brand{font-weight:700;color:var(--accent)}
+  .nav-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .nav-links a{color:#cbd5e1;font-size:.9rem;transition:.2s}
+  .nav-links a:hover{color:#fff}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-accent{background:var(--accent);color:var(--dark)}
+  .btn-accent:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .btn-outline{border:2px solid var(--primary);color:var(--primary);background:#fff}
+  .btn-outline:hover{background:var(--primary);color:#fff}
+  .btn-dark{background:var(--dark);color:#fff}
+  .btn-dark:hover{background:#1e293b}
+  .nav-links .btn{padding:7px 16px;font-size:.82rem}
+
+  .hero{background:linear-gradient(135deg,var(--dark) 0%,#1e3a5f 60%,var(--primary-dark) 100%);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:var(--accent);color:var(--dark);font-weight:700;font-size:.8rem;padding:5px 16px;border-radius:20px;margin-bottom:16px;letter-spacing:.5px}
+  .hero h1{font-size:2.4rem;margin-bottom:12px}
+  .hero p{color:#cbd5e1;max-width:720px;margin:0 auto 26px;font-size:1.05rem}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  section.content{padding:50px 0}
+  h2.sec{font-size:1.7rem;color:var(--primary-dark);margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid var(--accent)}
+  h3{font-size:1.25rem;color:var(--dark);margin:28px 0 12px}
+  h4{font-size:1.05rem;color:var(--primary-dark);margin:22px 0 10px}
+  p{margin-bottom:14px;color:#334155}
+  ul,ol{margin:0 0 16px 26px;color:#334155}
+  li{margin-bottom:8px}
+
+  .box{border-radius:14px;padding:24px 26px;margin:26px 0;border-left:6px solid var(--primary);background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .box h4{margin-top:0}
+  .box.konsep{border-color:var(--accent);background:#fffbeb}
+  .box.kasus{border-color:#6366f1;background:#eef2ff}
+  .box.refleksi{border-color:#a855f7;background:#faf5ff}
+  .box.tips{border-color:var(--green);background:#f0fdf4}
+  .box.waspada{border-color:var(--red);background:#fef2f2}
+  .box.dalil{border-color:var(--primary-dark);background:#f0fdfa}
+  .box.dalil .arab{font-size:1.5rem;text-align:right;direction:rtl;font-family:'Traditional Arabic','Scheherazade',serif;line-height:2.2;color:var(--dark);margin:10px 0;background:#fff;padding:14px 18px;border-radius:10px;border:1px solid var(--border)}
+  .box.dalil .tr{font-style:italic;color:var(--gray)}
+
+  .video-card{background:var(--dark);color:#fff;border-radius:14px;padding:26px;margin:26px 0;text-align:center}
+  .video-card h4{color:var(--accent);margin:0 0 8px}
+  .video-card p{color:#cbd5e1;font-size:.9rem}
+  .video-card a{color:#fff;font-weight:700;border-bottom:2px solid var(--accent)}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06);font-size:.92rem}
+  th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left}
+  td{padding:11px 14px;border-bottom:1px solid var(--border);color:#334155;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#f8fafc}
+
+  .nav-bottom{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:20px 0 50px}
+
+  /* ===== UJI FORMATIF ===== */
+  .ujian{background:linear-gradient(180deg,#f0fdfa,#fff);border-top:4px solid var(--primary);padding:50px 0 70px}
+  .ujian-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .ujian-head{text-align:center;margin-bottom:8px}
+  .ujian-head h2{color:var(--primary-dark);font-size:1.5rem}
+  .ujian-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .ujian-tabs span{background:var(--dark);color:#fff;font-size:.8rem;font-weight:600;padding:7px 16px;border-radius:20px}
+  .ujian-note{text-align:center;font-size:.85rem;color:var(--red);font-weight:600;margin-bottom:20px}
+  fieldset{border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:26px}
+  legend{font-weight:700;color:var(--primary-dark);padding:0 10px;font-size:1.05rem}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px;color:var(--dark)}
+  .field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:.93rem;background:#fff}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .q{border:1px solid var(--border);border-radius:11px;padding:16px 18px;margin-bottom:14px;background:#fcfcfd}
+  .q p{font-weight:600;margin-bottom:10px;color:var(--dark)}
+  .q .opt{display:block;margin-bottom:7px;cursor:pointer;font-size:.92rem;color:#334155}
+  .q .opt input{width:auto;margin-right:8px;accent-color:var(--primary)}
+  .q textarea{min-height:90px}
+  .peringatan{display:none;background:#fef2f2;border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:14px 18px;margin-bottom:20px;font-weight:600;font-size:.9rem}
+  .hasil{display:none;background:var(--dark);color:#fff;border-radius:14px;padding:26px;text-align:center;margin:26px 0}
+  .hasil .num{font-size:3rem;font-weight:800;color:var(--accent)}
+  .hasil .detail{color:#cbd5e1;margin-top:6px}
+  .hasil .status{margin-top:12px;font-size:.9rem;color:#86efac}
+  .aksi{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .info-guru{margin-top:22px;background:#fffbeb;border:1px dashed var(--accent);border-radius:10px;padding:14px 18px;font-size:.85rem;color:var(--gray);text-align:center}
+
+  footer{background:var(--dark);color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem}
+  footer a{color:var(--accent)}
+
+  @media(max-width:700px){.hero h1{font-size:1.7rem}.grid2{grid-template-columns:1fr}}
+  @media print{nav,.hero-btns,.aksi,.video-card a,.peringatan{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body id="top">
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">INFORMATIKA KELAS X</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+      <a href="respon-pembaca.html" target="_blank" rel="noopener" class="btn btn-accent">💬 Respon Pembaca</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="container">
+    <span class="badge">📗 BAB 1 • SEMESTER 1 • PERTEMUAN 8</span>
+    <h1>Ribbon References, Mailings, dan View</h1>
+    <p>Menguasai daftar isi otomatis, catatan kaki, sitasi, mail merge (surat massal), serta mode tampilan dan utilitas dokumen untuk produktivitas tingkat lanjut</p>
+    <div class="hero-btns">
+      <a href="sem1-7.html" class="btn btn-outline" style="border-color:#fff;color:#fff">← Pertemuan 7</a>
+      <a href="#sub1" class="btn btn-accent">Mulai Membaca</a>
+      <a href="sem1-9.html" class="btn btn-primary">UTS Semester 1 →</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ISI MATERI ================= -->
+<section class="content">
+  <div class="container">
+
+    <h2 class="sec">Pendahuluan</h2>
+    <p>Pada pertemuan ketujuh, kita telah menguasai <em>tab Insert, Design, dan Layout</em> — fondasi visual dan struktural dokumen. Kini, pada pertemuan kedelapan — <strong>pertemuan terakhir sebelum UTS</strong> — kita akan mempelajari tiga tab tingkat lanjut yang membedakan pengguna Word <strong>amatir</strong> dan <strong>profesional</strong>: <strong>References</strong> (rujukan akademik), <strong>Mailings</strong> (surat massal), dan <strong>View</strong> (mode tampilan &amp; utilitas).</p>
+    <p>Tab <strong>References</strong> adalah "jantung" dokumen akademik: daftar isi otomatis, catatan kaki (footnote), sitasi, dan daftar pustaka. Tab <strong>Mailings</strong> adalah "mesin produktivitas" untuk membuat ratusan surat personal dalam hitungan menit melalui <em>Mail Merge</em>. Tab <strong>View</strong> adalah "kacamata" yang memungkinkan kita melihat dokumen dari berbagai sudut — cetak, baca, web, kerangka — serta utilitas seperti <em>Split</em>, <em>New Window</em>, dan <em>Macros</em>.</p>
+    <p>Dalam Islam, menyampaikan ilmu dengan benar dan amanah adalah kewajiban. Rasulullah ﷺ bersabda: <em>"Sampaikanlah dariku walau satu ayat."</em> (HR. Bukhari). Menyusun daftar isi yang akurat, mencantumkan sumber dengan jujur, dan mengirimkan surat dengan tepat sasaran adalah wujud <strong>amanah intelektual</strong> — tidak mengaburkan jejak ilmu, tidak membohongi pembaca, dan tidak menyia-nyiakan waktu penerima.</p>
+
+    <div class="box dalil">
+      <h4>🕌 Dalil Pembuka: Amanah Ilmu dan Penyampaian yang Benar</h4>
+      <div class="arab">يَا أَيُّهَا الَّذِينَ آمَنُوا كُونُوا قَوَّامِينَ بِالْقِسْطِ شُهَدَاءَ لِلَّهِ</div>
+      <p class="tr">"Wahai orang-orang yang beriman! Jadilah kamu penegak keadilan, menjadi saksi karena Allah..." — (QS. An-Nisa' [4]: 135)</p>
+      <div class="arab">بَلِّغُوا عَنِّي وَلَوْ آيَةً</div>
+      <p class="tr">"Sampaikanlah dariku walau satu ayat." — (HR. Bukhari no. 3461)</p>
+      <p>Kedua dalil ini relevan dengan tab <strong>References</strong> (jujur mencantumkan sumber = saksi karena Allah) dan <strong>Mailings</strong> (menyampaikan pesan dengan tepat = tabligh). Dokumen yang baik adalah dokumen yang <strong>amanah</strong>: rujukan jelas, surat tepat sasaran, tampilan mudah dibaca.</p>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Daftar Isi Otomatis, Mail Merge, dan Mode View di Word</h4>
+      <p>Tour lengkap tiga tab tingkat lanjut: References, Mailings, dan View.</p>
+      <a href="https://www.youtube.com/results?search_query=table+of+contents+mail+merge+view+microsoft+word" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <div class="box konsep">
+      <h4>🔑 Konsep Kunci</h4>
+      <p><strong>Table of Contents (TOC):</strong> Daftar isi otomatis yang dibuat dari Styles Heading — update otomatis saat dokumen berubah.</p>
+      <p><strong>Footnote &amp; Endnote:</strong> Catatan kaki (bawah halaman) dan catatan akhir (akhir dokumen) untuk penjelasan tambahan.</p>
+      <p><strong>Citation &amp; Bibliography:</strong> Sitasi sumber dan daftar pustaka otomatis dengan gaya APA, MLA, Chicago, dll.</p>
+      <p><strong>Mail Merge:</strong> Fitur menggabungkan dokumen utama dengan data sumber (Excel) untuk membuat surat massal personal.</p>
+      <p><strong>View Modes:</strong> Print Layout, Read Mode, Web Layout, Outline, Draft — sudut pandang berbeda untuk kebutuhan berbeda.</p>
+      <p><strong>Macros:</strong> Rekaman serangkaian perintah untuk otomatisasi tugas berulang.</p>
+    </div>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 1: "Daftar Isi Manual yang Berantakan"</h4>
+      <p>Seorang santri bernama Khalid mengetik skripsi 80 halaman. Untuk membuat daftar isi, ia <strong>mengetik manual</strong> setiap judul bab dan nomor halaman. Setelah selesai, gurunya meminta revisi: tambah 3 sub-bab, hapus 2 bagian, dan geser beberapa halaman. Khalid harus <strong>mengetik ulang seluruh daftar isi</strong> — menghabiskan 4 jam kerja sia-sia. Padahal, jika ia menggunakan <strong>Styles Heading</strong> dan <strong>Insert → Table of Contents</strong>, daftar isi akan <strong>update otomatis</strong> dengan satu klik (<em>Update Table</em>).</p>
+      <p><strong>Pembelajaran:</strong> Daftar isi manual adalah "utang teknis" yang akan menagih di kemudian hari. Gunakan Styles + TOC otomatis sejak awal — investasikan 10 menit di awal, hemat 4 jam di akhir.</p>
+    </div>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 2: "100 Surat Undangan yang Diketik Satu per Satu"</h4>
+      <p>Panitia Pesantren perlu mengirim 100 surat undangan ke wali santri. Seorang panitia mengetik surat <strong>satu per satu</strong>, mengganti nama dan alamat manual. Butuh waktu <strong>2 hari penuh</strong>, dan masih ada 5 surat yang salah nama. Solusi modern: gunakan <strong>Mail Merge</strong> — buat satu template surat + satu file Excel berisi 100 nama &amp; alamat — Word akan <strong>otomatis menghasilkan 100 surat personal</strong> dalam 5 menit, tanpa kesalahan.</p>
+      <p><strong>Pembelajaran:</strong> Mail Merge adalah fitur "pembunuh waktu" paling efektif di Word. Setiap tugas berulang dengan data berbeda = kandidat Mail Merge.</p>
+    </div>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 3: "Dokumen yang Tidak Bisa Dibaca di Komputer Lain"</h4>
+      <p>Seorang siswa mengirim file Word ke gurunya. Saat dibuka di komputer guru (versi Word berbeda, font tidak terinstal), format berantakan: heading bergeser, gambar tumpang tindih, nomor halaman hilang. Solusi: sebelum mengirim, gunakan <strong>View → Read Mode</strong> untuk pratinjau, lalu <strong>Export to PDF</strong>. Atau, gunakan <strong>View → Web Layout</strong> untuk melihat bagaimana dokumen tampil di layar. Untuk kolaborasi, gunakan <strong>View → Track Changes</strong> (via tab Review) agar revisi tercatat.</p>
+      <p><strong>Pembelajaran:</strong> Mode View bukan sekadar "tampilan" — ia adalah alat diagnostik untuk memastikan dokumen siap dibagikan.</p>
+    </div>
+
+    <div class="box refleksi">
+      <h4>💭 Refleksi untuk Peserta Didik &amp; Guru</h4>
+      <p>Guru dapat memulai dengan pertanyaan: <em>"Berapa banyak dari kalian yang pernah mengetik daftar isi manual? Berapa jam yang terbuang?"</em> Refleksi ini menyadarkan bahwa <strong>fitur otomatis bukan kemalasan, melainkan kecerdasan</strong> — menggunakan alat yang Allah berikan untuk bekerja lebih efisien adalah bentuk syukur.</p>
+    </div>
+
+    <!-- ============ 8.1 ============ -->
+    <h2 class="sec" id="sub1">8.1 Tab References: Rujukan Akademik</h2>
+    <p>Tab <strong>References</strong> berisi perintah untuk mengelola <strong>rujukan, catatan, dan indeks</strong> dalam dokumen. Tab ini sangat penting untuk makalah, skripsi, laporan penelitian, dan dokumen formal lainnya.</p>
+
+    <h3>8.1.1 Grup Table of Contents: Daftar Isi Otomatis</h3>
+    <p><strong>Syarat utama:</strong> Gunakan <strong>Styles Heading 1, Heading 2, Heading 3</strong> untuk judul bab dan sub-bab (sudah dipelajari di Pertemuan 6). Tanpa Styles, TOC tidak bisa dibuat otomatis.</p>
+    <table>
+      <tr><th>Langkah</th><th>Perintah</th><th>Keterangan</th></tr>
+      <tr><td>1</td><td>Terapkan <strong>Heading 1</strong> untuk judul bab, <strong>Heading 2</strong> untuk sub-bab</td><td>Di tab Home → Styles</td></tr>
+      <tr><td>2</td><td>Letakkan kursor di halaman kosong (setelah sampul)</td><td>Gunakan Page Break (Ctrl+Enter)</td></tr>
+      <tr><td>3</td><td>Klik <strong>References → Table of Contents</strong></td><td>Pilih gaya: Automatic Table 1, Automatic Table 2, atau Custom</td></tr>
+      <tr><td>4</td><td>Daftar isi muncul otomatis dengan nomor halaman</td><td>Klik nomor halaman = loncat ke bab</td></tr>
+      <tr><td>5</td><td>Setelah revisi, klik <strong>Update Table</strong></td><td>Pilih "Update page numbers only" atau "Update entire table"</td></tr>
+    </table>
+    <p><strong>Custom Table of Contents:</strong> References → Table of Contents → Custom Table of Contents → atur jumlah level, gaya, tab leader (titik-titik).</p>
+
+    <h3>8.1.2 Grup Footnotes: Catatan Kaki &amp; Catatan Akhir</h3>
+    <table>
+      <tr><th>Perintah</th><th>Shortcut</th><th>Fungsi</th><th>Perbedaan</th></tr>
+      <tr><td><strong>Insert Footnote</strong></td><td>Ctrl+Alt+F</td><td>Menyisipkan catatan di <strong>bawah halaman</strong> tempat rujukan</td><td>Untuk penjelasan singkat, definisi, komentar</td></tr>
+      <tr><td><strong>Insert Endnote</strong></td><td>Ctrl+Alt+D</td><td>Menyisipkan catatan di <strong>akhir dokumen</strong> (atau akhir section)</td><td>Untuk daftar rujukan panjang, catatan tambahan</td></tr>
+      <tr><td><strong>Show Notes</strong></td><td>—</td><td>Menampilkan panel catatan untuk diedit</td><td>—</td></tr>
+      <tr><td><strong>Next Footnote</strong></td><td>—</td><td>Berpindah ke catatan kaki berikutnya</td><td>—</td></tr>
+    </table>
+    <p><strong>Format nomor:</strong> References → Footnote &amp; Endnote launcher (ikon kecil di pojok grup) → pilih format angka (1, 2, 3), romawi (i, ii, iii), atau simbol (*, †, ‡).</p>
+
+    <h3>8.1.3 Grup Citations &amp; Bibliography: Sitasi &amp; Daftar Pustaka</h3>
+    <p>Fitur ini mengelola <strong>sumber rujukan</strong> secara otomatis dengan berbagai gaya (APA, MLA, Chicago, IEEE, dll.).</p>
+    <table>
+      <tr><th>Perintah</th><th>Fungsi</th><th>Kapan Digunakan</th></tr>
+      <tr><td><strong>Insert Citation</strong></td><td>Menyisipkan rujukan ke sumber di dalam teks</td><td>Saat mengutip buku/jurnal di paragraf</td></tr>
+      <tr><td><strong>Manage Sources</strong></td><td>Mengelola database sumber (tambah, edit, hapus)</td><td>Sebelum menyisipkan sitasi</td></tr>
+      <tr><td><strong>Style</strong></td><td>Memilih gaya sitasi (APA, MLA, Chicago, dll.)</td><td>Sesuai ketentuan institusi</td></tr>
+      <tr><td><strong>Bibliography</strong></td><td>Menyisipkan daftar pustaka otomatis di akhir dokumen</td><td>Di halaman terakhir, sebelum lampiran</td></tr>
+    </table>
+    <p><strong>Langkah praktis:</strong></p>
+    <ol>
+      <li>References → Style → pilih <strong>APA</strong> (paling umum di Indonesia).</li>
+      <li>References → Manage Sources → <strong>New</strong> → isi data sumber (penulis, judul, tahun, penerbit).</li>
+      <li>Letakkan kursor di kalimat yang mengutip → References → Insert Citation → pilih sumber.</li>
+      <li>Di akhir dokumen → References → Bibliography → pilih gaya (References, Works Cited, Bibliography).</li>
+    </ol>
+
+    <h3>8.1.4 Grup Captions: Keterangan Gambar/Tabel</h3>
+    <ul>
+      <li><strong>Insert Caption:</strong> Menambahkan label otomatis di bawah gambar/tabel (misal: "Gambar 1.1: Diagram Alur").</li>
+      <li><strong>Insert Table of Figures:</strong> Membuat daftar gambar otomatis (seperti TOC, tapi untuk gambar).</li>
+      <li><strong>Cross-reference:</strong> Merujuk ke caption lain dalam teks (misal: "lihat Gambar 1.1 di halaman 5").</li>
+    </ul>
+
+    <h3>8.1.5 Grup Index: Indeks Dokumen</h3>
+    <ul>
+      <li><strong>Mark Entry:</strong> Menandai kata kunci untuk dimasukkan ke indeks.</li>
+      <li><strong>Insert Index:</strong> Membuat indeks alfabetis di akhir dokumen (umum untuk buku tebal).</li>
+    </ul>
+
+    <!-- ============ 8.2 ============ -->
+    <h2 class="sec" id="sub2">8.2 Tab Mailings: Surat Massal (Mail Merge)</h2>
+    <p>Tab <strong>Mailings</strong> adalah fitur <strong>paling powerful</strong> untuk produktivitas kantor. Dengan Mail Merge, kita dapat membuat <strong>ratusan surat personal</strong> (nama, alamat, isi berbeda) dari <strong>satu template</strong> + <strong>satu file data</strong> (Excel/Access/CSV).</p>
+
+    <h3>8.2.1 Skenario Penggunaan Mail Merge</h3>
+    <table>
+      <tr><th>Skenario</th><th>Dokumen Utama</th><th>Sumber Data</th><th>Hasil</th></tr>
+      <tr><td>Surat undangan wali santri</td><td>Template surat undangan</td><td>Excel: Nama, Alamat, Nama Anak</td><td>100 surat personal</td></tr>
+      <tr><td>Sertifikat peserta pelatihan</td><td>Template sertifikat</td><td>Excel: Nama Peserta, Judul Pelatihan</td><td>50 sertifikat</td></tr>
+      <tr><td>Label alamat untuk paket</td><td>Template label</td><td>Excel: Nama, Alamat, Kota, Kode Pos</td><td>200 label siap cetak</td></tr>
+      <tr><td>Email massal personal</td><td>Template email</td><td>Excel: Nama, Email, Pesan Personal</td><td>Email terkirim via Outlook</td></tr>
+    </table>
+
+    <h3>8.2.2 Langkah-Langkah Mail Merge</h3>
+    <table>
+      <tr><th>Langkah</th><th>Perintah</th><th>Keterangan</th></tr>
+      <tr><td>1</td><td>Siapkan <strong>file Excel</strong> berisi data (baris 1 = header: Nama, Alamat, dst.)</td><td>Simpan &amp; tutup Excel sebelum mulai</td></tr>
+      <tr><td>2</td><td>Buka <strong>template surat</strong> di Word</td><td>Ketik isi surat, sisakan tempat untuk data</td></tr>
+      <tr><td>3</td><td>Mailings → <strong>Select Recipients</strong> → Use an Existing List</td><td>Pilih file Excel yang sudah dibuat</td></tr>
+      <tr><td>4</td><td>Letakkan kursor di tempat data → Mailings → <strong>Insert Merge Field</strong></td><td>Pilih field: «Nama», «Alamat», dst.</td></tr>
+      <tr><td>5</td><td>Mailings → <strong>Preview Results</strong></td><td>Cek apakah data muncul dengan benar</td></tr>
+      <tr><td>6</td><td>Mailings → <strong>Finish &amp; Merge</strong></td><td>Pilih: Print Documents, Edit Individual Documents, atau Send Email Messages</td></tr>
+    </table>
+
+    <h3>8.2.3 Perintah Lain di Tab Mailings</h3>
+    <table>
+      <tr><th>Perintah</th><th>Fungsi</th><th>Kapan Digunakan</th></tr>
+      <tr><td><strong>Start Mail Merge</strong></td><td>Memilih jenis dokumen (Letters, E-mail, Envelopes, Labels, Directory)</td><td>Langkah pertama Mail Merge</td></tr>
+      <tr><td><strong>Edit Recipient List</strong></td><td>Menyaring, mengurutkan, atau menghapus penerima</td><td>Saat tidak semua data ingin dicetak</td></tr>
+      <tr><td><strong>Address Block</strong></td><td>Menyisipkan blok alamat otomatis</td><td>Di bagian atas surat</td></tr>
+      <tr><td><strong>Greeting Line</strong></td><td>Menyisipkan salam pembuka personal ("Yth. Bapak [Nama]")</td><td>Di awal surat</td></tr>
+      <tr><td><strong>Rules</strong></td><td>Aturan kondisional (If...Then...Else, Skip Record, Next Record)</td><td>Saat perlu logika (misal: "Jika Laki-laki → Bapak, Jika Perempuan → Ibu")</td></tr>
+      <tr><td><strong>Envelopes</strong></td><td>Membuat amplop dengan alamat otomatis</td><td>Surat resmi</td></tr>
+      <tr><td><strong>Labels</strong></td><td>Membuat label alamat massal</td><td>Pengiriman paket</td></tr>
+    </table>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 4: "Sertifikat 50 Peserta dalam 10 Menit"</h4>
+      <p>Panitia pelatihan santri perlu membuat 50 sertifikat. Cara lama: copy-paste template 50 kali, ganti nama manual. Cara baru: Mail Merge. Dalam 10 menit, 50 sertifikat personal siap cetak — nama, judul pelatihan, dan tanggal terisi otomatis dari Excel. Panitia bisa fokus ke acara, bukan ke administrasi.</p>
+      <p><strong>Pembelajaran:</strong> Mail Merge adalah contoh nyata <em>barakah</em> waktu — sedikit usaha, hasil berlipat. Ini adalah wujud <em>itqan</em> dalam manajemen waktu.</p>
+    </div>
+
+    <!-- ============ 8.3 ============ -->
+    <h2 class="sec" id="sub3">8.3 Tab View: Mode Tampilan &amp; Utilitas</h2>
+    <p>Tab <strong>View</strong> mengatur <strong>bagaimana kita melihat dokumen</strong> — bukan mengubah isi, melainkan mengubah sudut pandang. Mode tampilan yang tepat meningkatkan produktivitas dan kenyamanan kerja.</p>
+
+    <h3>8.3.1 Grup Views: Lima Mode Tampilan</h3>
+    <table>
+      <tr><th>Mode</th><th>Ikon</th><th>Fungsi</th><th>Kapan Digunakan</th></tr>
+      <tr><td><strong>Print Layout</strong></td><td>📄</td><td>Tampilan sesuai hasil cetak (default)</td><td>Mengetik, memformat, persiapan cetak</td></tr>
+      <tr><td><strong>Read Mode</strong></td><td>📖</td><td>Layar penuh, navigasi halaman, tanpa ribbon</td><td>Membaca dokumen panjang, review</td></tr>
+      <tr><td><strong>Web Layout</strong></td><td>🌐</td><td>Tampilan seperti halaman web (tanpa batas halaman)</td><td>Dokumen untuk web/email</td></tr>
+      <tr><td><strong>Outline</strong></td><td>🗂️</td><td>Menampilkan struktur heading (bisa collapse/expand)</td><td>Menyusun kerangka, navigasi dokumen panjang</td></tr>
+      <tr><td><strong>Draft</strong></td><td>📝</td><td>Tampilan sederhana, tanpa header/footer/gambar</td><td>Mengetik cepat, hemat resource</td></tr>
+    </table>
+    <p><strong>Shortcut:</strong> View → Views, atau ikon di <strong>Status Bar</strong> (bawah kanan jendela Word).</p>
+
+    <h3>8.3.2 Grup Show: Ruler, Gridlines, Navigation Pane</h3>
+    <table>
+      <tr><th>Perintah</th><th>Fungsi</th><th>Kapan Digunakan</th></tr>
+      <tr><td><strong>Ruler</strong></td><td>Menampilkan penggaris atas &amp; kiri</td><td>Mengatur indentasi, tab stop, margin</td></tr>
+      <tr><td><strong>Gridlines</strong></td><td>Menampilkan garis bantu (hanya di Web Layout)</td><td>Menyelaraskan objek</td></tr>
+      <tr><td><strong>Navigation Pane</strong></td><td>Panel samping untuk navigasi heading, halaman, hasil pencarian</td><td>Dokumen panjang (>20 halaman)</td></tr>
+      <tr><td><strong>Formula Bar</strong></td><td>Menampilkan rumus (untuk tabel Excel yang disisipkan)</td><td>Edit rumus di tabel Word</td></tr>
+    </table>
+
+    <h3>8.3.3 Grup Zoom: Memperbesar/Memperkecil Tampilan</h3>
+    <ul>
+      <li><strong>Zoom:</strong> View → Zoom → pilih persentase (25%–500%) atau "Many Pages" untuk melihat beberapa halaman sekaligus.</li>
+      <li><strong>One Page / Two Pages / Page Width:</strong> Tampilan satu halaman, dua halaman berdampingan, atau lebar halaman penuh.</li>
+      <li><strong>Slider Zoom:</strong> Di Status Bar (bawah kanan) — seret untuk zoom cepat.</li>
+    </ul>
+
+    <h3>8.3.4 Grup Window: Split, New Window, Switch Windows</h3>
+    <table>
+      <tr><th>Perintah</th><th>Fungsi</th><th>Kapan Digunakan</th></tr>
+      <tr><td><strong>Split</strong></td><td>Membagi jendela menjadi dua panel (atas-bawah) untuk dokumen yang sama</td><td>Membandingkan bagian awal &amp; akhir dokumen panjang</td></tr>
+      <tr><td><strong>New Window</strong></td><td>Membuka jendela baru untuk dokumen yang sama</td><td>Melihat dua bagian dokumen di monitor berbeda</td></tr>
+      <tr><td><strong>Switch Windows</strong></td><td>Berpindah antar dokumen yang terbuka</td><td>Kerja dengan beberapa file sekaligus</td></tr>
+      <tr><td><strong>View Side by Side</strong></td><td>Menampilkan dua dokumen berdampingan</td><td>Membandingkan dua versi dokumen</td></tr>
+      <tr><td><strong>Synchronous Scrolling</strong></td><td>Gulir dua dokumen secara bersamaan</td><td>Review revisi vs. dokumen asli</td></tr>
+    </table>
+
+    <h3>8.3.5 Grup Macros: Otomatisasi Tugas Berulang</h3>
+    <p><strong>Macro</strong> adalah rekaman serangkaian perintah yang dapat diputar ulang dengan satu klik. Cocok untuk tugas yang dilakukan berulang dengan langkah sama.</p>
+    <ul>
+      <li><strong>Record Macro:</strong> View → Macros → Record Macro → beri nama → tentukan shortcut/button → lakukan langkah → Stop Recording.</li>
+      <li><strong>View Macros:</strong> Melihat, mengedit, atau menjalankan macro yang sudah direkam.</li>
+      <li><strong>Contoh penggunaan:</strong> Macro untuk memformat tabel (font, border, shading) dengan satu klik; macro untuk menyisipkan template kop surat.</li>
+    </ul>
+    <p><strong>Peringatan keamanan:</strong> Macro bisa berisi kode berbahaya. Jangan jalankan macro dari sumber tidak dikenal. Word akan memblokir macro secara default — hanya aktifkan jika yakin sumbernya aman.</p>
+
+    <div class="box waspada">
+      <h4>⚠️ Miskonsepsi yang Sering Terjadi</h4>
+      <ul>
+        <li>"Daftar isi harus diketik manual" — SALAH! Gunakan Styles + TOC otomatis.</li>
+        <li>"Mail Merge hanya untuk surat" — bisa untuk sertifikat, label, email, amplop.</li>
+        <li>"View hanya untuk zoom" — View juga untuk navigasi, split window, macros.</li>
+        <li>"Footnote dan Endnote sama" — Footnote di bawah halaman, Endnote di akhir dokumen.</li>
+        <li>"Macros berbahaya, jangan dipakai" — Macros dari sumber tepercaya sangat membantu produktivitas.</li>
+        <li>"Read Mode mengubah dokumen" — tidak, hanya mengubah tampilan; isi tetap sama.</li>
+      </ul>
+    </div>
+
+    <div class="box tips">
+      <h4>💡 Tips Praktis</h4>
+      <ul>
+        <li>Gunakan <strong>Styles Heading</strong> sejak awal → TOC otomatis tinggal klik.</li>
+        <li>Update TOC dengan <strong>klik kanan → Update Field</strong> sebelum finalisasi.</li>
+        <li>Gunakan <strong>Navigation Pane</strong> (View → Navigation Pane) untuk dokumen &gt;20 halaman.</li>
+        <li>Untuk Mail Merge, <strong>simpan file Excel &amp; Word di folder yang sama</strong> agar link tidak putus.</li>
+        <li>Gunakan <strong>Split</strong> saat mengedit dokumen panjang (lihat bab 1 &amp; bab 10 bersamaan).</li>
+        <li>Aktifkan <strong>Ruler</strong> (View → Ruler) untuk kontrol presisi indentasi.</li>
+        <li>Rekam <strong>Macro</strong> untuk tugas berulang — hemat waktu berjam-jam.</li>
+        <li>Sebelum UTS, kuasai: TOC, Footnote, Mail Merge, dan 5 mode View — ini yang paling sering diujikan.</li>
+      </ul>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Mail Merge &amp; Navigation Pane di Word</h4>
+      <p>Demonstrasi praktis Mail Merge dari Excel ke Word, serta penggunaan Navigation Pane.</p>
+      <a href="https://www.youtube.com/results?search_query=mail+merge+navigation+pane+microsoft+word+tutorial" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <h2 class="sec">Kesimpulan</h2>
+    <p>Tiga tab tingkat lanjut yang dipelajari pada pertemuan ini melengkapi kemampuan kita dalam mengelola dokumen profesional: <strong>References</strong> untuk integritas akademik (TOC, footnote, sitasi, bibliografi), <strong>Mailings</strong> untuk produktivitas massal (Mail Merge, amplop, label), dan <strong>View</strong> untuk produktivitas personal (mode tampilan, navigasi, split window, macros).</p>
+    <p>Dokumen yang baik bukan hanya benar isinya, tetapi juga <strong>amanah rujukannya, tepat sasaran distribusinya, dan nyaman dibaca tampilannya</strong>. Inilah wujud <em>amanah intelektual</em> yang diajarkan Islam: jujur mencantumkan sumber, menyampaikan pesan dengan tepat, dan memudahkan pembaca. Dengan fondasi ini, kita siap menghadapi <strong>UTS Semester 1</strong> yang menguji materi Pertemuan 1–7, dan melangkah ke <strong>Semester 2</strong> dengan Microsoft Excel.</p>
+
+    <div class="box dalil">
+      <h4>🕌 Hikmah Penutup: Amanah dan Penyampaian Ilmu</h4>
+      <div class="arab">إِنَّ اللَّهَ يَأْمُرُكُمْ أَنْ تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا</div>
+      <p class="tr">"Sesungguhnya Allah menyuruh kamu menyampaikan amanat kepada yang berhak menerimanya..." — (QS. An-Nisa' [4]: 58)</p>
+      <p>Menyusun daftar isi yang akurat = amanah kepada pembaca. Mencantumkan sumber dengan jujur = amanah kepada penulis asli. Mengirim surat dengan tepat sasaran = amanah kepada penerima. Setiap fitur di References, Mailings, dan View adalah alat untuk menunaikan amanah ini dengan <em>itqan</em>.</p>
+    </div>
+
+    <h2 class="sec">📚 Daftar Pustaka</h2>
+    <ul>
+      <li>Al-Qur'an Al-Karim — QS. An-Nisa' [4]: 58, 135.</li>
+      <li>Hadits Riwayat Bukhari no. 3461 tentang menyampaikan ilmu walau satu ayat.</li>
+      <li>Cox, J. (2022). <em>Microsoft Word 2019 Step by Step</em>. Microsoft Press.</li>
+      <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2021). <em>Informatika untuk SMA/MA Kelas X</em>. Jakarta: Kemdikbudristek.</li>
+      <li>Microsoft. (2024). <em>Word Help &amp; Training</em>. support.microsoft.com/word</li>
+      <li>Rebecca, M. (2020). <em>Belajar Mandiri Microsoft Word untuk Pemula</em>. Yogyakarta: Andi Offset.</li>
+      <li>Sutanto, E. (2019). <em>Panduan Lengkap Microsoft Word 2019</em>. Bandung: Informatika.</li>
+    </ul>
+
+    <div class="nav-bottom">
+      <a href="sem1-7.html" class="btn btn-outline">← Pertemuan 7: Ribbon Insert, Design, dan Layout</a>
+      <a href="#top" class="btn btn-dark">↑ Ke Atas</a>
+      <a href="sem1-9.html" class="btn btn-primary">UTS Semester 1 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UJI FORMATIF ================= -->
+<section class="ujian" id="ujian">
+  <div class="container">
+    <div class="ujian-card">
+      <div class="ujian-head">
+        <h2>📋 Uji Formatif 8: Ribbon References, Mailings, dan View</h2>
+        <div class="ujian-tabs">
+          <span>📝 Bagian A: Pilihan Ganda (10 soal, skor 10/soal)</span>
+          <span>✍️ Bagian B: Essay (5 soal, skor 20/soal)</span>
+          <span>📚 Materi: TOC, Footnote, Sitasi, Mail Merge, View Modes, Macros</span>
+        </div>
+        <p class="ujian-note">⚠️ Mohon lengkapi semua data dan jawaban terlebih dahulu! Jawaban akan terkirim ke email guru.</p>
+      </div>
+
+      <div class="peringatan" id="peringatan"></div>
+
+      <form id="ujianForm" action="https://formsubmit.co/rifaaderahmah3@gmail.com" method="POST">
+        <!-- Konfigurasi formSubmit -->
+        <input type="hidden" name="_subject" value="Hasil Uji Formatif 8 - Ribbon References, Mailings, dan View - Informatika Kelas X">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="Skor_PG" id="skorPG" value="">
+        <input type="hidden" name="Status_Essay" value="Menunggu penilaian guru (maks. 100)">
+        <input type="hidden" name="Sumber_Materi" value="sem1-8.html - Buku Informatika Kelas X">
+
+        <fieldset>
+          <legend>📋 Data Peserta Didik</legend>
+          <div class="grid2">
+            <div class="field"><label>* Nama Lengkap</label><input type="text" id="nama" name="Nama" placeholder="Nama lengkap santri/siswa"></div>
+            <div class="field"><label>* NIS / NISN</label><input type="text" id="nim" name="NIS" placeholder="Nomor induk"></div>
+            <div class="field"><label>* Kelas</label><input type="text" id="kelas" name="Kelas" placeholder="Contoh: X-1"></div>
+            <div class="field"><label>* Semester</label>
+              <select id="sem" name="Semester">
+                <option value="">Pilih Semester</option>
+                <option>Ganjil (Semester 1)</option>
+                <option>Genap (Semester 2)</option>
+              </select>
+            </div>
+            <div class="field"><label>📅 Tanggal Ujian</label><input type="date" id="tanggal" name="Tanggal"></div>
+            <div class="field"><label>Asrama / Program</label><input type="text" id="asrama" name="Asrama" placeholder="Opsional — contoh: Asrama Al-Khawarizmi"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>📋 Bagian A – Pilihan Ganda</legend>
+          <div class="q"><p>1. Syarat utama untuk membuat Daftar Isi otomatis di Word adalah...</p>
+            <label class="opt"><input type="radio" name="q1" value="a"> a. Mengetik manual semua judul bab</label>
+            <label class="opt"><input type="radio" name="q1" value="b"> b. Menggunakan Styles Heading (Heading 1, Heading 2, dst.)</label>
+            <label class="opt"><input type="radio" name="q1" value="c"> c. Menggunakan font Times New Roman</label>
+            <label class="opt"><input type="radio" name="q1" value="d"> d. Menyimpan file dalam format PDF</label></div>
+          <div class="q"><p>2. Shortcut untuk menyisipkan Footnote (catatan kaki) adalah...</p>
+            <label class="opt"><input type="radio" name="q2" value="a"> a. Ctrl+Alt+F</label>
+            <label class="opt"><input type="radio" name="q2" value="b"> b. Ctrl+Alt+D</label>
+            <label class="opt"><input type="radio" name="q2" value="c"> c. Ctrl+Shift+F</label>
+            <label class="opt"><input type="radio" name="q2" value="d"> d. Ctrl+F</label></div>
+          <div class="q"><p>3. Perbedaan Footnote dan Endnote adalah...</p>
+            <label class="opt"><input type="radio" name="q3" value="a"> a. Footnote di akhir dokumen, Endnote di bawah halaman</label>
+            <label class="opt"><input type="radio" name="q3" value="b"> b. Footnote di bawah halaman, Endnote di akhir dokumen</label>
+            <label class="opt"><input type="radio" name="q3" value="c"> c. Keduanya sama, hanya beda nama</label>
+            <label class="opt"><input type="radio" name="q3" value="d"> d. Footnote untuk gambar, Endnote untuk teks</label></div>
+          <div class="q"><p>4. Fitur Mail Merge digunakan untuk...</p>
+            <label class="opt"><input type="radio" name="q4" value="a"> a. Mengirim email satu per satu</label>
+            <label class="opt"><input type="radio" name="q4" value="b"> b. Membuat surat massal personal dari template + data sumber</label>
+            <label class="opt"><input type="radio" name="q4" value="c"> c. Mencetak dokumen berwarna</label>
+            <label class="opt"><input type="radio" name="q4" value="d"> d. Mengubah format file Word ke PDF</label></div>
+          <div class="q"><p>5. Sumber data yang paling umum digunakan untuk Mail Merge adalah...</p>
+            <label class="opt"><input type="radio" name="q5" value="a"> a. File PDF</label>
+            <label class="opt"><input type="radio" name="q5" value="b"> b. File Excel (.xlsx)</label>
+            <label class="opt"><input type="radio" name="q5" value="c"> c. File gambar (.jpg)</label>
+            <label class="opt"><input type="radio" name="q5" value="d"> d. File audio (.mp3)</label></div>
+          <div class="q"><p>6. Mode tampilan Word yang menampilkan dokumen seperti halaman web (tanpa batas halaman) adalah...</p>
+            <label class="opt"><input type="radio" name="q6" value="a"> a. Print Layout</label>
+            <label class="opt"><input type="radio" name="q6" value="b"> b. Read Mode</label>
+            <label class="opt"><input type="radio" name="q6" value="c"> c. Web Layout</label>
+            <label class="opt"><input type="radio" name="q6" value="d"> d. Draft</label></div>
+          <div class="q"><p>7. Mode tampilan yang paling cocok untuk membaca dokumen panjang di layar adalah...</p>
+            <label class="opt"><input type="radio" name="q7" value="a"> a. Print Layout</label>
+            <label class="opt"><input type="radio" name="q7" value="b"> b. Read Mode</label>
+            <label class="opt"><input type="radio" name="q7" value="c"> c. Outline</label>
+            <label class="opt"><input type="radio" name="q7" value="d"> d. Draft</label></div>
+          <div class="q"><p>8. Fitur Split di tab View berfungsi untuk...</p>
+            <label class="opt"><input type="radio" name="q8" value="a"> a. Memotong halaman menjadi dua</label>
+            <label class="opt"><input type="radio" name="q8" value="b"> b. Membagi jendela menjadi dua panel untuk dokumen yang sama</label>
+            <label class="opt"><input type="radio" name="q8" value="c"> c. Menghapus bagian dokumen</label>
+            <label class="opt"><input type="radio" name="q8" value="d"> d. Menyisipkan Page Break</label></div>
+          <div class="q"><p>9. Macros di Word digunakan untuk...</p>
+            <label class="opt"><input type="radio" name="q9" value="a"> a. Menghapus virus dari dokumen</label>
+            <label class="opt"><input type="radio" name="q9" value="b"> b. Merekam serangkaian perintah untuk otomatisasi tugas berulang</label>
+            <label class="opt"><input type="radio" name="q9" value="c"> c. Mengubah bahasa dokumen</label>
+            <label class="opt"><input type="radio" name="q9" value="d"> d. Menyisipkan gambar otomatis</label></div>
+          <div class="q"><p>10. Hadits "Sampaikanlah dariku walau satu ayat" (HR. Bukhari) relevan dengan tab...</p>
+            <label class="opt"><input type="radio" name="q10" value="a"> a. References (jujur mencantumkan sumber)</label>
+            <label class="opt"><input type="radio" name="q10" value="b"> b. Mailings (menyampaikan pesan dengan tepat sasaran)</label>
+            <label class="opt"><input type="radio" name="q10" value="c"> c. View (melihat dokumen dari berbagai sudut)</label>
+            <label class="opt"><input type="radio" name="q10" value="d"> d. Home (memformat teks)</label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>✍️ Bagian B – Essay</legend>
+          <div class="q"><p>1. Jelaskan langkah-langkah membuat Daftar Isi otomatis di Word! Mengapa penggunaan Styles Heading menjadi syarat mutlak? Apa yang terjadi jika daftar isi diketik manual?</p>
+            <textarea name="Essay_1" id="e1" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>2. Bandingkan Footnote dan Endnote dari segi letak, fungsi, dan contoh penggunaan! Kapan sebaiknya menggunakan Footnote, dan kapan menggunakan Endnote?</p>
+            <textarea name="Essay_2" id="e2" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>3. Uraikan langkah-langkah lengkap Mail Merge untuk membuat 50 sertifikat peserta pelatihan! Sebutkan dokumen utama, sumber data, dan langkah Finish &amp; Merge!</p>
+            <textarea name="Essay_3" id="e3" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>4. Jelaskan perbedaan kelima mode View (Print Layout, Read Mode, Web Layout, Outline, Draft)! Berikan contoh konkret kapan masing-masing mode paling berguna!</p>
+            <textarea name="Essay_4" id="e4" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>5. Berdasarkan QS. An-Nisa' [4]: 58 tentang amanah dan hadits "Sampaikanlah walau satu ayat", jelaskan mengapa mencantumkan sumber dengan jujur (References), mengirim surat dengan tepat sasaran (Mailings), dan memudahkan pembaca (View) merupakan wujud amanah intelektual dalam bekerja digital!</p>
+            <textarea name="Essay_5" id="e5" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+        </fieldset>
+
+        <!-- HASIL -->
+        <div class="hasil" id="hasil">
+          <p style="color:#cbd5e1;margin:0">📊 Hasil Uji Formatif</p>
+          <div class="num" id="hasilNum">0</div>
+          <div class="detail" id="hasilDetail">Bagian A (PG): 0/100 | Bagian B (Essay): dinilai guru (maks 100)</div>
+          <div class="status" id="hasilStatus"></div>
+        </div>
+
+        <div class="aksi">
+          <button type="button" class="btn btn-accent" onclick="kirimJawaban()">✉️ KIRIM JAWABAN &amp; LIHAT HASIL</button>
+          <button type="button" class="btn btn-primary" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-dark" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-outline" onclick="emailGuru()">✉️ KIRIM EMAIL GURU</button>
+          <button type="button" class="btn btn-outline" style="border-color:var(--red);color:var(--red)" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <div class="info-guru">
+          Jawaban terkirim ke <strong>rifaaderahmah3@gmail.com</strong> (Rifa Ade Rahmah — Pondok Pesantren ABI Center) dalam format email rapi via formSubmit.co. Bagian essay dinilai manual oleh guru.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Rifa Ade Rahmah — Pondok Pesantren ABI Center | <a href="index.html">Kembali ke Beranda</a></p>
+  <p style="font-style:italic;color:#cbd5e1">"Ilmu adalah cahaya, dan teknologi adalah sayap."</p>
+</footer>
+
+<script>
+/* ============ KONFIGURASI ============ */
+const EMAIL_GURU = "rifaaderahmah3@gmail.com";
+const KUNCI = {q1:"b",q2:"a",q3:"b",q4:"b",q5:"b",q6:"c",q7:"b",q8:"b",q9:"b",q10:"b"};
+const SOAL_PG = [
+ ["q1","Syarat utama membuat Daftar Isi otomatis..."],
+ ["q2","Shortcut untuk Footnote..."],
+ ["q3","Perbedaan Footnote dan Endnote..."],
+ ["q4","Mail Merge digunakan untuk..."],
+ ["q5","Sumber data paling umum untuk Mail Merge..."],
+ ["q6","Mode tampilan seperti halaman web..."],
+ ["q7","Mode untuk membaca dokumen panjang..."],
+ ["q8","Fitur Split berfungsi untuk..."],
+ ["q9","Macros digunakan untuk..."],
+ ["q10","Hadits 'Sampaikanlah walau satu ayat' relevan dengan tab..."]
+];
+const ESSAY_NAMA = ["e1","e2","e3","e4","e5"];
+
+/* ============ UTILITAS ============ */
+function val(id){const el=document.getElementById(id);return el?el.value.trim():"";}
+function radioVal(name){const el=document.querySelector(`input[name="${name}"]:checked`);return el?el.value:"";}
+function tampilPeringatan(pesan){
+  const p=document.getElementById("peringatan");
+  p.innerHTML=pesan;p.style.display="block";
+  p.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function sembunyikanPeringatan(){document.getElementById("peringatan").style.display="none";}
+
+function validasi(){
+  const err=[];
+  if(!val("nama"))err.push("Nama Lengkap wajib diisi");
+  if(!val("nim"))err.push("NIS/NISN wajib diisi");
+  if(!val("kelas"))err.push("Kelas wajib diisi");
+  if(!val("sem"))err.push("Semester wajib dipilih");
+  if(!val("tanggal"))err.push("Tanggal Ujian wajib diisi");
+  let pgKosong=0;
+  for(let i=1;i<=10;i++){if(!radioVal("q"+i))pgKosong++;}
+  if(pgKosong)err.push(`Masih ada ${pgKosong} soal Pilihan Ganda yang belum dijawab`);
+  let esKosong=0;
+  ESSAY_NAMA.forEach(id=>{if(val(id).length<10)esKosong++;});
+  if(esKosong)err.push(`Masih ada ${esKosong} soal Essay yang belum dijawab (minimal 10 karakter)`);
+  if(err.length){
+    tampilPeringatan("⚠️ Mohon lengkapi data dan jawaban terlebih dahulu!<br>"+err.map(e=>"• "+e).join("<br>"));
+    return false;
+  }
+  sembunyikanPeringatan();return true;
+}
+
+function hitungSkor(){
+  let skor=0;const detail=[];
+  for(let i=1;i<=10;i++){
+    const nama="q"+i,jwb=radioVal(nama);
+    const benar=KUNCI[nama];
+    if(jwb===benar)skor+=10;
+    detail.push({no:i,soal:SOAL_PG[i-1][1],jwb:jwb,benar:benar,skor:jwb===benar?10:0});
+  }
+  return {skor,detail};
+}
+
+function tampilkanHasil(skor){
+  const h=document.getElementById("hasil");
+  h.style.display="block";
+  document.getElementById("hasilNum").textContent=skor;
+  document.getElementById("hasilDetail").textContent=
+    "Bagian A (PG): "+skor+"/100 | Bagian B (Essay): dinilai guru (maks 100)";
+  document.getElementById("hasilStatus").textContent="";
+  h.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ============ AKSI UTAMA ============ */
+function kirimJawaban(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  document.getElementById("skorPG").value=skor+" / 100";
+  tampilkanHasil(skor);
+  const btn=event.target;btn.disabled=true;btn.textContent="⏳ Mengirim...";
+  const form=document.getElementById("ujianForm");
+  fetch("https://formsubmit.co/ajax/"+EMAIL_GURU,{
+    method:"POST",body:new FormData(form)
+  }).then(r=>r.json()).then(()=>{
+    document.getElementById("hasilStatus").textContent="✅ Jawaban berhasil dikirim ke email guru. Terima kasih!";
+    btn.textContent="✅ TERKIRIM";
+  }).catch(()=>{
+    document.getElementById("hasilStatus").textContent="⚠️ Kirim via AJAX gagal, beralih ke form email...";
+    form.submit();
+  });
+}
+
+function unduhPDF(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  tampilkanHasil(skor);
+  const rowsPG=detail.map(d=>`<tr><td>${d.no}</td><td>${d.soal}</td>
+    <td>${d.jwb||"—"}</td><td>${d.benar}</td><td>${d.skor}</td></tr>`).join("");
+  const es=ESSAY_NAMA.map((id,i)=>`<div class="essay"><b>${i+1}. ${["Langkah TOC otomatis & bahaya manual","Footnote vs Endnote","Langkah Mail Merge sertifikat","5 mode View + contoh penggunaan","QS An-Nisa 58 & hadits tabligh: amanah intelektual"][i]}</b><br><i>Jawaban:</i> ${val(id).replace(/\n/g,"<br>")}</div>`).join("");
+  const html=`<html><head><meta charset="utf-8"><title>Uji Formatif 8 - ${val("nama")}</title>
+  <style>body{font-family:Georgia,serif;padding:30px;color:#111}h1{font-size:18px}table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}th,td{border:1px solid #999;padding:6px;text-align:left}.essay{border:1px solid #ccc;padding:10px;margin:8px 0;font-size:12px}.skor{font-size:16px;font-weight:bold;color:#0f766e}</style>
+  </head><body>
+  <h1>UJI FORMATIF 8 — RIBBON REFERENCES, MAILINGS, DAN VIEW<br><small>Informatika Kelas X — Rifa Ade Rahmah | Pondok Pesantren ABI Center</small></h1>
+  <p>Nama: <b>${val("nama")}</b> | NIS: ${val("nim")} | Kelas: ${val("kelas")} | Semester: ${val("sem")} | Tanggal: ${val("tanggal")}</p>
+  <p class="skor">Skor Bagian A (PG): ${skor}/100 — Bagian B (Essay): dinilai guru</p>
+  <h3>Bagian A — Pilihan Ganda</h3>
+  <table><tr><th>No</th><th>Soal</th><th>Jawaban</th><th>Kunci</th><th>Skor</th></tr>${rowsPG}</table>
+  <h3>Bagian B — Essay</h3>${es}
+  <script>window.onload=function(){window.print();}<\/script>
+  </body></html>`;
+  const w=window.open("","_blank");w.document.write(html);w.document.close();
+}
+
+function unduhSkor(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  const baris=detail.map(d=>`${d.no}. Jawaban: ${d.jwb||"—"} | Kunci: ${d.benar} | Skor: ${d.skor}`).join("\n");
+  const teks=`HASIL UJI FORMATIF 8 — RIBBON REFERENCES, MAILINGS, DAN VIEW
+Informatika Kelas X — Rifa Ade Rahmah (Pondok Pesantren ABI Center)
+=====================================================
+Nama    : ${val("nama")}
+NIS     : ${val("nim")}
+Kelas   : ${val("kelas")}
+Semester: ${val("sem")}
+Tanggal : ${val("tanggal")}
+-----------------------------------------------------
+SKOR BAGIAN A (PG): ${skor}/100
+SKOR BAGIAN B (Essay): Dinilai guru (maks 100)
+-----------------------------------------------------
+${baris}`;
+  const blob=new Blob([teks],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="Skor_UjiFormatif8_"+(val("nama").replace(/\s+/g,"_")||"peserta")+".txt";
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+function emailGuru(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  const subjek=encodeURIComponent("Hasil Uji Formatif 8 - "+val("nama")+" ("+val("kelas")+")");
+  const isi=encodeURIComponent("Nama: "+val("nama")+"\nNIS: "+val("nim")+"\nKelas: "+val("kelas")+"\nSemester: "+val("sem")+"\nTanggal: "+val("tanggal")+"\n\nSkor PG: "+skor+"/100\nEssay: dinilai manual\n\n(Jawaban lengkap terkirim otomatis via tombol KIRIM JAWABAN)");
+  window.open("mailto:"+EMAIL_GURU+"?subject="+subjek+"&body="+isi,"_blank");
+}
+
+function mulaiUlang(){
+  if(!confirm("Yakin ingin mengosongkan semua jawaban dan memulai ulang?"))return;
+  document.getElementById("ujianForm").reset();
+  document.getElementById("hasil").style.display="none";
+  sembunyikanPeringatan();
+  window.scrollTo({top:document.getElementById("ujian").offsetTop-70,behavior:"smooth"});
+}
+
+/* Isi tanggal otomatis */
+document.addEventListener("DOMContentLoaded",()=>{
+  const t=document.getElementById("tanggal");
+  if(t&&!t.value)t.value=new Date().toISOString().slice(0,10);
+});
+</script>
+</body>
+</html>

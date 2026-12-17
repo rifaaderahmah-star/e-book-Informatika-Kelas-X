@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 7: Ribbon Insert, Design, dan Layout — Informatika Kelas X</title>
+<style>
+  :root{--primary:#0d9488;--primary-dark:#0f766e;--accent:#f59e0b;--dark:#0f172a;--gray:#475569;--light:#f8fafc;--border:#e2e8f0;--green:#16a34a;--red:#dc2626}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--dark);background:var(--light);line-height:1.7}
+  a{text-decoration:none}
+  .container{max-width:960px;margin:0 auto;padding:0 20px}
+
+  nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);color:#fff}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:960px;margin:0 auto;flex-wrap:wrap;gap:10px}
+  .nav-brand{font-weight:700;color:var(--accent)}
+  .nav-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .nav-links a{color:#cbd5e1;font-size:.9rem;transition:.2s}
+  .nav-links a:hover{color:#fff}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-accent{background:var(--accent);color:var(--dark)}
+  .btn-accent:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .btn-outline{border:2px solid var(--primary);color:var(--primary);background:#fff}
+  .btn-outline:hover{background:var(--primary);color:#fff}
+  .btn-dark{background:var(--dark);color:#fff}
+  .btn-dark:hover{background:#1e293b}
+  .nav-links .btn{padding:7px 16px;font-size:.82rem}
+
+  .hero{background:linear-gradient(135deg,var(--dark) 0%,#1e3a5f 60%,var(--primary-dark) 100%);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:var(--accent);color:var(--dark);font-weight:700;font-size:.8rem;padding:5px 16px;border-radius:20px;margin-bottom:16px;letter-spacing:.5px}
+  .hero h1{font-size:2.4rem;margin-bottom:12px}
+  .hero p{color:#cbd5e1;max-width:720px;margin:0 auto 26px;font-size:1.05rem}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  section.content{padding:50px 0}
+  h2.sec{font-size:1.7rem;color:var(--primary-dark);margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid var(--accent)}
+  h3{font-size:1.25rem;color:var(--dark);margin:28px 0 12px}
+  h4{font-size:1.05rem;color:var(--primary-dark);margin:22px 0 10px}
+  p{margin-bottom:14px;color:#334155}
+  ul,ol{margin:0 0 16px 26px;color:#334155}
+  li{margin-bottom:8px}
+
+  .box{border-radius:14px;padding:24px 26px;margin:26px 0;border-left:6px solid var(--primary);background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .box h4{margin-top:0}
+  .box.konsep{border-color:var(--accent);background:#fffbeb}
+  .box.kasus{border-color:#6366f1;background:#eef2ff}
+  .box.refleksi{border-color:#a855f7;background:#faf5ff}
+  .box.tips{border-color:var(--green);background:#f0fdf4}
+  .box.waspada{border-color:var(--red);background:#fef2f2}
+  .box.dalil{border-color:var(--primary-dark);background:#f0fdfa}
+  .box.dalil .arab{font-size:1.5rem;text-align:right;direction:rtl;font-family:'Traditional Arabic','Scheherazade',serif;line-height:2.2;color:var(--dark);margin:10px 0;background:#fff;padding:14px 18px;border-radius:10px;border:1px solid var(--border)}
+  .box.dalil .tr{font-style:italic;color:var(--gray)}
+
+  .video-card{background:var(--dark);color:#fff;border-radius:14px;padding:26px;margin:26px 0;text-align:center}
+  .video-card h4{color:var(--accent);margin:0 0 8px}
+  .video-card p{color:#cbd5e1;font-size:.9rem}
+  .video-card a{color:#fff;font-weight:700;border-bottom:2px solid var(--accent)}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06);font-size:.92rem}
+  th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left}
+  td{padding:11px 14px;border-bottom:1px solid var(--border);color:#334155;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#f8fafc}
+
+  .nav-bottom{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:20px 0 50px}
+
+  /* ===== UJI FORMATIF ===== */
+  .ujian{background:linear-gradient(180deg,#f0fdfa,#fff);border-top:4px solid var(--primary);padding:50px 0 70px}
+  .ujian-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .ujian-head{text-align:center;margin-bottom:8px}
+  .ujian-head h2{color:var(--primary-dark);font-size:1.5rem}
+  .ujian-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .ujian-tabs span{background:var(--dark);color:#fff;font-size:.8rem;font-weight:600;padding:7px 16px;border-radius:20px}
+  .ujian-note{text-align:center;font-size:.85rem;color:var(--red);font-weight:600;margin-bottom:20px}
+  fieldset{border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:26px}
+  legend{font-weight:700;color:var(--primary-dark);padding:0 10px;font-size:1.05rem}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px;color:var(--dark)}
+  .field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:.93rem;background:#fff}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .q{border:1px solid var(--border);border-radius:11px;padding:16px 18px;margin-bottom:14px;background:#fcfcfd}
+  .q p{font-weight:600;margin-bottom:10px;color:var(--dark)}
+  .q .opt{display:block;margin-bottom:7px;cursor:pointer;font-size:.92rem;color:#334155}
+  .q .opt input{width:auto;margin-right:8px;accent-color:var(--primary)}
+  .q textarea{min-height:90px}
+  .peringatan{display:none;background:#fef2f2;border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:14px 18px;margin-bottom:20px;font-weight:600;font-size:.9rem}
+  .hasil{display:none;background:var(--dark);color:#fff;border-radius:14px;padding:26px;text-align:center;margin:26px 0}
+  .hasil .num{font-size:3rem;font-weight:800;color:var(--accent)}
+  .hasil .detail{color:#cbd5e1;margin-top:6px}
+  .hasil .status{margin-top:12px;font-size:.9rem;color:#86efac}
+  .aksi{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .info-guru{margin-top:22px;background:#fffbeb;border:1px dashed var(--accent);border-radius:10px;padding:14px 18px;font-size:.85rem;color:var(--gray);text-align:center}
+
+  footer{background:var(--dark);color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem}
+  footer a{color:var(--accent)}
+
+  @media(max-width:700px){.hero h1{font-size:1.7rem}.grid2{grid-template-columns:1fr}}
+  @media print{nav,.hero-btns,.aksi,.video-card a,.peringatan{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body id="top">
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">INFORMATIKA KELAS X</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+      <a href="respon-pembaca.html" target="_blank" rel="noopener" class="btn btn-accent">💬 Respon Pembaca</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="container">
+    <span class="badge">📗 BAB 1 • SEMESTER 1 • PERTEMUAN 7</span>
+    <h1>Ribbon Insert, Design, dan Layout</h1>
+    <p>Menyisipkan objek (gambar, tabel, header/footer), menerapkan tema visual, serta mengatur halaman (margin, orientasi, ukuran kertas, kolom) untuk dokumen profesional</p>
+    <div class="hero-btns">
+      <a href="sem1-6.html" class="btn btn-outline" style="border-color:#fff;color:#fff">← Pertemuan 6</a>
+      <a href="#sub1" class="btn btn-accent">Mulai Membaca</a>
+      <a href="sem1-8.html" class="btn btn-primary">Pertemuan Berikutnya →</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ISI MATERI ================= -->
+<section class="content">
+  <div class="container">
+
+    <h2 class="sec">Pendahuluan</h2>
+    <p>Pada pertemuan keenam, kita telah menguasai <em>tab File dan Home</em> — fondasi pengelolaan dokumen dan format teks. Kini, pada pertemuan ketujuh, kita akan memperluas kemampuan dengan tiga tab yang membuat dokumen menjadi <strong>kaya visual, terstruktur, dan siap cetak</strong>: <strong>Insert</strong> (menyisipkan objek), <strong>Design</strong> (tema visual), dan <strong>Layout</strong> (pengaturan halaman).</p>
+    <p>Dokumen yang hanya berisi teks polos memang bisa dibaca, tetapi dokumen yang dilengkapi gambar, tabel, header-footer bernomor halaman, tema warna konsisten, dan margin yang rapi akan <strong>jauh lebih profesional, mudah dinavigasi, dan menyenangkan dibaca</strong>. Inilah yang membedakan dokumen "asal jadi" dengan dokumen "berkualitas".</p>
+    <p>Dalam Islam, keindahan (<em>jamal</em>) adalah salah satu sifat Allah dan dicintai-Nya. Rasulullah ﷺ bersabda: <em>"Sesungguhnya Allah itu indah dan mencintai keindahan."</em> (HR. Muslim). Menerapkan tema yang konsisten, menyisipkan ilustrasi yang relevan, dan menata halaman dengan rapi adalah wujud mencintai keindahan dalam bekerja — sebuah bentuk <em>ihsan</em> digital.</p>
+
+    <div class="box dalil">
+      <h4>🕌 Dalil Pembuka: Keindahan dan Keteraturan</h4>
+      <div class="arab">إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ</div>
+      <p class="tr">"Sesungguhnya Allah menyukai orang-orang yang bertaubat dan menyukai orang-orang yang mensucikan diri." — (QS. Al-Baqarah [2]: 222)</p>
+      <div class="arab">إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ</div>
+      <p class="tr">"Sesungguhnya Allah itu indah dan mencintai keindahan." — (HR. Muslim no. 91)</p>
+      <p>Keindahan dalam dokumen bukan berarti berlebihan atau norak, melainkan <strong>teratur, konsisten, dan fungsional</strong>. Tema warna yang selaras, margin yang proporsional, dan gambar yang relevan adalah wujud <em>jamal</em> (keindahan) yang dicintai Allah dalam konteks pekerjaan digital.</p>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Mengenal Tab Insert, Design, dan Layout di Word</h4>
+      <p>Tour lengkap ketiga tab: menyisipkan objek, menerapkan tema, dan mengatur halaman.</p>
+      <a href="https://www.youtube.com/results?search_query=tab+insert+design+layout+microsoft+word+pemula" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <div class="box konsep">
+      <h4>🔑 Konsep Kunci</h4>
+      <p><strong>Insert:</strong> Tab untuk menyisipkan objek ke dalam dokumen — gambar, tabel, shapes, hyperlink, header/footer, nomor halaman, simbol, equation.</p>
+      <p><strong>Design:</strong> Tab untuk tema visual dokumen — Themes, Colors, Fonts, Effects, Watermark, Page Color, Page Borders.</p>
+      <p><strong>Layout:</strong> Tab untuk pengaturan halaman — Margins, Orientation, Size, Columns, Breaks, Line Numbers, Indent, Spacing.</p>
+      <p><strong>Header &amp; Footer:</strong> Area di bagian atas dan bawah setiap halaman yang otomatis terulang (untuk kop surat, nomor halaman, tanggal).</p>
+      <p><strong>Page Break:</strong> Pemisahan halaman manual agar konten berpindah ke halaman baru tanpa menekan Enter berulang.</p>
+    </div>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 1: "Laporan 50 Halaman Tanpa Nomor Halaman"</h4>
+      <p>Seorang santri bernama Bilal mengetik laporan kegiatan pesantren sepanjang 50 halaman. Ia tidak menyisipkan <strong>nomor halaman</strong>, tidak membuat <strong>header</strong> dengan judul laporan, dan tidak menggunakan <strong>Page Break</strong> — setiap bab baru dimulai dengan menekan Enter berkali-kali sampai pindah halaman. Saat laporan dijilid dan dibagikan, pembaca kebingungan: tidak ada nomor halaman untuk referensi, bab-bab tidak konsisten letaknya, dan saat ada revisi (misal: menambah 2 paragraf di bab 1), seluruh halaman setelahnya bergeser berantakan.</p>
+      <p><strong>Pembelajaran:</strong> Header, footer, nomor halaman, dan Page Break adalah <strong>infrastruktur dokumen</strong>. Tanpa ini, dokumen panjang akan sulit dinavigasi dan rapuh saat direvisi. Investasi 10 menit di awal untuk mengatur infrastruktur ini menghemat berjam-jam kerja di kemudian hari.</p>
+    </div>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 2: "Brosur dengan 7 Jenis Font Berbeda"</h4>
+      <p>Kelompok santri tasked membuat brosur kegiatan Ramadhan. Mereka menggunakan 7 jenis font berbeda (Comic Sans untuk judul, Times New Roman untuk isi, Arial untuk caption, Impact untuk quote, dst.), 5 warna teks berbeda, dan tidak ada tema yang konsisten. Brosur terlihat <strong>ramai, tidak profesional, dan sulit dibaca</strong>. Guru mengembalikan dengan catatan: <em>"Gunakan maksimal 2 font dan 3 warna. Terapkan satu tema."</em></p>
+      <p><strong>Pembelajaran:</strong> Tab <strong>Design</strong> menyediakan <strong>Themes</strong> — paket konsisten berisi kombinasi font, warna, dan efek yang sudah dirancang profesional. Pilih satu tema, dan seluruh dokumen otomatis seragam. Ini adalah wujud <em>ihsan</em> dalam desain.</p>
+    </div>
+
+    <div class="box refleksi">
+      <h4>💭 Refleksi untuk Peserta Didik &amp; Guru</h4>
+      <p>Guru dapat meminta siswa membuka dokumen terakhir yang mereka buat dan melakukan <strong>"audit visual"</strong>: hitung jumlah font, jumlah warna, cek apakah ada header-footer, dan apakah margin konsisten. Refleksi ini menyadarkan bahwa keindahan dokumen bukan soal bakat seni, melainkan <strong>disiplin menerapkan standar</strong>.</p>
+    </div>
+
+    <!-- ============ 7.1 ============ -->
+    <h2 class="sec" id="sub1">7.1 Tab Insert: Menyisipkan Objek ke Dokumen</h2>
+    <p>Tab <strong>Insert</strong> berisi perintah untuk menambahkan elemen non-teks ke dalam dokumen. Elemen-elemen ini memperkaya dokumen dan membuatnya lebih informatif serta menarik.</p>
+
+    <h3>7.1.1 Grup Pages: Cover Page, Blank Page, Page Break</h3>
+    <table>
+      <tr><th>Perintah</th><th>Fungsi</th><th>Kapan Digunakan</th></tr>
+      <tr><td><strong>Cover Page</strong></td><td>Menyisipkan halaman sampul siap pakai</td><td>Makalah, laporan, proposal</td></tr>
+      <tr><td><strong>Blank Page</strong></td><td>Menyisipkan halaman kosong</td><td>Memisahkan bagian besar (bab)</td></tr>
+      <tr><td><strong>Page Break</strong></td><td>Memaksa konten berpindah ke halaman baru</td><td>Memulai bab/sub-bab baru; <strong>jangan gunakan Enter berkali-kali!</strong></td></tr>
+    </table>
+    <p><strong>Shortcut Page Break:</strong> <code>Ctrl+Enter</code> — jauh lebih cepat dan rapi daripada menekan Enter puluhan kali.</p>
+
+    <h3>7.1.2 Grup Tables: Menyisipkan Tabel</h3>
+    <table>
+      <tr><th>Cara</th><th>Langkah</th></tr>
+      <tr><td><strong>Grid</strong></td><td>Klik Insert → Table → seret kursor untuk memilih jumlah baris × kolom</td></tr>
+      <tr><td><strong>Insert Table</strong></td><td>Klik Insert → Table → Insert Table → masukkan angka baris &amp; kolom</td></tr>
+      <tr><td><strong>Draw Table</strong></td><td>Menggambar tabel manual dengan pensil (untuk tabel tidak beraturan)</td></tr>
+      <tr><td><strong>Quick Tables</strong></td><td>Template tabel siap pakai (kalender, daftar, matriks)</td></tr>
+      <tr><td><strong>Excel Spreadsheet</strong></td><td>Menyisipkan tabel Excel yang dapat dihitung rumusnya</td></tr>
+    </table>
+    <p><strong>Tips:</strong> Setelah tabel disisipkan, dua tab kontekstual muncul: <strong>Table Design</strong> (gaya tabel) dan <strong>Layout</strong> (atur baris/kolom). Gunakan <em>Table Styles</em> untuk tampilan profesional instan.</p>
+
+    <h3>7.1.3 Grup Illustrations: Gambar, Shapes, Icons, SmartArt, Chart</h3>
+    <table>
+      <tr><th>Objek</th><th>Fungsi</th><th>Contoh Penggunaan</th></tr>
+      <tr><td><strong>Pictures</strong></td><td>Menyisipkan gambar dari komputer/online</td><td>Foto kegiatan, diagram, ilustrasi</td></tr>
+      <tr><td><strong>Shapes</strong></td><td>Bentuk geometris (kotak, panah, bintang)</td><td>Diagram alur, label, dekorasi</td></tr>
+      <tr><td><strong>Icons</strong></td><td>Ikon vektor (orang, rumah, buku)</td><td>Infografis, bullet point visual</td></tr>
+      <tr><td><strong>SmartArt</strong></td><td>Diagram terstruktur (proses, hierarki, siklus)</td><td>Struktur organisasi, alur kerja</td></tr>
+      <tr><td><strong>Chart</strong></td><td>Grafik data (batang, pie, garis)</td><td>Visualisasi data statistik</td></tr>
+      <tr><td><strong>Screenshot</strong></td><td>Tangkapan layar jendela aktif</td><td>Dokumentasi antarmuka aplikasi</td></tr>
+    </table>
+
+    <h3>7.1.4 Grup Links: Hyperlink dan Bookmark</h3>
+    <ul>
+      <li><strong>Hyperlink (Ctrl+K):</strong> Menghubungkan teks/objek ke URL, email, atau bagian lain dalam dokumen.</li>
+      <li><strong>Bookmark:</strong> Menandai lokasi spesifik untuk referensi cepat.</li>
+      <li><strong>Cross-reference:</strong> Merujuk ke heading, caption, atau bookmark lain dalam dokumen.</li>
+    </ul>
+
+    <h3>7.1.5 Grup Header &amp; Footer</h3>
+    <p><strong>Header</strong> (area atas halaman) dan <strong>Footer</strong> (area bawah halaman) otomatis terulang di setiap halaman. Cocok untuk:</p>
+    <ul>
+      <li>Kop surat / logo instansi</li>
+      <li>Judul dokumen atau bab</li>
+      <li><strong>Nomor halaman</strong> (Page Number)</li>
+      <li>Tanggal, nama penulis, hak cipta</li>
+    </ul>
+    <p><strong>Cara menyisipkan nomor halaman:</strong> Insert → Page Number → pilih posisi (Top/Bottom of Page) → pilih gaya.</p>
+
+    <h3>7.1.6 Grup Text: Text Box, WordArt, Drop Cap, Signature Line</h3>
+    <ul>
+      <li><strong>Text Box:</strong> Kotak teks yang dapat dipindahkan bebas (untuk caption, quote, callout).</li>
+      <li><strong>WordArt:</strong> Teks dekoratif dengan efek visual (bayangan, refleksi, 3D).</li>
+      <li><strong>Drop Cap:</strong> Huruf pertama paragraf diperbesar (gaya koran/majalah).</li>
+      <li><strong>Signature Line:</strong> Garis tanda tangan digital.</li>
+      <li><strong>Date &amp; Time:</strong> Menyisipkan tanggal/waktu otomatis (update otomatis saat dokumen dibuka).</li>
+      <li><strong>Symbol &amp; Equation:</strong> Karakter khusus (©, ™, α, β) dan rumus matematika.</li>
+    </ul>
+
+    <!-- ============ 7.2 ============ -->
+    <h2 class="sec" id="sub2">7.2 Tab Design: Tema Visual Dokumen</h2>
+    <p>Tab <strong>Design</strong> mengatur <strong>tampilan visual keseluruhan dokumen</strong> — bukan konten, melainkan "pakaian" dokumen. Fitur utamanya adalah <strong>Themes</strong>: paket terpadu yang berisi kombinasi warna, font, dan efek yang sudah dirancang agar selaras.</p>
+
+    <h3>7.2.1 Grup Document Formatting: Themes, Colors, Fonts, Effects</h3>
+    <table>
+      <tr><th>Fitur</th><th>Fungsi</th><th>Contoh</th></tr>
+      <tr><td><strong>Themes</strong></td><td>Paket lengkap: warna + font + efek</td><td>Office, Ion, Integral, Apex, Civic</td></tr>
+      <tr><td><strong>Colors</strong></td><td>Mengubah palet warna tema</td><td>Office, Blue Warm, Green, Red Violet</td></tr>
+      <tr><td><strong>Fonts</strong></td><td>Mengubah pasangan font heading &amp; body</td><td>Office, Arial/Times, Calibri/Georgia</td></tr>
+      <tr><td><strong>Effects</strong></td><td>Mengubah efek visual (bayangan, glow)</td><td>Office, Blue, Green, Red</td></tr>
+    </table>
+    <p><strong>Keunggulan Themes:</strong> Dengan satu klik, seluruh dokumen (heading, body text, tabel, shapes) berubah seragam. Tidak perlu mengatur font dan warna satu per satu.</p>
+
+    <h3>7.2.2 Grup Page Background: Watermark, Page Color, Page Borders</h3>
+    <table>
+      <tr><th>Fitur</th><th>Fungsi</th><th>Penggunaan Umum</th></tr>
+      <tr><td><strong>Watermark</strong></td><td>Teks/gambar transparan di latar halaman</td><td>"DRAFT", "CONFIDENTIAL", "CONTOH"</td></tr>
+      <tr><td><strong>Page Color</strong></td><td>Warna latar seluruh halaman</td><td>Dokumen digital, undangan (hindari untuk cetak)</td></tr>
+      <tr><td><strong>Page Borders</strong></td><td>Garis tepi halaman (box, shadow, 3D, custom)</td><td>Sertifikat, undangan, laporan formal</td></tr>
+    </table>
+    <p><strong>Peringatan:</strong> Page Color dan Page Borders yang mencolok <strong>tidak cocok untuk dokumen formal</strong> (skripsi, laporan resmi, surat dinas). Gunakan hanya untuk undangan, sertifikat, atau dokumen kreatif.</p>
+
+    <h3>7.2.3 Grup Paragraph Spacing &amp; Style Sets</h3>
+    <ul>
+      <li><strong>Paragraph Spacing:</strong> Mengatur jarak antar paragraf secara global (Compact, Open, Relaxed).</li>
+      <li><strong>Style Sets:</strong> Variasi tampilan Styles (Heading, Normal) yang selaras dengan tema.</li>
+    </ul>
+
+    <!-- ============ 7.3 ============ -->
+    <h2 class="sec" id="sub3">7.3 Tab Layout: Pengaturan Halaman</h2>
+    <p>Tab <strong>Layout</strong> mengatur <strong>struktur fisik halaman</strong> — bagaimana konten ditata di atas kertas. Ini adalah tab yang paling sering digunakan sebelum mencetak dokumen.</p>
+
+    <h3>7.3.1 Grup Page Setup: Margins, Orientation, Size, Columns, Breaks</h3>
+    <table>
+      <tr><th>Perintah</th><th>Fungsi</th><th>Opsi Umum</th></tr>
+      <tr><td><strong>Margins</strong></td><td>Jarak teks dari tepi kertas</td><td>Normal (2,54 cm), Narrow (1,27 cm), Wide (5,08 cm), Custom</td></tr>
+      <tr><td><strong>Orientation</strong></td><td>Arah halaman</td><td>Portrait (tegak), Landscape (mendatar)</td></tr>
+      <tr><td><strong>Size</strong></td><td>Ukuran kertas</td><td>A4 (21×29,7 cm), Letter, Legal, F4/Folio, A3</td></tr>
+      <tr><td><strong>Columns</strong></td><td>Membagi halaman menjadi beberapa kolom</td><td>One, Two, Three, Left/Right, More Columns</td></tr>
+      <tr><td><strong>Breaks</strong></td><td>Jenis pemisah halaman/section</td><td>Page, Column, Text Wrapping; Section Breaks (Next Page, Continuous)</td></tr>
+    </table>
+
+    <h3>7.3.2 Perbedaan Page Break vs Section Break</h3>
+    <table>
+      <tr><th>Jenis Break</th><th>Fungsi</th><th>Contoh Penggunaan</th></tr>
+      <tr><td><strong>Page Break</strong> (Ctrl+Enter)</td><td>Memaksa konten pindah ke halaman baru</td><td>Memulai bab baru</td></tr>
+      <tr><td><strong>Section Break — Next Page</strong></td><td>Memulai section baru di halaman baru dengan pengaturan berbeda</td><td>Bab dengan orientasi berbeda (misal: lampiran landscape)</td></tr>
+      <tr><td><strong>Section Break — Continuous</strong></td><td>Memulai section baru di halaman yang sama</td><td>Mengubah jumlah kolom di tengah halaman</td></tr>
+    </table>
+    <p><strong>Penting:</strong> Section Break memungkinkan <strong>pengaturan berbeda dalam satu dokumen</strong> — misalnya, bab 1-5 portrait, lampiran landscape; atau nomor halaman romawi (i, ii, iii) untuk kata pengantar, lalu angka (1, 2, 3) untuk isi.</p>
+
+    <h3>7.3.3 Grup Paragraph: Indent dan Spacing</h3>
+    <ul>
+      <li><strong>Indent (Left/Right):</strong> Menggeser paragraf dari margin kiri/kanan.</li>
+      <li><strong>Spacing Before/After:</strong> Jarak antar paragraf (dalam pt).</li>
+      <li><strong>Line Spacing:</strong> Jarak antar baris (1.0, 1.15, 1.5, 2.0).</li>
+    </ul>
+    <p><strong>Standar makalah akademis Indonesia:</strong> Margin 4-4-3-3 (kiri 4 cm, atas 4 cm, kanan 3 cm, bawah 3 cm), font Times New Roman 12 pt, spasi 1.5, kertas A4.</p>
+
+    <h3>7.3.4 Grup Arrange: Position, Wrap Text, Bring Forward, Send Backward</h3>
+    <p>Setelah menyisipkan gambar/shape via tab Insert, tab <strong>Layout</strong> (versi kontekstual untuk objek) atau tab <strong>Format</strong> muncul untuk mengatur posisi objek:</p>
+    <table>
+      <tr><th>Perintah</th><th>Fungsi</th></tr>
+      <tr><td><strong>Position</strong></td><td>Menempatkan objek di posisi tetap (tengah halaman, sudut, dll.)</td></tr>
+      <tr><td><strong>Wrap Text</strong></td><td>Mengatur bagaimana teks mengalir di sekitar objek (In Line with Text, Square, Tight, Through, Top and Bottom, Behind Text, In Front of Text)</td></tr>
+      <tr><td><strong>Bring Forward / Send Backward</strong></td><td>Mengatur lapisan objek (mana yang di atas/bawah)</td></tr>
+      <tr><td><strong>Align</strong></td><td>Meratakan objek (kiri, tengah, kanan, atas, bawah)</td></tr>
+      <tr><td><strong>Rotate</strong></td><td>Memutar atau membalik objek</td></tr>
+    </table>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 3: "Lampiran Landscape di Tengah Dokumen Portrait"</h4>
+      <p>Seorang siswa membuat skripsi dengan orientasi portrait. Namun, lampiran berisi tabel lebar yang harus landscape. Ia bingung: jika mengubah Orientation di Layout, seluruh dokumen ikut landscape. Solusinya: gunakan <strong>Section Break — Next Page</strong> sebelum lampiran, atur Orientation menjadi Landscape untuk section tersebut, lalu tambahkan Section Break lagi setelah lampiran untuk kembali ke portrait.</p>
+      <p><strong>Pembelajaran:</strong> Section Break adalah kunci untuk <strong>pengaturan berbeda dalam satu dokumen</strong>. Tanpa ini, dokumen dengan kebutuhan halaman beragam (portrait + landscape, nomor romawi + angka) tidak mungkin dibuat dengan rapi.</p>
+    </div>
+
+    <div class="box waspada">
+      <h4>⚠️ Miskonsepsi yang Sering Terjadi</h4>
+      <ul>
+        <li>"Page Break = menekan Enter berkali-kali" — SALAH! Gunakan Ctrl+Enter agar rapi dan tidak berantakan saat revisi.</li>
+        <li>"Tab Design untuk margin" — SALAH! Margin ada di tab Layout.</li>
+        <li>"Tab Layout untuk tema warna" — SALAH! Tema warna ada di tab Design.</li>
+        <li>"Watermark hanya untuk gambar" — bisa juga teks ("DRAFT", "RAHASIA").</li>
+        <li>"Page Color cocok untuk semua dokumen" — hindari untuk dokumen formal/cetak.</li>
+        <li>"Header/footer harus sama di semua halaman" — bisa dibedakan dengan Section Break dan opsi "Different First Page" / "Different Odd &amp; Even Pages".</li>
+      </ul>
+    </div>
+
+    <div class="box tips">
+      <h4>💡 Tips Praktis</h4>
+      <ul>
+        <li>Gunakan <strong>Ctrl+Enter</strong> untuk Page Break — jangan Enter berkali-kali.</li>
+        <li>Pilih <strong>satu Theme</strong> di tab Design dan konsisten sepanjang dokumen.</li>
+        <li>Atur <strong>Margin, Orientation, Size</strong> di awal sebelum mengetik — mengubah di tengah bisa berantakan.</li>
+        <li>Gunakan <strong>Header &amp; Footer</strong> untuk nomor halaman di dokumen &gt;5 halaman.</li>
+        <li>Gunakan <strong>Section Break</strong> (bukan Page Break) saat butuh pengaturan berbeda (orientasi, nomor halaman).</li>
+        <li>Untuk makalah formal: hindari Page Color, Page Borders mencolok, dan WordArt berlebihan.</li>
+        <li>Simpan tema kustom: Design → Themes → Save Current Theme — bisa dipakai ulang di dokumen lain.</li>
+      </ul>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Header, Footer, Page Break, dan Themes di Word</h4>
+      <p>Demonstrasi praktis menyisipkan nomor halaman, membuat Page Break, dan menerapkan tema.</p>
+      <a href="https://www.youtube.com/results?search_query=header+footer+page+break+themes+microsoft+word" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <h2 class="sec">Kesimpulan</h2>
+    <p>Tiga tab yang dipelajari pada pertemuan ini saling melengkapi untuk menghasilkan dokumen profesional: <strong>Insert</strong> memperkaya dokumen dengan objek (gambar, tabel, header-footer, nomor halaman); <strong>Design</strong> menyatukan tampilan visual melalui tema, warna, font, watermark, dan border; <strong>Layout</strong> mengatur struktur fisik halaman (margin, orientasi, ukuran, kolom, section break).</p>
+    <p>Dokumen yang baik bukan hanya benar isinya, tetapi juga <strong>indah tata letaknya, konsisten temanya, dan mudah dinavigasi</strong>. Inilah wujud <em>ihsan</em> dan <em>jamal</em> (keindahan) dalam bekerja — sebagaimana dicintai Allah. Dengan fondasi ini, pertemuan berikutnya — <strong>Ribbon References, Mailings, dan View</strong> — akan membawa kita ke fitur tingkat lanjut: daftar isi otomatis, mail merge, dan mode tampilan.</p>
+
+    <div class="box dalil">
+      <h4>🕌 Hikmah Penutup: Keteraturan dan Keindahan</h4>
+      <div class="arab">الَّذِي أَحْسَنَ كُلَّ شَيْءٍ خَلَقَهُ</div>
+      <p class="tr">"(Allah) yang telah menciptakan segala sesuatu, lalu mengaturnya dengan sebaik-baiknya." — (QS. As-Sajdah [32]: 7)</p>
+      <p>Allah menciptakan alam dengan <strong>keteraturan dan keindahan</strong>. Ketika kita menata dokumen dengan rapi — margin proporsional, tema konsisten, nomor halaman jelas — kita meneladani sifat Allah dalam skala kecil: menciptakan keteraturan dari kekacauan. Itulah <em>ihsan</em> digital.</p>
+    </div>
+
+    <h2 class="sec">📚 Daftar Pustaka</h2>
+    <ul>
+      <li>Al-Qur'an Al-Karim — QS. Al-Baqarah [2]: 222; QS. As-Sajdah [32]: 7.</li>
+      <li>Hadits Riwayat Muslim no. 91 tentang keindahan.</li>
+      <li>Cox, J. (2022). <em>Microsoft Word 2019 Step by Step</em>. Microsoft Press.</li>
+      <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2021). <em>Informatika untuk SMA/MA Kelas X</em>. Jakarta: Kemdikbudristek.</li>
+      <li>Microsoft. (2024). <em>Word Help &amp; Training</em>. support.microsoft.com/word</li>
+      <li>Rebecca, M. (2020). <em>Belajar Mandiri Microsoft Word untuk Pemula</em>. Yogyakarta: Andi Offset.</li>
+      <li>Sutanto, E. (2019). <em>Panduan Lengkap Microsoft Word 2019</em>. Bandung: Informatika.</li>
+    </ul>
+
+    <div class="nav-bottom">
+      <a href="sem1-6.html" class="btn btn-outline">← Pertemuan 6: Ribbon File dan Home</a>
+      <a href="#top" class="btn btn-dark">↑ Ke Atas</a>
+      <a href="sem1-8.html" class="btn btn-primary">Pertemuan 8: Ribbon References, Mailings, dan View →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UJI FORMATIF ================= -->
+<section class="ujian" id="ujian">
+  <div class="container">
+    <div class="ujian-card">
+      <div class="ujian-head">
+        <h2>📋 Uji Formatif 7: Ribbon Insert, Design, dan Layout</h2>
+        <div class="ujian-tabs">
+          <span>📝 Bagian A: Pilihan Ganda (10 soal, skor 10/soal)</span>
+          <span>✍️ Bagian B: Essay (5 soal, skor 20/soal)</span>
+          <span>📚 Materi: Insert objek, tema Design, pengaturan Layout</span>
+        </div>
+        <p class="ujian-note">⚠️ Mohon lengkapi semua data dan jawaban terlebih dahulu! Jawaban akan terkirim ke email guru.</p>
+      </div>
+
+      <div class="peringatan" id="peringatan"></div>
+
+      <form id="ujianForm" action="https://formsubmit.co/rifaaderahmah3@gmail.com" method="POST">
+        <!-- Konfigurasi formSubmit -->
+        <input type="hidden" name="_subject" value="Hasil Uji Formatif 7 - Ribbon Insert, Design, dan Layout - Informatika Kelas X">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="Skor_PG" id="skorPG" value="">
+        <input type="hidden" name="Status_Essay" value="Menunggu penilaian guru (maks. 100)">
+        <input type="hidden" name="Sumber_Materi" value="sem1-7.html - Buku Informatika Kelas X">
+
+        <fieldset>
+          <legend>📋 Data Peserta Didik</legend>
+          <div class="grid2">
+            <div class="field"><label>* Nama Lengkap</label><input type="text" id="nama" name="Nama" placeholder="Nama lengkap santri/siswa"></div>
+            <div class="field"><label>* NIS / NISN</label><input type="text" id="nim" name="NIS" placeholder="Nomor induk"></div>
+            <div class="field"><label>* Kelas</label><input type="text" id="kelas" name="Kelas" placeholder="Contoh: X-1"></div>
+            <div class="field"><label>* Semester</label>
+              <select id="sem" name="Semester">
+                <option value="">Pilih Semester</option>
+                <option>Ganjil (Semester 1)</option>
+                <option>Genap (Semester 2)</option>
+              </select>
+            </div>
+            <div class="field"><label>📅 Tanggal Ujian</label><input type="date" id="tanggal" name="Tanggal"></div>
+            <div class="field"><label>Asrama / Program</label><input type="text" id="asrama" name="Asrama" placeholder="Opsional — contoh: Asrama Al-Khawarizmi"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>📋 Bagian A – Pilihan Ganda</legend>
+          <div class="q"><p>1. Tab yang digunakan untuk menyisipkan gambar, tabel, dan nomor halaman adalah...</p>
+            <label class="opt"><input type="radio" name="q1" value="a"> a. Home</label>
+            <label class="opt"><input type="radio" name="q1" value="b"> b. Insert</label>
+            <label class="opt"><input type="radio" name="q1" value="c"> c. Design</label>
+            <label class="opt"><input type="radio" name="q1" value="d"> d. Layout</label></div>
+          <div class="q"><p>2. Tab yang digunakan untuk mengatur margin, orientasi, dan ukuran kertas adalah...</p>
+            <label class="opt"><input type="radio" name="q2" value="a"> a. Home</label>
+            <label class="opt"><input type="radio" name="q2" value="b"> b. Insert</label>
+            <label class="opt"><input type="radio" name="q2" value="c"> c. Design</label>
+            <label class="opt"><input type="radio" name="q2" value="d"> d. Layout</label></div>
+          <div class="q"><p>3. Tab yang digunakan untuk menerapkan tema warna, font, dan watermark adalah...</p>
+            <label class="opt"><input type="radio" name="q3" value="a"> a. Home</label>
+            <label class="opt"><input type="radio" name="q3" value="b"> b. Insert</label>
+            <label class="opt"><input type="radio" name="q3" value="c"> c. Design</label>
+            <label class="opt"><input type="radio" name="q3" value="d"> d. Layout</label></div>
+          <div class="q"><p>4. Shortcut untuk Page Break (memaksa pindah halaman baru) adalah...</p>
+            <label class="opt"><input type="radio" name="q4" value="a"> a. Ctrl+S</label>
+            <label class="opt"><input type="radio" name="q4" value="b"> b. Ctrl+P</label>
+            <label class="opt"><input type="radio" name="q4" value="c"> c. Ctrl+Enter</label>
+            <label class="opt"><input type="radio" name="q4" value="d"> d. Ctrl+N</label></div>
+          <div class="q"><p>5. Fitur Watermark dapat ditemukan di tab...</p>
+            <label class="opt"><input type="radio" name="q5" value="a"> a. Insert</label>
+            <label class="opt"><input type="radio" name="q5" value="b"> b. Design</label>
+            <label class="opt"><input type="radio" name="q5" value="c"> c. Layout</label>
+            <label class="opt"><input type="radio" name="q5" value="d"> d. Home</label></div>
+          <div class="q"><p>6. Fitur Columns (membagi halaman menjadi beberapa kolom) ada di tab...</p>
+            <label class="opt"><input type="radio" name="q6" value="a"> a. Insert</label>
+            <label class="opt"><input type="radio" name="q6" value="b"> b. Design</label>
+            <label class="opt"><input type="radio" name="q6" value="c"> c. Layout</label>
+            <label class="opt"><input type="radio" name="q6" value="d"> d. View</label></div>
+          <div class="q"><p>7. Header dan Footer digunakan untuk...</p>
+            <label class="opt"><input type="radio" name="q7" value="a"> a. Menyisipkan gambar di tengah halaman</label>
+            <label class="opt"><input type="radio" name="q7" value="b"> b. Area atas/bawah halaman yang otomatis terulang (kop surat, nomor halaman)</label>
+            <label class="opt"><input type="radio" name="q7" value="c"> c. Mengatur margin halaman</label>
+            <label class="opt"><input type="radio" name="q7" value="d"> d. Menerapkan tema warna</label></div>
+          <div class="q"><p>8. Section Break — Next Page berbeda dari Page Break karena...</p>
+            <label class="opt"><input type="radio" name="q8" value="a"> a. Hanya memindah ke halaman baru tanpa pengaturan berbeda</label>
+            <label class="opt"><input type="radio" name="q8" value="b"> b. Memulai section baru yang memungkinkan pengaturan berbeda (orientasi, nomor halaman)</label>
+            <label class="opt"><input type="radio" name="q8" value="c"> c. Menghapus halaman</label>
+            <label class="opt"><input type="radio" name="q8" value="d"> d. Menerapkan tema baru</label></div>
+          <div class="q"><p>9. Standar makalah akademis di Indonesia biasanya menggunakan margin...</p>
+            <label class="opt"><input type="radio" name="q9" value="a"> a. 1 cm semua sisi</label>
+            <label class="opt"><input type="radio" name="q9" value="b"> b. 4-4-3-3 (kiri 4, atas 4, kanan 3, bawah 3)</label>
+            <label class="opt"><input type="radio" name="q9" value="c"> c. 10 cm semua sisi</label>
+            <label class="opt"><input type="radio" name="q9" value="d"> d. Tanpa margin</label></div>
+          <div class="q"><p>10. Hadits "Innallāha jamīlun yuḥibbul jamāl" mengajarkan bahwa dalam menata dokumen kita harus...</p>
+            <label class="opt"><input type="radio" name="q10" value="a"> a. Asal selesai</label>
+            <label class="opt"><input type="radio" name="q10" value="b"> b. Berusaha menciptakan keindahan dan keteraturan (ihsan)</label>
+            <label class="opt"><input type="radio" name="q10" value="c"> c. Menggunakan sebanyak mungkin warna mencolok</label>
+            <label class="opt"><input type="radio" name="q10" value="d"> d. Mengabaikan format</label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>✍️ Bagian B – Essay</legend>
+          <div class="q"><p>1. Sebutkan dan jelaskan minimal 5 objek yang dapat disisipkan melalui tab Insert! Berikan contoh penggunaan masing-masing dalam dokumen nyata!</p>
+            <textarea name="Essay_1" id="e1" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>2. Bandingkan fungsi tab Design dan tab Layout! Berikan masing-masing 3 contoh perintah dan jelaskan kapan sebaiknya digunakan!</p>
+            <textarea name="Essay_2" id="e2" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>3. Jelaskan langkah-langkah membuat header dengan kop surat dan footer dengan nomor halaman otomatis! Mengapa nomor halaman penting untuk dokumen panjang?</p>
+            <textarea name="Essay_3" id="e3" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>4. Uraikan perbedaan Page Break dan Section Break! Berikan contoh konkret kapan harus menggunakan Section Break — Next Page dalam sebuah skripsi/laporan!</p>
+            <textarea name="Essay_4" id="e4" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>5. Berdasarkan hadits "Innallāha jamīlun yuḥibbul jamāl" (HR. Muslim) dan QS. As-Sajdah [32]: 7 tentang keteraturan ciptaan Allah, jelaskan mengapa menerapkan tema konsisten, margin proporsional, dan nomor halaman yang jelas merupakan wujud ihsan dalam bekerja digital!</p>
+            <textarea name="Essay_5" id="e5" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+        </fieldset>
+
+        <!-- HASIL -->
+        <div class="hasil" id="hasil">
+          <p style="color:#cbd5e1;margin:0">📊 Hasil Uji Formatif</p>
+          <div class="num" id="hasilNum">0</div>
+          <div class="detail" id="hasilDetail">Bagian A (PG): 0/100 | Bagian B (Essay): dinilai guru (maks 100)</div>
+          <div class="status" id="hasilStatus"></div>
+        </div>
+
+        <div class="aksi">
+          <button type="button" class="btn btn-accent" onclick="kirimJawaban()">✉️ KIRIM JAWABAN &amp; LIHAT HASIL</button>
+          <button type="button" class="btn btn-primary" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-dark" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-outline" onclick="emailGuru()">✉️ KIRIM EMAIL GURU</button>
+          <button type="button" class="btn btn-outline" style="border-color:var(--red);color:var(--red)" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <div class="info-guru">
+          Jawaban terkirim ke <strong>rifaaderahmah3@gmail.com</strong> (Rifa Ade Rahmah — Pondok Pesantren ABI Center) dalam format email rapi via formSubmit.co. Bagian essay dinilai manual oleh guru.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Rifa Ade Rahmah — Pondok Pesantren ABI Center | <a href="index.html">Kembali ke Beranda</a></p>
+  <p style="font-style:italic;color:#cbd5e1">"Ilmu adalah cahaya, dan teknologi adalah sayap."</p>
+</footer>
+
+<script>
+/* ============ KONFIGURASI ============ */
+const EMAIL_GURU = "rifaaderahmah3@gmail.com";
+const KUNCI = {q1:"b",q2:"d",q3:"c",q4:"c",q5:"b",q6:"c",q7:"b",q8:"b",q9:"b",q10:"b"};
+const SOAL_PG = [
+ ["q1","Tab untuk menyisipkan gambar, tabel, nomor halaman..."],
+ ["q2","Tab untuk margin, orientasi, ukuran kertas..."],
+ ["q3","Tab untuk tema warna, font, watermark..."],
+ ["q4","Shortcut untuk Page Break..."],
+ ["q5","Watermark ada di tab..."],
+ ["q6","Columns ada di tab..."],
+ ["q7","Header dan Footer digunakan untuk..."],
+ ["q8","Section Break — Next Page berbeda dari Page Break karena..."],
+ ["q9","Standar margin makalah akademis Indonesia..."],
+ ["q10","Hadits Innallāha jamīlun mengajarkan..."]
+];
+const ESSAY_NAMA = ["e1","e2","e3","e4","e5"];
+
+/* ============ UTILITAS ============ */
+function val(id){const el=document.getElementById(id);return el?el.value.trim():"";}
+function radioVal(name){const el=document.querySelector(`input[name="${name}"]:checked`);return el?el.value:"";}
+function tampilPeringatan(pesan){
+  const p=document.getElementById("peringatan");
+  p.innerHTML=pesan;p.style.display="block";
+  p.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function sembunyikanPeringatan(){document.getElementById("peringatan").style.display="none";}
+
+function validasi(){
+  const err=[];
+  if(!val("nama"))err.push("Nama Lengkap wajib diisi");
+  if(!val("nim"))err.push("NIS/NISN wajib diisi");
+  if(!val("kelas"))err.push("Kelas wajib diisi");
+  if(!val("sem"))err.push("Semester wajib dipilih");
+  if(!val("tanggal"))err.push("Tanggal Ujian wajib diisi");
+  let pgKosong=0;
+  for(let i=1;i<=10;i++){if(!radioVal("q"+i))pgKosong++;}
+  if(pgKosong)err.push(`Masih ada ${pgKosong} soal Pilihan Ganda yang belum dijawab`);
+  let esKosong=0;
+  ESSAY_NAMA.forEach(id=>{if(val(id).length<10)esKosong++;});
+  if(esKosong)err.push(`Masih ada ${esKosong} soal Essay yang belum dijawab (minimal 10 karakter)`);
+  if(err.length){
+    tampilPeringatan("⚠️ Mohon lengkapi data dan jawaban terlebih dahulu!<br>"+err.map(e=>"• "+e).join("<br>"));
+    return false;
+  }
+  sembunyikanPeringatan();return true;
+}
+
+function hitungSkor(){
+  let skor=0;const detail=[];
+  for(let i=1;i<=10;i++){
+    const nama="q"+i,jwb=radioVal(nama);
+    const benar=KUNCI[nama];
+    if(jwb===benar)skor+=10;
+    detail.push({no:i,soal:SOAL_PG[i-1][1],jwb:jwb,benar:benar,skor:jwb===benar?10:0});
+  }
+  return {skor,detail};
+}
+
+function tampilkanHasil(skor){
+  const h=document.getElementById("hasil");
+  h.style.display="block";
+  document.getElementById("hasilNum").textContent=skor;
+  document.getElementById("hasilDetail").textContent=
+    "Bagian A (PG): "+skor+"/100 | Bagian B (Essay): dinilai guru (maks 100)";
+  document.getElementById("hasilStatus").textContent="";
+  h.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ============ AKSI UTAMA ============ */
+function kirimJawaban(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  document.getElementById("skorPG").value=skor+" / 100";
+  tampilkanHasil(skor);
+  const btn=event.target;btn.disabled=true;btn.textContent="⏳ Mengirim...";
+  const form=document.getElementById("ujianForm");
+  fetch("https://formsubmit.co/ajax/"+EMAIL_GURU,{
+    method:"POST",body:new FormData(form)
+  }).then(r=>r.json()).then(()=>{
+    document.getElementById("hasilStatus").textContent="✅ Jawaban berhasil dikirim ke email guru. Terima kasih!";
+    btn.textContent="✅ TERKIRIM";
+  }).catch(()=>{
+    document.getElementById("hasilStatus").textContent="⚠️ Kirim via AJAX gagal, beralih ke form email...";
+    form.submit();
+  });
+}
+
+function unduhPDF(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  tampilkanHasil(skor);
+  const rowsPG=detail.map(d=>`<tr><td>${d.no}</td><td>${d.soal}</td>
+    <td>${d.jwb||"—"}</td><td>${d.benar}</td><td>${d.skor}</td></tr>`).join("");
+  const es=ESSAY_NAMA.map((id,i)=>`<div class="essay"><b>${i+1}. ${["5 objek tab Insert + contoh","Perbandingan tab Design vs Layout","Header/footer + nomor halaman","Page Break vs Section Break","Hadits keindahan & ihsan digital"][i]}</b><br><i>Jawaban:</i> ${val(id).replace(/\n/g,"<br>")}</div>`).join("");
+  const html=`<html><head><meta charset="utf-8"><title>Uji Formatif 7 - ${val("nama")}</title>
+  <style>body{font-family:Georgia,serif;padding:30px;color:#111}h1{font-size:18px}table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}th,td{border:1px solid #999;padding:6px;text-align:left}.essay{border:1px solid #ccc;padding:10px;margin:8px 0;font-size:12px}.skor{font-size:16px;font-weight:bold;color:#0f766e}</style>
+  </head><body>
+  <h1>UJI FORMATIF 7 — RIBBON INSERT, DESIGN, DAN LAYOUT<br><small>Informatika Kelas X — Rifa Ade Rahmah | Pondok Pesantren ABI Center</small></h1>
+  <p>Nama: <b>${val("nama")}</b> | NIS: ${val("nim")} | Kelas: ${val("kelas")} | Semester: ${val("sem")} | Tanggal: ${val("tanggal")}</p>
+  <p class="skor">Skor Bagian A (PG): ${skor}/100 — Bagian B (Essay): dinilai guru</p>
+  <h3>Bagian A — Pilihan Ganda</h3>
+  <table><tr><th>No</th><th>Soal</th><th>Jawaban</th><th>Kunci</th><th>Skor</th></tr>${rowsPG}</table>
+  <h3>Bagian B — Essay</h3>${es}
+  <script>window.onload=function(){window.print();}<\/script>
+  </body></html>`;
+  const w=window.open("","_blank");w.document.write(html);w.document.close();
+}
+
+function unduhSkor(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  const baris=detail.map(d=>`${d.no}. Jawaban: ${d.jwb||"—"} | Kunci: ${d.benar} | Skor: ${d.skor}`).join("\n");
+  const teks=`HASIL UJI FORMATIF 7 — RIBBON INSERT, DESIGN, DAN LAYOUT
+Informatika Kelas X — Rifa Ade Rahmah (Pondok Pesantren ABI Center)
+=====================================================
+Nama    : ${val("nama")}
+NIS     : ${val("nim")}
+Kelas   : ${val("kelas")}
+Semester: ${val("sem")}
+Tanggal : ${val("tanggal")}
+-----------------------------------------------------
+SKOR BAGIAN A (PG): ${skor}/100
+SKOR BAGIAN B (Essay): Dinilai guru (maks 100)
+-----------------------------------------------------
+${baris}`;
+  const blob=new Blob([teks],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="Skor_UjiFormatif7_"+(val("nama").replace(/\s+/g,"_")||"peserta")+".txt";
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+function emailGuru(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  const subjek=encodeURIComponent("Hasil Uji Formatif 7 - "+val("nama")+" ("+val("kelas")+")");
+  const isi=encodeURIComponent("Nama: "+val("nama")+"\nNIS: "+val("nim")+"\nKelas: "+val("kelas")+"\nSemester: "+val("sem")+"\nTanggal: "+val("tanggal")+"\n\nSkor PG: "+skor+"/100\nEssay: dinilai manual\n\n(Jawaban lengkap terkirim otomatis via tombol KIRIM JAWABAN)");
+  window.open("mailto:"+EMAIL_GURU+"?subject="+subjek+"&body="+isi,"_blank");
+}
+
+function mulaiUlang(){
+  if(!confirm("Yakin ingin mengosongkan semua jawaban dan memulai ulang?"))return;
+  document.getElementById("ujianForm").reset();
+  document.getElementById("hasil").style.display="none";
+  sembunyikanPeringatan();
+  window.scrollTo({top:document.getElementById("ujian").offsetTop-70,behavior:"smooth"});
+}
+
+/* Isi tanggal otomatis */
+document.addEventListener("DOMContentLoaded",()=>{
+  const t=document.getElementById("tanggal");
+  if(t&&!t.value)t.value=new Date().toISOString().slice(0,10);
+});
+</script>
+</body>
+</html>

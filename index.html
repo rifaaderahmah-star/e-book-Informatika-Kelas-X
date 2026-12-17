@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informatika Kelas X — Rifa Ade Rahmah | Pondok Pesantren ABI Center</title>
+<meta name="description" content="Buku Informatika Kelas X: Dasar Komputer, Microsoft Office, Desain Grafis, dan Pengantar Coding. Oleh Rifa Ade Rahmah — Pondok Pesantren ABI Center.">
+<style>
+  :root{
+    --primary:#0d9488; --primary-dark:#0f766e; --accent:#f59e0b;
+    --dark:#0f172a; --gray:#475569; --light:#f8fafc; --border:#e2e8f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--dark);background:var(--light);line-height:1.6}
+  a{text-decoration:none}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* ===== NAVBAR ===== */
+  nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.95);backdrop-filter:blur(8px);color:#fff}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:10px}
+  .nav-brand{font-weight:700;color:var(--accent)}
+  .nav-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .nav-links a{color:#cbd5e1;font-size:.92rem;transition:.2s}
+  .nav-links a:hover{color:#fff}
+  .btn{display:inline-block;padding:12px 26px;border-radius:10px;font-weight:600;transition:.25s;text-align:center}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-outline{border:2px solid var(--primary);color:var(--primary)}
+  .btn-outline:hover{background:var(--primary);color:#fff}
+  .btn-accent{background:var(--accent);color:var(--dark)}
+  .btn-accent:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .nav-links .btn{padding:8px 18px;font-size:.85rem}
+
+  /* ===== HERO ===== */
+  .hero{background:linear-gradient(135deg,var(--dark) 0%,#1e3a5f 60%,var(--primary-dark) 100%);color:#fff;padding:70px 0}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin-bottom:14px}
+  .hero h1 span{color:var(--accent)}
+  .hero .subtitle{font-size:1.15rem;color:#94a3b8;margin-bottom:18px}
+  .hero .desc{color:#cbd5e1;margin-bottom:14px}
+  .hero .author-line{font-weight:600;margin-bottom:26px;color:#e2e8f0}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .cover-wrap{text-align:center}
+  .cover-wrap img{width:100%;max-width:320px;border-radius:14px;box-shadow:0 25px 60px rgba(0,0,0,.5);border:4px solid rgba(255,255,255,.15)}
+  .cover-caption{font-size:.8rem;color:#94a3b8;margin-top:10px}
+
+  /* ===== SECTIONS ===== */
+  section{padding:70px 0}
+  .section-title{text-align:center;font-size:2rem;margin-bottom:8px}
+  .section-sub{text-align:center;color:var(--gray);max-width:700px;margin:0 auto 40px}
+  .alt-bg{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .about-text p{margin-bottom:14px;color:var(--gray)}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:40px}
+  .feature{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px;transition:.25s}
+  .feature:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(13,148,136,.12);border-color:var(--primary)}
+  .feature .icon{font-size:2rem;margin-bottom:12px}
+  .feature h3{font-size:1.05rem;margin-bottom:8px;color:var(--primary-dark)}
+  .feature p{font-size:.9rem;color:var(--gray)}
+
+  /* ===== DETAIL TABLE ===== */
+  .detail-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .detail-table th,.detail-table td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--border);font-size:.95rem}
+  .detail-table th{background:var(--dark);color:#fff;width:32%}
+  .detail-table tr:last-child td{border-bottom:none}
+
+  /* ===== AUTHOR ===== */
+  .author-grid{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:center}
+  .author-photo img{width:100%;max-width:280px;border-radius:50%;border:6px solid var(--primary);box-shadow:0 15px 35px rgba(13,148,136,.25)}
+  .author-info h3{font-size:1.6rem;color:var(--primary-dark)}
+  .author-info .role{color:var(--accent);font-weight:600;margin-bottom:16px}
+  .author-info p{color:var(--gray);margin-bottom:12px}
+  .author-meta{margin-top:14px;font-size:.9rem;color:var(--dark)}
+
+  /* ===== TOC ===== */
+  .toc-block{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px;margin-bottom:30px}
+  .toc-block h3{color:var(--primary-dark);margin-bottom:6px;font-size:1.25rem}
+  .toc-block .toc-note{font-size:.85rem;color:var(--gray);margin-bottom:18px}
+  .toc-row{display:flex;align-items:center;gap:16px;padding:12px 14px;border-radius:10px;border:1px solid transparent;transition:.2s;color:var(--dark)}
+  .toc-row:hover{background:#f0fdfa;border-color:var(--primary);transform:translateX(4px)}
+  .toc-num{flex:0 0 44px;height:44px;border-radius:10px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+  .toc-row.exam .toc-num{background:var(--accent);color:var(--dark)}
+  .toc-text{flex:1}
+  .toc-text strong{display:block;font-size:.98rem}
+  .toc-text small{color:var(--gray);font-size:.82rem}
+  .toc-badge{font-size:.7rem;font-weight:700;background:var(--accent);color:var(--dark);padding:3px 10px;border-radius:20px;white-space:nowrap}
+  .toc-arrow{color:var(--primary);font-weight:700}
+
+  /* ===== HIGHLIGHTS ===== */
+  .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+  .hl-card{background:var(--dark);color:#fff;border-radius:14px;padding:26px;transition:.25s}
+  .hl-card:hover{transform:translateY(-5px)}
+  .hl-card .icon{font-size:1.8rem;margin-bottom:12px}
+  .hl-card h3{font-size:1.05rem;margin-bottom:8px;color:var(--accent)}
+  .hl-card p{font-size:.88rem;color:#cbd5e1}
+
+  /* ===== TESTIMONI ===== */
+  .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .testi{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px;position:relative}
+  .testi::before{content:'“';font-size:3rem;color:var(--primary);position:absolute;top:6px;left:18px;opacity:.3}
+  .testi p{font-style:italic;color:var(--gray);margin:18px 0 16px;font-size:.92rem}
+  .testi .who{font-weight:700}
+  .testi .who span{display:block;font-weight:400;font-size:.82rem;color:var(--primary-dark)}
+
+  /* ===== CTA ===== */
+  .cta{background:linear-gradient(135deg,var(--primary-dark),var(--dark));color:#fff;text-align:center;border-radius:0}
+  .cta h2{font-size:2rem;margin-bottom:14px}
+  .cta p{color:#cbd5e1;max-width:640px;margin:0 auto 30px}
+  .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .cta .note{font-size:.85rem;color:#94a3b8;margin-top:18px}
+
+  footer{background:var(--dark);color:#94a3b8;text-align:center;padding:36px 20px;font-size:.88rem}
+  footer a{color:var(--accent)}
+  footer .quote{font-style:italic;margin-top:14px;color:#cbd5e1}
+
+  @media(max-width:820px){
+    .hero-grid,.about-grid,.author-grid{grid-template-columns:1fr}
+    .author-photo{text-align:center}
+    .hero h1{font-size:2rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">📘 Informatika Kelas X</div>
+    <div class="nav-links">
+      <a href="#about">Tentang Buku</a>
+      <a href="#author">Penulis</a>
+      <a href="#toc">Daftar Isi</a>
+      <a href="#testi">Testimoni</a>
+      <a href="respon-pembaca.html" target="_blank" rel="noopener" class="btn btn-accent">💬 Respon Pembaca</a>
+      <a href="#cta" class="btn btn-primary">Pesan Sekarang</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>INFORMATIKA <span>KELAS X</span></h1>
+      <p class="subtitle">Dasar Komputer, Microsoft Office, Desain Grafis, dan Pengantar Coding</p>
+      <p class="desc">Dari Meja Belajar ke Keterampilan Abad Digital — Panduan lengkap 32 pertemuan yang memadukan teori, praktik terukur, etika digital, dan proyek nyata untuk siswa kelas X.</p>
+      <p class="author-line">Oleh: <strong>Rifa Ade Rahmah</strong> — Pondok Pesantren ABI Center</p>
+      <div class="hero-btns">
+        <a href="#cta" class="btn btn-accent">📖 Pesan Buku Sekarang</a>
+        <a href="#toc" class="btn btn-outline" style="border-color:#fff;color:#fff">Baca Daftar Isi</a>
+      </div>
+    </div>
+    <div class="cover-wrap">
+      <img id="img-cover" src="cover-buku.png" alt="Cover Buku Informatika Kelas X">
+      <p class="cover-caption">Sampul buku — ganti file <code>cover-buku.png</code></p>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     TENTANG BUKU
+============================================================ -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">Tentang Buku</h2>
+    <p class="section-sub">Mengapa Buku Ini Penting?</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Buku ini hadir sebagai jawaban atas kebutuhan pembelajaran Informatika Kelas X yang sistematis, aplikatif, dan relevan dengan perkembangan teknologi. Disusun berdasarkan kurikulum 2 semester — <strong>15 pertemuan pada Semester 1</strong> dan <strong>17 pertemuan pada Semester 2</strong> — buku ini memandu siswa memahami komputer sejak konsep paling dasar hingga mampu membuat dokumen, mengolah data, merancang presentasi, desain grafis, dan memahami logika pemrograman.</p>
+        <p>Ditulis oleh <strong>Rifa Ade Rahmah</strong>, pengajar Informatika di <strong>Pondok Pesantren ABI Center</strong>, buku ini memadukan ketertiban belajar ala pesantren dengan keterampilan digital modern: setiap materi disertai langkah praktik terukur, latihan, dan proyek yang mudah diikuti baik oleh pemula maupun siswa yang ingin mendalami TIK.</p>
+        <p>Buku ini menjadi referensi esensial bagi siswa, guru, dan pembimbing yang ingin menguasai literasi digital sebagai bekal akademik dan kehidupan.</p>
+      </div>
+      <div>
+        <table class="detail-table">
+          <tr><th>Judul</th><td>Informatika Kelas X: Dasar Komputer, Microsoft Office, Desain Grafis &amp; Pengantar Coding</td></tr>
+          <tr><th>Penulis</th><td>Rifa Ade Rahmah</td></tr>
+          <tr><th>Homebase</th><td>Pondok Pesantren ABI Center</td></tr>
+          <tr><th>Email</th><td>rifaaderahmah3@gmail.com</td></tr>
+          <tr><th>Penerbit</th><td>Pondok Pesantren ABI Center</td></tr>
+          <tr><th>Tahun Terbit</th><td>2026</td></tr>
+          <tr><th>Format</th><td>Cetak &amp; Digital (E-Book)</td></tr>
+          <tr><th>Jumlah Bab</th><td>2 Bab — 32 Pertemuan (Semester 1: 15, Semester 2: 17)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature"><div class="icon">🖥️</div><h3>Fondasi Komputer Kuat</h3><p>Pengenalan perangkat keras, perangkat lunak, sejarah, hingga etika penggunaan komputer dan internet.</p></div>
+      <div class="feature"><div class="icon">🧑‍💻</div><h3>Praktik Terukur</h3><p>Langkah konkret menguasai Word, Excel, dan PowerPoint — dari ribbon hingga proyek akhir.</p></div>
+      <div class="feature"><div class="icon">🎨</div><h3>Desain &amp; Presentasi</h3><p>Teknik presentasi digital dan praktik desain grafis menggunakan Canva untuk karya nyata.</p></div>
+      <div class="feature"><div class="icon">🧩</div><h3>Pengantar Coding</h3><p>Logika pemrograman, algoritma, dan praktik coding dasar sebagai bekal berpikir komputasional.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TENTANG PENULIS
+============================================================ -->
+<section id="author" class="alt-bg">
+  <div class="container">
+    <h2 class="section-title">Tentang Penulis</h2>
+    <p class="section-sub">&nbsp;</p>
+    <div class="author-grid">
+      <div class="author-photo">
+        <img id="img-foto" src="photo-penulis.jpeg" alt="Foto Penulis Rifa Ade Rahmah">
+      </div>
+      <div class="author-info">
+        <h3>Rifa Ade Rahmah</h3>
+        <p class="role">Pengajar Informatika &amp; Pembimbing Literasi Digital</p>
+        <p>Berbasis di <strong>Pondok Pesantren ABI Center</strong>, Rifa Ade Rahmah mendedikasikan dirinya untuk membekali santri dan siswa dengan keterampilan teknologi informasi yang utuh: mulai dari mengetik 10 jari, mengolah data dengan Excel, merancang presentasi dan desain grafis, hingga memahami logika pemrograman.</p>
+        <p>Buku ini adalah kristalisasi pengalaman mengajar dua semester penuh — disusun agar setiap pertemuan memiliki tujuan belajar jelas, latihan terukur, dan penilaian berkala melalui UTS dan UAS.</p>
+        <p class="author-meta">📧 <a href="mailto:rifaaderahmah3@gmail.com">rifaaderahmah3@gmail.com</a> &nbsp;|&nbsp; 🏛️ <strong>Institusi:</strong> Pondok Pesantren ABI Center</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DAFTAR ISI
+============================================================ -->
+<section id="toc">
+  <div class="container">
+    <h2 class="section-title">Daftar Isi</h2>
+    <p class="section-sub">2 Bab • 32 Pertemuan — klik untuk membuka materi tiap pertemuan (membuka di tab baru)</p>
+
+    <!-- BAB 1 : SEMESTER 1 -->
+    <div class="toc-block">
+      <h3>📗 BAB 1 — Semester 1 (15 Pertemuan)</h3>
+      <p class="toc-note">Dasar Komputer, Microsoft Word, dan Microsoft Excel</p>
+      <a class="toc-row" href="sem1-1.html" target="_blank" rel="noopener"><span class="toc-num">1</span><span class="toc-text"><strong>Pengenalan Komputer</strong><small>Perangkat keras, perangkat lunak, brainware, dan fungsi TIK</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-2.html" target="_blank" rel="noopener"><span class="toc-num">2</span><span class="toc-text"><strong>Sejarah Perkembangan Komputer</strong><small>Dari ENIAC hingga generasi kecerdasan buatan</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-3.html" target="_blank" rel="noopener"><span class="toc-num">3</span><span class="toc-text"><strong>Etika Penggunaan Komputer</strong><small>Netiket, keamanan data, dan bijak bermedia digital</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-4.html" target="_blank" rel="noopener"><span class="toc-num">4</span><span class="toc-text"><strong>Teknik Mengetik 10 Jari</strong><small>Posisi jari, postur, dan latihan kecepatan mengetik</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-5.html" target="_blank" rel="noopener"><span class="toc-num">5</span><span class="toc-text"><strong>Pengenalan Microsoft Word</strong><small>Antarmuka, membuat &amp; menyimpan dokumen</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-6.html" target="_blank" rel="noopener"><span class="toc-num">6</span><span class="toc-text"><strong>Ribbon File dan Home</strong><small>Formatting teks, paragraf, dan clipboard</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-7.html" target="_blank" rel="noopener"><span class="toc-num">7</span><span class="toc-text"><strong>Ribbon Insert, Design, dan Layout</strong><small>Gambar, tabel, header/footer, margin, dan orientasi</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-8.html" target="_blank" rel="noopener"><span class="toc-num">8</span><span class="toc-text"><strong>Ribbon References, Mailings, dan View</strong><small>Daftar isi otomatis, mail merge, dan tampilan dokumen</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row exam" href="sem1-9.html" target="_blank" rel="noopener"><span class="toc-num">9</span><span class="toc-text"><strong>UTS — Ujian Tengah Semester 1</strong><small>Evaluasi materi pertemuan 1–8</small></span><span class="toc-badge">UTS</span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-10.html" target="_blank" rel="noopener"><span class="toc-num">10</span><span class="toc-text"><strong>Pengenalan Microsoft Excel</strong><small>Worksheet, sel, range, dan tipe data</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-11.html" target="_blank" rel="noopener"><span class="toc-num">11</span><span class="toc-text"><strong>Pengenalan Formula dan Fungsi Excel</strong><small>Operator, referensi sel, dan fungsi dasar</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-12.html" target="_blank" rel="noopener"><span class="toc-num">12</span><span class="toc-text"><strong>Penggunaan Fungsi SUM, AVERAGE, MIN, dan MAX</strong><small>Perhitungan statistik sederhana</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-13.html" target="_blank" rel="noopener"><span class="toc-num">13</span><span class="toc-text"><strong>Penggunaan Fungsi COUNT dan Pengolahan Data</strong><small>COUNT, COUNTA, COUNTIF, dan penyaringan awal</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem1-14.html" target="_blank" rel="noopener"><span class="toc-num">14</span><span class="toc-text"><strong>Praktik Pengolahan Data Menggunakan Excel</strong><small>Studi kasus: rekap nilai dan laporan sederhana</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row exam" href="sem1-15.html" target="_blank" rel="noopener"><span class="toc-num">15</span><span class="toc-text"><strong>UAS — Ujian Akhir Semester 1</strong><small>Evaluasi menyeluruh materi Semester 1</small></span><span class="toc-badge">UAS</span><span class="toc-arrow">→</span></a>
+    </div>
+
+    <!-- BAB 2 : SEMESTER 2 -->
+    <div class="toc-block">
+      <h3>📘 BAB 2 — Semester 2 (17 Pertemuan)</h3>
+      <p class="toc-note">Excel Lanjut, PowerPoint, Canva, dan Pengantar Coding</p>
+      <a class="toc-row" href="sem2-1.html" target="_blank" rel="noopener"><span class="toc-num">1</span><span class="toc-text"><strong>Pengembangan Formula dan Fungsi Microsoft Excel</strong><small>Fungsi lanjutan dan kombinasi rumus</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-2.html" target="_blank" rel="noopener"><span class="toc-num">2</span><span class="toc-text"><strong>Fungsi Logika IF pada Microsoft Excel</strong><small>Percabangan kondisi dan contoh kasus</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-3.html" target="_blank" rel="noopener"><span class="toc-num">3</span><span class="toc-text"><strong>Pengolahan Data dengan Sort dan Filter</strong><small>Mengurutkan dan menyaring data besar</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-4.html" target="_blank" rel="noopener"><span class="toc-num">4</span><span class="toc-text"><strong>Pengolahan dan Analisis Data</strong><small>Ringkasan data dan pengantar pivot table</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-5.html" target="_blank" rel="noopener"><span class="toc-num">5</span><span class="toc-text"><strong>Pembuatan Tabel dan Grafik Excel</strong><small>Column, pie, line chart, dan format visual</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-6.html" target="_blank" rel="noopener"><span class="toc-num">6</span><span class="toc-text"><strong>Pembuatan Dashboard Sederhana</strong><small>Gabungan grafik, indikator, dan slicer</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-7.html" target="_blank" rel="noopener"><span class="toc-num">7</span><span class="toc-text"><strong>Praktik Proyek Pengolahan Data Excel</strong><small>Proyek kelompok berbasis data nyata</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row exam" href="sem2-8.html" target="_blank" rel="noopener"><span class="toc-num">8</span><span class="toc-text"><strong>UTS — Ujian Tengah Semester 2</strong><small>Evaluasi materi pertemuan 1–7</small></span><span class="toc-badge">UTS</span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-9.html" target="_blank" rel="noopener"><span class="toc-num">9</span><span class="toc-text"><strong>Pengenalan Microsoft PowerPoint</strong><small>Slide, layout, dan penyisipan objek</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-10.html" target="_blank" rel="noopener"><span class="toc-num">10</span><span class="toc-text"><strong>Membuat dan Mengatur Desain Slide Presentasi</strong><small>Tema, transisi, dan animasi</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-11.html" target="_blank" rel="noopener"><span class="toc-num">11</span><span class="toc-text"><strong>Teknik Presentasi Digital</strong><small>Desain slide efektif dan etika tampil di depan audiens</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-12.html" target="_blank" rel="noopener"><span class="toc-num">12</span><span class="toc-text"><strong>Pengenalan Canva</strong><small>Template, elemen desain, dan workspace</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-13.html" target="_blank" rel="noopener"><span class="toc-num">13</span><span class="toc-text"><strong>Praktik Desain Grafis Menggunakan Canva</strong><small>Poster, infografis, dan konten digital</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-14.html" target="_blank" rel="noopener"><span class="toc-num">14</span><span class="toc-text"><strong>Pengenalan Coding dan Logika Pemrograman</strong><small>Algoritma, flowchart, dan berpikir komputasional</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-15.html" target="_blank" rel="noopener"><span class="toc-num">15</span><span class="toc-text"><strong>Praktik Coding Dasar</strong><small>Proyek pemrograman sederhana berbasis blok/teks</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row" href="sem2-16.html" target="_blank" rel="noopener"><span class="toc-num">16</span><span class="toc-text"><strong>Proyek Akhir Informatika</strong><small>Portofolio gabungan Word, Excel, PowerPoint, dan Canva</small></span><span class="toc-arrow">→</span></a>
+      <a class="toc-row exam" href="sem2-17.html" target="_blank" rel="noopener"><span class="toc-num">17</span><span class="toc-text"><strong>UAS — Ujian Akhir Semester 2</strong><small>Evaluasi menyeluruh materi Semester 2</small></span><span class="toc-badge">UAS</span><span class="toc-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOROTAN MATERI
+============================================================ -->
+<section class="alt-bg">
+  <div class="container">
+    <h2 class="section-title">Sorotan &amp; Inspirasi Belajar</h2>
+    <p class="section-sub">Sekilas teknik dan penjelasan mendalam dari penulis</p>
+    <div class="highlights">
+      <div class="hl-card"><div class="icon">⌨️</div><h3>Kuasai 10 Jari</h3><p>Metode latihan mengetik tanpa melihat keyboard untuk kecepatan dan akurasi.</p></div>
+      <div class="hl-card"><div class="icon">📊</div><h3>Rahasia Formula Excel</h3><p>Kombinasi fungsi IF, VLOOKUP, dan pivot table untuk mengolah data dengan percaya diri.</p></div>
+      <div class="hl-card"><div class="icon">🎨</div><h3>Desain &amp; Presentasi Memikat</h3><p>Prinsip slide yang efektif dan teknik mendesain poster/infografis di Canva.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONI
+============================================================ -->
+<section id="testi">
+  <div class="container">
+    <h2 class="section-title">Apa Kata Mereka?</h2>
+    <p class="section-sub">&nbsp;</p>
+    <div class="testi-grid">
+      <div class="testi">
+        <p>Buku yang sangat lengkap! Penjabaran ribbon Word dan fungsi Excel step-by-step membuat siswa saya yang awalnya gagap teknologi kini berani membuat laporan dan dashboard sederhana.</p>
+        <div class="who">Nurhayati, S.Pd.<span>Guru Informatika</span></div>
+      </div>
+      <div class="testi">
+        <p>Bagian proyek akhir dan pengantar coding seru sekali. Saya jadi paham logika pemrograman tanpa merasa takut. Materinya runtut dari pertemuan pertama sampai UAS.</p>
+        <div class="who">Fauzan A.<span>Siswa Kelas X</span></div>
+      </div>
+      <div class="testi">
+        <p>Selain keterampilan teknis, saya menghargai bab etika digital yang ditanamkan sejak awal. Buku ini bukan sekadar panduan aplikasi, tapi juga pembentukan adab di dunia maya.</p>
+        <div class="who">Ustadz M. Yusuf<span>Pembimbing Pondok Pesantren</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+============================================================ -->
+<section id="cta" class="cta">
+  <div class="container">
+    <h2>📚 Dapatkan Buku Ini Sekarang!</h2>
+    <p>Pesan buku <strong>"Informatika Kelas X"</strong> dan mulai perjalanan menguasai keterampilan digital bersama pengajar langsung dari Pondok Pesantren ABI Center.</p>
+    <div class="cta-btns">
+      <a class="btn btn-accent" href="mailto:rifaaderahmah3@gmail.com?subject=Pemesanan%20Buku%20Informatika%20Kelas%20X">🛒 Pesan via Email / WhatsApp</a>
+      <a class="btn btn-primary" href="respon-pembaca.html" target="_blank" rel="noopener">💬 Kirim Respon Pembaca</a>
+    </div>
+    <p class="note">Tersedia dalam versi cetak dan digital. Gratis ongkir untuk wilayah sekitar Pondok Pesantren ABI Center.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <p>© 2026 Rifa Ade Rahmah — Pondok Pesantren ABI Center</p>
+  <p>📧 <a href="mailto:rifaaderahmah3@gmail.com">rifaaderahmah3@gmail.com</a> | <a href="#">Kebijakan Privasi</a> | <a href="#">Kontak</a></p>
+  <p class="quote">"Ilmu adalah cahaya, dan teknologi adalah sayap — keduanya menerbangkan generasi."</p>
+</footer>
+
+<!-- ============================================================
+     CATATAN UNTUK FILE respon-pembaca.html (belum dibuat):
+     Buat file respon-pembaca.html berisi form seperti contoh berikut
+     agar setiap respon terkirim sebagai email baru yang terformat rapi:
+
+     <form action="https://formsubmit.co/rifaaderahmah3@gmail.com" method="POST">
+       <input type="text"   name="nama"   placeholder="Nama Lengkap" required>
+       <input type="email"  name="email"  placeholder="Email" required>
+       <select name="kategori" required>
+         <option value="">-- Kategori Respon --</option>
+         <option>Testimoni</option><option>Pertanyaan</option>
+         <option>Pemesanan</option><option>Kritik & Saran</option>
+       </select>
+       <textarea name="pesan" rows="5" placeholder="Tulis respon Anda..." required></textarea>
+       <input type="hidden" name="_subject" value="Respon Pembaca Baru - Buku Informatika Kelas X">
+       <input type="hidden" name="_template" value="table">
+       <input type="hidden" name="_captcha" value="false">
+       <button type="submit">Kirim Respon</button>
+     </form>
+     (_template=table membuat email tampil rapi dalam format tabel)
+============================================================ -->
+
+<script>
+/* ============================================================
+   PENGATURAN GAMBAR — GANTI NAMA FILE DI SINI
+   Letakkan file gambar di folder yang sama dengan index.html:
+   • cover-buku.png   -> sampul buku
+   • photo-penulis.jpeg -> foto penulis
+   Jika file belum ada, otomatis tampil placeholder.
+============================================================ */
+const FILE_COVER = "cover-buku.png";
+const FILE_FOTO  = "photo-penulis.jpeg";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const cover = document.getElementById("img-cover");
+  const foto  = document.getElementById("img-foto");
+
+  if (cover) {
+    cover.src = FILE_COVER;
+    cover.onerror = () => {
+      cover.onerror = null;
+      cover.src = "https://placehold.co/400x560/0f172a/f59e0b/png?text=INFORMATIKA+KELAS+X";
+    };
+  }
+  if (foto) {
+    foto.src = FILE_FOTO;
+    foto.onerror = () => {
+      foto.onerror = null;
+      foto.src = "https://placehold.co/300x300/0d9488/ffffff/png?text=Foto+Penulis";
+    };
+  }
+});
+</script>
+</body>
+</html>

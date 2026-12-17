@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 3: Etika Penggunaan Komputer — Informatika Kelas X</title>
+<style>
+  :root{--primary:#0d9488;--primary-dark:#0f766e;--accent:#f59e0b;--dark:#0f172a;--gray:#475569;--light:#f8fafc;--border:#e2e8f0;--green:#16a34a;--red:#dc2626}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--dark);background:var(--light);line-height:1.7}
+  a{text-decoration:none}
+  .container{max-width:960px;margin:0 auto;padding:0 20px}
+
+  nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);color:#fff}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:960px;margin:0 auto;flex-wrap:wrap;gap:10px}
+  .nav-brand{font-weight:700;color:var(--accent)}
+  .nav-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .nav-links a{color:#cbd5e1;font-size:.9rem;transition:.2s}
+  .nav-links a:hover{color:#fff}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-accent{background:var(--accent);color:var(--dark)}
+  .btn-accent:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .btn-outline{border:2px solid var(--primary);color:var(--primary);background:#fff}
+  .btn-outline:hover{background:var(--primary);color:#fff}
+  .btn-dark{background:var(--dark);color:#fff}
+  .btn-dark:hover{background:#1e293b}
+  .nav-links .btn{padding:7px 16px;font-size:.82rem}
+
+  .hero{background:linear-gradient(135deg,var(--dark) 0%,#1e3a5f 60%,var(--primary-dark) 100%);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:var(--accent);color:var(--dark);font-weight:700;font-size:.8rem;padding:5px 16px;border-radius:20px;margin-bottom:16px;letter-spacing:.5px}
+  .hero h1{font-size:2.4rem;margin-bottom:12px}
+  .hero p{color:#cbd5e1;max-width:720px;margin:0 auto 26px;font-size:1.05rem}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  section.content{padding:50px 0}
+  h2.sec{font-size:1.7rem;color:var(--primary-dark);margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid var(--accent)}
+  h3{font-size:1.25rem;color:var(--dark);margin:28px 0 12px}
+  h4{font-size:1.05rem;color:var(--primary-dark);margin:22px 0 10px}
+  p{margin-bottom:14px;color:#334155}
+  ul,ol{margin:0 0 16px 26px;color:#334155}
+  li{margin-bottom:8px}
+
+  .box{border-radius:14px;padding:24px 26px;margin:26px 0;border-left:6px solid var(--primary);background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .box h4{margin-top:0}
+  .box.konsep{border-color:var(--accent);background:#fffbeb}
+  .box.kasus{border-color:#6366f1;background:#eef2ff}
+  .box.refleksi{border-color:#a855f7;background:#faf5ff}
+  .box.tips{border-color:var(--green);background:#f0fdf4}
+  .box.waspada{border-color:var(--red);background:#fef2f2}
+  .box.dalil{border-color:var(--primary-dark);background:#f0fdfa}
+  .box.dalil .arab{font-size:1.5rem;text-align:right;direction:rtl;font-family:'Traditional Arabic','Scheherazade',serif;line-height:2.2;color:var(--dark);margin:10px 0;background:#fff;padding:14px 18px;border-radius:10px;border:1px solid var(--border)}
+  .box.dalil .tr{font-style:italic;color:var(--gray)}
+
+  .video-card{background:var(--dark);color:#fff;border-radius:14px;padding:26px;margin:26px 0;text-align:center}
+  .video-card h4{color:var(--accent);margin:0 0 8px}
+  .video-card p{color:#cbd5e1;font-size:.9rem}
+  .video-card a{color:#fff;font-weight:700;border-bottom:2px solid var(--accent)}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06);font-size:.92rem}
+  th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left}
+  td{padding:11px 14px;border-bottom:1px solid var(--border);color:#334155;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#f8fafc}
+
+  .nav-bottom{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:20px 0 50px}
+
+  /* ===== UJI FORMATIF ===== */
+  .ujian{background:linear-gradient(180deg,#f0fdfa,#fff);border-top:4px solid var(--primary);padding:50px 0 70px}
+  .ujian-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .ujian-head{text-align:center;margin-bottom:8px}
+  .ujian-head h2{color:var(--primary-dark);font-size:1.5rem}
+  .ujian-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .ujian-tabs span{background:var(--dark);color:#fff;font-size:.8rem;font-weight:600;padding:7px 16px;border-radius:20px}
+  .ujian-note{text-align:center;font-size:.85rem;color:var(--red);font-weight:600;margin-bottom:20px}
+  fieldset{border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:26px}
+  legend{font-weight:700;color:var(--primary-dark);padding:0 10px;font-size:1.05rem}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px;color:var(--dark)}
+  .field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:.93rem;background:#fff}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .q{border:1px solid var(--border);border-radius:11px;padding:16px 18px;margin-bottom:14px;background:#fcfcfd}
+  .q p{font-weight:600;margin-bottom:10px;color:var(--dark)}
+  .q .opt{display:block;margin-bottom:7px;cursor:pointer;font-size:.92rem;color:#334155}
+  .q .opt input{width:auto;margin-right:8px;accent-color:var(--primary)}
+  .q textarea{min-height:90px}
+  .peringatan{display:none;background:#fef2f2;border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:14px 18px;margin-bottom:20px;font-weight:600;font-size:.9rem}
+  .hasil{display:none;background:var(--dark);color:#fff;border-radius:14px;padding:26px;text-align:center;margin:26px 0}
+  .hasil .num{font-size:3rem;font-weight:800;color:var(--accent)}
+  .hasil .detail{color:#cbd5e1;margin-top:6px}
+  .hasil .status{margin-top:12px;font-size:.9rem;color:#86efac}
+  .aksi{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .info-guru{margin-top:22px;background:#fffbeb;border:1px dashed var(--accent);border-radius:10px;padding:14px 18px;font-size:.85rem;color:var(--gray);text-align:center}
+
+  footer{background:var(--dark);color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem}
+  footer a{color:var(--accent)}
+
+  @media(max-width:700px){.hero h1{font-size:1.7rem}.grid2{grid-template-columns:1fr}}
+  @media print{nav,.hero-btns,.aksi,.video-card a,.peringatan{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body id="top">
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">INFORMATIKA KELAS X</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+      <a href="respon-pembaca.html" target="_blank" rel="noopener" class="btn btn-accent">💬 Respon Pembaca</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="container">
+    <span class="badge">📗 BAB 1 • SEMESTER 1 • PERTEMUAN 3</span>
+    <h1>Etika Penggunaan Komputer</h1>
+    <p>Memahami netiket, keamanan data, hak cipta, cyberbullying, dan tanggung jawab moral sebagai pengguna teknologi di era digital</p>
+    <div class="hero-btns">
+      <a href="sem1-2.html" class="btn btn-outline" style="border-color:#fff;color:#fff">← Pertemuan 2</a>
+      <a href="#sub1" class="btn btn-accent">Mulai Membaca</a>
+      <a href="sem1-4.html" class="btn btn-primary">Pertemuan Berikutnya →</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ISI MATERI ================= -->
+<section class="content">
+  <div class="container">
+
+    <h2 class="sec">Pendahuluan</h2>
+    <p>Pada pertemuan pertama dan kedua, kita telah mempelajari <em>apa itu komputer</em> dan <em>bagaimana sejarahnya</em>. Kini, pada pertemuan ketiga, kita masuk ke pertanyaan paling penting: <strong>bagaimana seharusnya kita menggunakan komputer?</strong> Memiliki komputer yang canggih tanpa etika ibarat memiliki pedang tajam tanpa keterampilan — bisa menjadi alat yang bermanfaat, tetapi juga bisa melukai diri sendiri dan orang lain.</p>
+    <p>Etika penggunaan komputer (sering disebut <strong>etika digital</strong> atau <em>digital ethics</em>) adalah seperangkat nilai, norma, dan prinsip yang mengatur perilaku manusia dalam berinteraksi dengan teknologi informasi. Ini mencakup bagaimana kita berbicara di media sosial, bagaimana kita memperlakukan data pribadi orang lain, bagaimana kita menghargai karya cipta, dan bagaimana kita menjaga diri dari kejahatan siber.</p>
+    <p>Dalam konteks santri dan pelajar Muslim, etika digital bukan sekadar aturan teknis, melainkan <strong>perpanjangan dari akhlak Islam</strong>. Setiap ketikan jari, setiap komentar, setiap unggahan adalah <em>amal</em> yang akan dipertanggungjawabkan. Rasulullah ﷺ bersabda: <em>"Barangsiapa yang beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam."</em> (HR. Bukhari & Muslim). Prinsip ini berlaku sama kuatnya di dunia maya maupun dunia nyata.</p>
+
+    <div class="box dalil">
+      <h4>🕌 Dalil Pembuka: Amanah Lisan dan Jari di Era Digital</h4>
+      <div class="arab">مَا يَلْفِظُ مِنْ قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ</div>
+      <p class="tr">"Tidaklah seorang hamba mengucapkan suatu perkataan melainkan di sisinya terdapat malaikat yang selalu mencatat (perkataan itu)." — (QS. Qaf [50]: 18)</p>
+      <div class="arab">وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ ۚ إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولَٰئِكَ كَانَ عَنْهُ مَسْئُولًا</div>
+      <p class="tr">"Dan janganlah kamu mengikuti apa yang kamu tidak mempunyai pengetahuan tentangnya. Sesungguhnya pendengaran, penglihatan, dan hati, semuanya itu akan diminta pertanggungjawabannya." — (QS. Al-Isra' [17]: 36)</p>
+      <p>Kedua ayat ini adalah <strong>"sistem operasi etika"</strong> yang harus terpasang di benak setiap pengguna teknologi. Di era di mana satu tweet bisa dibaca jutaan orang dalam hitungan detik, prinsip <em>tabayyun</em> (cek-ricek) dan menjaga lisan/jari menjadi lebih krusial dari sebelumnya.</p>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Etika Digital untuk Pelajar</h4>
+      <p>Saksikan penjelasan tentang mengapa etika digital penting dan bagaimana menerapkannya dalam kehidupan sehari-hari.</p>
+      <a href="https://www.youtube.com/results?search_query=etika+digital+netiket+untuk+pelajar+SMA" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <div class="box konsep">
+      <h4>🔑 Konsep Kunci</h4>
+      <p><strong>Etika Digital:</strong> Norma dan nilai yang mengatur perilaku manusia dalam menggunakan teknologi informasi dan komunikasi.</p>
+      <p><strong>Netiket (Netiquette):</strong> Etika berinteraksi di internet — sopan santun dalam berkomunikasi secara online.</p>
+      <p><strong>Keamanan Siber (Cybersecurity):</strong> Praktik melindungi sistem, jaringan, dan data dari serangan digital.</p>
+      <p><strong>Hak Cipta (Copyright):</strong> Hak hukum yang melindungi karya cipta dari penggunaan tanpa izin.</p>
+      <p><strong>Cyberbullying:</strong> Perundungan yang dilakukan melalui media digital.</p>
+    </div>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 1: "Viral karena Hoaks"</h4>
+      <p>Seorang santri bernama Amir menerima pesan berantai di grup WhatsApp yang mengklaim bahwa "seorang ustaz terkenal telah menghina Al-Qur'an". Tanpa mengecek kebenarannya, Amir langsung meneruskan pesan tersebut ke 5 grup lain. Dalam waktu 2 jam, pesan itu viral dan menimbulkan fitnah besar. Ternyata, setelah dicek oleh pengurus pesantren, pesan itu adalah <strong>hoaks</strong> — foto ustaz tersebut diedit dan kutipannya dipalsukan. Amir akhirnya diminta meminta maaf secara publik dan mengikuti pembinaan etika digital.</p>
+      <p><strong>Pembelajaran:</strong> Satu klik "teruskan" tanpa tabayyun dapat merusak reputasi orang lain dan menimbulkan fitnah. Etika digital mengajarkan kita untuk <strong>berhenti, berpikir, dan verifikasi</strong> sebelum membagikan informasi.</p>
+    </div>
+
+    <div class="box refleksi">
+      <h4>💭 Refleksi untuk Peserta Didik &amp; Guru</h4>
+      <p>Guru dapat mengajak siswa melakukan "audit digital" sederhana: <em>"Buka riwayat komentar atau unggahanmu di media sosial selama seminggu terakhir. Apakah ada yang akan kamu sesali jika dibaca oleh orang tuamu atau gurumu? Apakah ada yang bisa melukai perasaan orang lain?"</em> Refleksi ini membantu siswa menyadari bahwa jejak digital itu nyata dan berdampak.</p>
+    </div>
+
+    <!-- ============ 3.1 ============ -->
+    <h2 class="sec" id="sub1">3.1 Landasan Teoretis Etika Digital</h2>
+
+    <h3>3.1.1 Prinsip Etika dalam Islam</h3>
+    <p>Islam memiliki kerangka etika yang komprehensif yang dapat diterapkan dalam penggunaan teknologi:</p>
+    <table>
+      <tr><th>Prinsip Islam</th><th>Makna</th><th>Penerapan di Dunia Digital</th></tr>
+      <tr><td><strong>Amanah</strong></td><td>Menjaga kepercayaan</td><td>Tidak membocorkan data pribadi orang lain, menjaga password</td></tr>
+      <tr><td><strong>Shidq (Jujur)</strong></td><td>Kebenaran dalam perkataan</td><td>Tidak menyebarkan hoaks, tidak memanipulasi foto/video</td></tr>
+      <tr><td><strong>Adl (Keadilan)</strong></td><td>Menempatkan sesuatu pada tempatnya</td><td>Menghargai hak cipta, tidak membajak software</td></tr>
+      <tr><td><strong>Ihsan (Kebaikan)</strong></td><td>Berbuat lebih dari yang diwajibkan</td><td>Menggunakan teknologi untuk dakwah dan kebaikan</td></tr>
+      <tr><td><strong>Haya' (Malu)</strong></td><td>Rasa malu yang mencegah kemungkaran</td><td>Tidak mengunggah konten yang melanggar norma</td></tr>
+      <tr><td><strong>Tabayyun</strong></td><td>Cek-ricek sebelum bertindak</td><td>Verifikasi informasi sebelum membagikan</td></tr>
+    </table>
+
+    <h3>3.1.2 Kerangka Etika Digital Global</h3>
+    <p>Di tingkat global, beberapa kerangka etika digital yang diakui antara lain:</p>
+    <ul>
+      <li><strong>ACM Code of Ethics (Association for Computing Machinery):</strong> Kode etik profesional bagi praktisi TI yang menekankan kontribusi positif bagi masyarakat, menghindari bahaya, dan menghormati privasi.</li>
+      <li><strong>IEEE Code of Ethics:</strong> Standar etika bagi insinyur yang menekankan keselamatan publik, kejujuran, dan kompetensi profesional.</li>
+      <li><strong>UNESCO Guidelines for Digital Ethics:</strong> Panduan PBB yang menekankan hak asasi manusia, inklusi, dan keberlanjutan dalam pengembangan teknologi.</li>
+    </ul>
+
+    <div class="box dalil">
+      <h4>🕌 Hadits tentang Menjaga Lisan (dan Jari)</h4>
+      <div class="arab">مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ</div>
+      <p class="tr">"Barangsiapa yang beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam." — (HR. Bukhari & Muslim)</p>
+      <p>Di era digital, "berkata baik" mencakup mengetik, mengunggah, dan membagikan. "Diam" berarti menahan diri dari komentar negatif, hoaks, dan konten yang tidak bermanfaat.</p>
+    </div>
+
+    <!-- ============ 3.2 ============ -->
+    <h2 class="sec" id="sub2">3.2 Netiket: Etika Berinternet</h2>
+    <p><strong>Netiket</strong> (singkatan dari <em>network etiquette</em>) adalah aturan tidak tertulis tentang sopan santun dalam berinteraksi di internet. Netiket mencakup berbagai aspek komunikasi online:</p>
+
+    <h3>3.2.1 Tabel Perbandingan Etika Online vs Offline</h3>
+    <table>
+      <tr><th>Aspek</th><th>Etika Offline (Dunia Nyata)</th><th>Etika Online (Dunia Maya)</th></tr>
+      <tr><td>Berbicara</td><td>Tatap muka, intonasi jelas</td><td>Gunakan bahasa sopan, hindari ALL CAPS (dianggap berteriak)</td></tr>
+      <tr><td>Privasi</td><td>Tidak mengintip rumah orang</td><td>Tidak mengintip akun/media sosial orang tanpa izin</td></tr>
+      <tr><td>Properti</td><td>Tidak mengambil barang orang</td><td>Tidak membajak software, tidak plagiarisme</td></tr>
+      <tr><td>Percakapan</td><td>Tidak memotong pembicaraan</td><td>Tidak spam, tidak flood chat grup</td></tr>
+      <tr><td>Reputasi</td><td>Tidak menggunjing di belakang</td><td>Tidak cyberbullying, tidak menyebarkan aib</td></tr>
+      <tr><td>Bukti</td><td>Saksi mata</td><td>Tabayyun, cek sumber sebelum share</td></tr>
+    </table>
+
+    <h3>3.2.2 Aturan Dasar Netiket</h3>
+    <ol>
+      <li><strong>Remember the Human:</strong> Ingat bahwa di balik setiap akun ada manusia nyata dengan perasaan.</li>
+      <li><strong>Adhere to the same standards of behavior online that you follow in real life:</strong> Standar etika offline berlaku juga di online.</li>
+      <li><strong>Know where you are in cyberspace:</strong> Setiap platform memiliki norma berbeda (WhatsApp grup keluarga ≠ grup teman).</li>
+      <li><strong>Respect other people's time and bandwidth:</strong> Jangan spam, jangan kirim file besar tanpa peringatan.</li>
+      <li><strong>Make yourself look good online:</strong> Jaga reputasi digital — tulis dengan ejaan yang baik, hindari typo yang membingungkan.</li>
+      <li><strong>Share expert knowledge:</strong> Berbagi ilmu yang bermanfaat, bukan hoaks.</li>
+      <li><strong>Help keep flame wars under control:</strong> Jangan memicu atau memperkeruh perdebatan panas.</li>
+      <li><strong>Respect other people's privacy:</strong> Jangan menyebarkan data pribadi orang lain (doxing).</li>
+      <li><strong>Don't abuse your power:</strong> Admin grup, moderator, atau pemilik akun harus adil.</li>
+      <li><strong>Be forgiving of other people's mistakes:</strong> Maafkan kesalahan kecil orang lain di dunia maya.</li>
+    </ol>
+
+    <!-- ============ 3.3 ============ -->
+    <h2 class="sec" id="sub3">3.3 Keamanan Data dan Privasi</h2>
+    <p>Di era digital, data adalah <strong>"minyak baru"</strong> — sangat berharga dan sering menjadi target kejahatan. Melindungi data pribadi adalah tanggung jawab setiap pengguna.</p>
+
+    <h3>3.3.1 Ancaman Keamanan Siber Umum</h3>
+    <table>
+      <tr><th>Ancaman</th><th>Deskripsi</th><th>Cara Mencegah</th></tr>
+      <tr><td><strong>Phishing</strong></td><td>Penipuan untuk mencuri data (password, kartu kredit) melalui email/pesan palsu</td><td>Jangan klik link mencurigakan, periksa alamat pengirim</td></tr>
+      <tr><td><strong>Malware/Virus</strong></td><td>Program jahat yang merusak sistem atau mencuri data</td><td>Pasang antivirus, jangan download dari sumber tidak resmi</td></tr>
+      <tr><td><strong>Ransomware</strong></td><td>Program yang mengunci data dan meminta tebusan</td><td>Backup data rutin, jangan buka attachment aneh</td></tr>
+      <tr><td><strong>Identity Theft</strong></td><td>Pencurian identitas untuk penipuan</td><td>Jangan share KTP/NISN di media sosial, gunakan password kuat</td></tr>
+      <tr><td><strong>Social Engineering</strong></td><td>Manipulasi psikologis untuk mendapatkan informasi</td><td>Verifikasi identitas penelap/pengirim pesan</td></tr>
+    </table>
+
+    <h3>3.3.2 Praktik Keamanan Data yang Baik</h3>
+    <ul>
+      <li><strong>Password kuat:</strong> Minimal 12 karakter, kombinasi huruf besar/kecil, angka, simbol. Jangan gunakan tanggal lahir atau nama.</li>
+      <li><strong>Two-Factor Authentication (2FA):</strong> Aktifkan verifikasi dua langkah di semua akun penting.</li>
+      <li><strong>Update software:</strong> Selalu update OS dan aplikasi untuk menambal celah keamanan.</li>
+      <li><strong>Backup rutin:</strong> Simpan salinan data penting di cloud atau hardisk eksternal.</li>
+      <li><strong>Waspada Wi-Fi publik:</strong> Hindari transaksi sensitif (banking) di Wi-Fi gratisan.</li>
+      <li><strong>Log out:</strong> Selalu keluar dari akun setelah menggunakan komputer umum (warnet, lab sekolah).</li>
+    </ul>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 2: "Password yang Terlalu Mudah"</h4>
+      <p>Seorang siswa menggunakan password "123456" untuk akun email pribadinya. Suatu hari, akunnya diretas dan peretas mengirim pesan penipuan ke semua kontaknya, meminta transfer uang dengan mengatasnamakan siswa tersebut. Beberapa teman tertipu dan kehilangan uang. Siswa tersebut akhirnya harus meminta maaf satu per satu dan belajar membuat password yang kuat.</p>
+      <p><strong>Pembelajaran:</strong> Password yang lemah adalah pintu terbuka bagi peretas. Keamanan data adalah tanggung jawab pribadi — bukan hanya urusan IT.</p>
+    </div>
+
+    <!-- ============ 3.4 ============ -->
+    <h2 class="sec" id="sub4">3.4 Hak Cipta dan Kekayaan Intelektual</h2>
+    <p><strong>Hak cipta (copyright)</strong> adalah hak hukum yang melindungi karya cipta (tulisan, musik, film, software, foto, dll.) dari penggunaan, penyalinan, atau distribusi tanpa izin pemiliknya. Menghargai hak cipta adalah bentuk <strong>kejujuran intelektual</strong> dan <strong>keadilan</strong> terhadap.creator.</p>
+
+    <h3>3.4.1 Jenis-Jenis Kekayaan Intelektual</h3>
+    <table>
+      <tr><th>Jenis</th><th>Melindungi</th><th>Contoh</th><th>Durasi Perlindungan</th></tr>
+      <tr><td><strong>Hak Cipta (Copyright)</strong></td><td>Karya seni, sastra, musik, software</td><td>Buku, lagu, film, kode program</td><td>Seumur hidup pencipta + 70 tahun</td></tr>
+      <tr><td><strong>Merek (Trademark)</strong></td><td>Logo, nama dagang, slogan</td><td>Logo Apple, "Just Do It" Nike</td><td>10 tahun (dapat diperpanjang)</td></tr>
+      <tr><td><strong>Paten (Patent)</strong></td><td>Penemuan/inovasi teknis</td><td>Teknologi layar sentuh, algoritma</td><td>20 tahun</td></tr>
+      <tr><td><strong>Rahasia Dagang</strong></td><td>Informasi bisnis rahasia</td><td>Resep Coca-Cola, algoritma Google</td><td>Selama dirahasiakan</td></tr>
+    </table>
+
+    <h3>3.4.2 Praktik Menghargai Hak Cipta</h3>
+    <ul>
+      <li><strong>Jangan membajak software:</strong> Gunakan software asli atau alternatif gratis (LibreOffice, GIMP, Canva Free).</li>
+      <li><strong>Beri kredit:</strong> Saat menggunakan foto/karya orang lain, sebutkan sumbernya.</li>
+      <li><strong>Pahami Creative Commons:</strong> Beberapa karya boleh digunakan dengan syarat tertentu (CC BY, CC BY-SA, dll.).</li>
+      <li><strong>Hindari plagiarisme:</strong> Saat menulis tugas, kutip sumber dengan benar.</li>
+      <li><strong>Beli atau sewa:</strong> Untuk musik, film, dan buku, gunakan platform legal (Spotify, Netflix, Gramedia Digital).</li>
+    </ul>
+
+    <div class="box dalil">
+      <h4>🕌 Dalil tentang Kejujuran dan Amanah</h4>
+      <div class="arab">يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَخُونُوا اللَّهَ وَالرَّسُولَ وَتَخُونُوا أَمَانَاتِكُمْ وَأَنْتُمْ تَعْلَمُونَ</div>
+      <p class="tr">"Wahai orang-orang yang beriman! Janganlah kamu mengkhianati Allah dan Rasul (Muhammad) dan (juga) janganlah kamu mengkhianati amanat-amanat yang dipercayakan kepadamu, sedang kamu mengetahui." — (QS. Al-Anfal [8]: 27)</p>
+      <p>Menggunakan software bajakan atau plagiarisme adalah bentuk <strong>pengkhianatan amanah</strong> terhadap hak pencipta. Seorang Muslim harus menjadi teladan dalam kejujuran intelektual.</p>
+    </div>
+
+    <!-- ============ 3.5 ============ -->
+    <h2 class="sec" id="sub5">3.5 Cyberbullying dan Kejahatan Siber</h2>
+    <p><strong>Cyberbullying</strong> adalah perundungan yang dilakukan melalui media digital — bisa berupa komentar jahat, penyebaran foto memalukan, pengucilan dari grup, atau ancaman online. Dampaknya bisa sangat serius: depresi, kecemasan, bahkan bunuh diri.</p>
+
+    <h3>3.5.1 Bentuk-Bentuk Cyberbullying</h3>
+    <table>
+      <tr><th>Bentuk</th><th>Deskripsi</th><th>Contoh</th></tr>
+      <tr><td><strong>Flaming</strong></td><td>Pesan kasar/marah di forum online</td><td>Komentar menghina di kolom Instagram</td></tr>
+      <tr><td><strong>Harassment</strong></td><td>Pengiriman pesan mengganggu berulang</td><td>Spam DM dengan kata-kata negatif</td></tr>
+      <tr><td><strong>Denigration</strong></td><td>Menyebarkan rumor/gosip palsu</td><td>Post status fitnah tentang teman</td></tr>
+      <tr><td><strong>Impersonation</strong></td><td>Mengaku sebagai orang lain</td><td>Membuat akun palsu mengatasnamakan teman</td></tr>
+      <tr><td><strong>Outing</strong></td><td>Menyebarkan rahasia/orasi pribadi</td><td>Share chat pribadi ke grup lain</td></tr>
+      <tr><td><strong>Exclusion</strong></td><td>Sengaja mengucilkan dari grup online</td><td>Remove teman dari grup kelas tanpa alasan</td></tr>
+      <tr><td><strong>Cyberstalking</strong></td><td>Menguntit/mengancam secara online</td><td>Mengirim pesan ancaman berulang</td></tr>
+    </table>
+
+    <h3>3.5.2 Cara Menghadapi Cyberbullying</h3>
+    <ol>
+      <li><strong>Jangan membalas:</strong> Pembalasan justru memperkeruh situasi.</li>
+      <li><strong>Simpan bukti:</strong> Screenshot pesan/komentar sebagai bukti.</li>
+      <li><strong>Blokir dan laporkan:</strong> Gunakan fitur block & report di platform.</li>
+      <li><strong>Cerita ke orang terpercaya:</strong> Orang tua, guru, atau konselor.</li>
+      <li><strong>Laporkan ke pihak berwajib:</strong> Jika ancaman serius, laporkan ke polisi (UU ITE).</li>
+    </ol>
+
+    <div class="box waspada">
+      <h4>⚠️ Miskonsepsi yang Sering Terjadi</h4>
+      <ul>
+        <li>"Yang terjadi di dunia maya tidak nyata" — dampaknya sangat nyata secara psikologis.</li>
+        <li>"Kalau aku tidak kenal korbannya, tidak masalah" — cyberbullying tetap melanggar etika dan hukum.</li>
+        <li>"Password-ku aman karena pendek tapi mudah diingat" — password pendek mudah diretas dalam hitungan detik.</li>
+        <li>"Software bajakan tidak apa-apa karena banyak yang pakai" — tetap melanggar hukum dan etika.</li>
+        <li>"Aku anonim, jadi tidak bisa dilacak" — jejak digital selalu ada dan bisa dilacak.</li>
+      </ul>
+    </div>
+
+    <div class="box tips">
+      <h4>💡 Tips Praktis</h4>
+      <ul>
+        <li>Sebelum mengunggah, tanyakan: <em>"Apakah ini benar? Apakah ini perlu? Apakah ini baik?"</em></li>
+        <li>Gunakan <strong>password manager</strong> untuk mengelola password yang kompleks.</li>
+        <li>Aktifkan <strong>2FA</strong> di semua akun penting (email, media sosial, bank).</li>
+        <li>Jangan share <strong>data sensitif</strong> (KTP, NISN, alamat rumah) di media sosial.</li>
+        <li>Gunakan software <strong>legal</strong> — banyak alternatif gratis yang berkualitas.</li>
+        <li>Jadi <strong>upstander</strong>, bukan bystander — bela korban cyberbullying, jangan diam saja.</li>
+      </ul>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Cara Melindungi Data Pribadi di Internet</h4>
+      <p>Pelajari langkah-langkah praktis menjaga keamanan data dan privasi online.</p>
+      <a href="https://www.youtube.com/results?search_query=keamanan+data+privasi+internet+pelajar" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <h2 class="sec">Kesimpulan</h2>
+    <p>Etika penggunaan komputer adalah fondasi yang menentukan apakah teknologi akan menjadi alat yang memberkahi atau mencelakai. Etika digital mencakup netiket (sopan santun online), keamanan data dan privasi, penghargaan terhadap hak cipta, serta pencegahan cyberbullying dan kejahatan siber.</p>
+    <p>Dalam Islam, etika digital adalah perpanjangan dari akhlak mulia: amanah, jujur, adil, ihsan, haya', dan tabayyun. Setiap ketikan jari adalah amal yang akan dipertanggungjawabkan di akhirat. Seorang santri yang menguasai teknologi tanpa etika ibarat pedang di tangan orang yang tidak terlatih — berbahaya bagi diri sendiri dan orang lain.</p>
+    <p>Pertemuan berikutnya — <strong>Teknik Mengetik 10 Jari</strong> — akan membawa kita ke keterampilan praktis pertama: bagaimana menggunakan keyboard dengan efisien dan profesional, yang juga merupakan bentuk <em>itqan</em> dalam bekerja.</p>
+
+    <div class="box dalil">
+      <h4>🕌 Hikmah Penutup: Tanggung Jawab atas Setiap Ketikan</h4>
+      <div class="arab">وَلَا تَسُبُّوا الَّذِينَ يَدْعُونَ مِنْ دُونِ اللَّهِ فَيَسُبُّوا اللَّهَ عَدْوًا بِغَيْرِ عِلْمٍ</div>
+      <p class="tr">"Dan janganlah kamu memaki sembahan-sembahan yang mereka sembah selain Allah, karena mereka nanti akan memaki Allah dengan melampaui batas tanpa pengetahuan." — (QS. Al-An'am [6]: 108)</p>
+      <p>Ayat ini mengajarkan bahwa <strong>akibat dari tindakan kita bisa lebih besar dari yang kita bayangkan</strong>. Satu komentar negatif bisa memicu rantai kebencian. Satu hoaks bisa merusak reputasi. Maka, gunakan teknologi dengan bijak, penuh tanggung jawab, dan selalu ingat bahwa Allah Maha Melihat.</p>
+    </div>
+
+    <h2 class="sec">📚 Daftar Pustaka</h2>
+    <ul>
+      <li>Al-Qur'an Al-Karim — QS. Qaf [50]: 18; QS. Al-Isra' [17]: 36; QS. Al-Anfal [8]: 27; QS. Al-An'am [6]: 108.</li>
+      <li>Hadits Riwayat Bukhari & Muslim tentang berkata baik atau diam.</li>
+      <li>ACM Code of Ethics and Professional Conduct (2018). Association for Computing Machinery.</li>
+      <li>Floridi, L. (2013). <em>The Ethics of Information</em>. Oxford University Press.</li>
+      <li>Indonesia. (2016). <strong>Undang-Undang No. 19 Tahun 2016 tentang Informasi dan Transaksi Elektronik (UU ITE)</strong>.</li>
+      <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2021). <em>Informatika untuk SMA/MA Kelas X</em>. Jakarta: Kemdikbudristek.</li>
+      <li>Ribble, M. (2015). <em>Digital Citizenship in Schools: Nine Elements All Students Should Know</em> (3rd ed.). ISTE.</li>
+      <li>UNESCO. (2021). <em>Guidelines for the Governance of Digital Platforms</em>. Paris: UNESCO.</li>
+      <li>Wahid, A., &amp; Salim, M. (2020). <strong>Etika Digital: Panduan Berinternet Sehat dan Bertanggung Jawab</strong>. Jakarta: Gramedia.</li>
+    </ul>
+
+    <div class="nav-bottom">
+      <a href="sem1-2.html" class="btn btn-outline">← Pertemuan 2: Sejarah Perkembangan Komputer</a>
+      <a href="#top" class="btn btn-dark">↑ Ke Atas</a>
+      <a href="sem1-4.html" class="btn btn-primary">Pertemuan 4: Teknik Mengetik 10 Jari →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UJI FORMATIF ================= -->
+<section class="ujian" id="ujian">
+  <div class="container">
+    <div class="ujian-card">
+      <div class="ujian-head">
+        <h2>📋 Uji Formatif 3: Etika Penggunaan Komputer</h2>
+        <div class="ujian-tabs">
+          <span>📝 Bagian A: Pilihan Ganda (10 soal, skor 10/soal)</span>
+          <span>✍️ Bagian B: Essay (5 soal, skor 20/soal)</span>
+          <span>📚 Materi: Netiket, keamanan data, hak cipta, cyberbullying, etika digital</span>
+        </div>
+        <p class="ujian-note">⚠️ Mohon lengkapi semua data dan jawaban terlebih dahulu! Jawaban akan terkirim ke email guru.</p>
+      </div>
+
+      <div class="peringatan" id="peringatan"></div>
+
+      <form id="ujianForm" action="https://formsubmit.co/rifaaderahmah3@gmail.com" method="POST">
+        <!-- Konfigurasi formSubmit -->
+        <input type="hidden" name="_subject" value="Hasil Uji Formatif 3 - Etika Penggunaan Komputer - Informatika Kelas X">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="Skor_PG" id="skorPG" value="">
+        <input type="hidden" name="Status_Essay" value="Menunggu penilaian guru (maks. 100)">
+        <input type="hidden" name="Sumber_Materi" value="sem1-3.html - Buku Informatika Kelas X">
+
+        <fieldset>
+          <legend>📋 Data Peserta Didik</legend>
+          <div class="grid2">
+            <div class="field"><label>* Nama Lengkap</label><input type="text" id="nama" name="Nama" placeholder="Nama lengkap santri/siswa"></div>
+            <div class="field"><label>* NIS / NISN</label><input type="text" id="nim" name="NIS" placeholder="Nomor induk"></div>
+            <div class="field"><label>* Kelas</label><input type="text" id="kelas" name="Kelas" placeholder="Contoh: X-1"></div>
+            <div class="field"><label>* Semester</label>
+              <select id="sem" name="Semester">
+                <option value="">Pilih Semester</option>
+                <option>Ganjil (Semester 1)</option>
+                <option>Genap (Semester 2)</option>
+              </select>
+            </div>
+            <div class="field"><label>📅 Tanggal Ujian</label><input type="date" id="tanggal" name="Tanggal"></div>
+            <div class="field"><label>Asrama / Program</label><input type="text" id="asrama" name="Asrama" placeholder="Opsional — contoh: Asrama Al-Khawarizmi"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>📋 Bagian A – Pilihan Ganda</legend>
+          <div class="q"><p>1. Etika berinteraksi di internet disebut...</p>
+            <label class="opt"><input type="radio" name="q1" value="a"> a. Etiket</label>
+            <label class="opt"><input type="radio" name="q1" value="b"> b. Netiket</label>
+            <label class="opt"><input type="radio" name="q1" value="c"> c. Moralitas</label>
+            <label class="opt"><input type="radio" name="q1" value="d"> d. Sopan santun</label></div>
+          <div class="q"><p>2. Prinsip Islam yang berarti "cek-ricek sebelum bertindak" dan sangat relevan dengan etika digital adalah...</p>
+            <label class="opt"><input type="radio" name="q2" value="a"> a. Amanah</label>
+            <label class="opt"><input type="radio" name="q2" value="b"> b. Ihsan</label>
+            <label class="opt"><input type="radio" name="q2" value="c"> c. Tabayyun</label>
+            <label class="opt"><input type="radio" name="q2" value="d"> d. Haya'</label></div>
+          <div class="q"><p>3. Ancaman siber yang menggunakan email/pesan palsu untuk mencuri data pribadi disebut...</p>
+            <label class="opt"><input type="radio" name="q3" value="a"> a. Malware</label>
+            <label class="opt"><input type="radio" name="q3" value="b"> b. Phishing</label>
+            <label class="opt"><input type="radio" name="q3" value="c"> c. Ransomware</label>
+            <label class="opt"><input type="radio" name="q3" value="d"> d. Spyware</label></div>
+          <div class="q"><p>4. Praktik mengirim pesan berulang untuk mengganggu seseorang di media sosial termasuk bentuk cyberbullying...</p>
+            <label class="opt"><input type="radio" name="q4" value="a"> a. Flaming</label>
+            <label class="opt"><input type="radio" name="q4" value="b"> b. Harassment</label>
+            <label class="opt"><input type="radio" name="q4" value="c"> c. Outing</label>
+            <label class="opt"><input type="radio" name="q4" value="d"> d. Exclusion</label></div>
+          <div class="q"><p>5. Hak hukum yang melindungi karya cipta (tulisan, musik, software) dari penggunaan tanpa izin disebut...</p>
+            <label class="opt"><input type="radio" name="q5" value="a"> a. Paten</label>
+            <label class="opt"><input type="radio" name="q5" value="b"> b. Merek</label>
+            <label class="opt"><input type="radio" name="q5" value="c"> c. Hak cipta</label>
+            <label class="opt"><input type="radio" name="q5" value="d"> d. Rahasia dagang</label></div>
+          <div class="q"><p>6. Dalam netiket, menulis pesan dengan HURUF KAPITAL SEMUA diartikan sebagai...</p>
+            <label class="opt"><input type="radio" name="q6" value="a"> a. Menekankan pentingnya pesan</label>
+            <label class="opt"><input type="radio" name="q6" value="b"> b. Berteriak/marah</label>
+            <label class="opt"><input type="radio" name="q6" value="c"> c. Sopan santun</label>
+            <label class="opt"><input type="radio" name="q6" value="d"> d. Formalitas</label></div>
+          <div class="q"><p>7. Langkah pertama yang harus dilakukan saat menghadapi cyberbullying adalah...</p>
+            <label class="opt"><input type="radio" name="q7" value="a"> a. Membalas dengan keras</label>
+            <label class="opt"><input type="radio" name="q7" value="b"> b. Memblokir dan menyimpan bukti</label>
+            <label class="opt"><input type="radio" name="q7" value="c"> c. Menghapus akun media sosial</label>
+            <label class="opt"><input type="radio" name="q7" value="d"> d. Diam saja dan tidak cerita siapa-siapa</label></div>
+          <div class="q"><p>8. Ayat Al-Qur'an yang mengajarkan untuk tidak mengikuti sesuatu yang tidak kita ketahui (relevan dengan hoaks) adalah...</p>
+            <label class="opt"><input type="radio" name="q8" value="a"> a. QS. Al-Fatihah: 1</label>
+            <label class="opt"><input type="radio" name="q8" value="b"> b. QS. Al-Ikhlas: 1</label>
+            <label class="opt"><input type="radio" name="q8" value="c"> c. QS. Al-Isra': 36</label>
+            <label class="opt"><input type="radio" name="q8" value="d"> d. QS. An-Nas: 1</label></div>
+          <div class="q"><p>9. Password yang kuat seharusnya...</p>
+            <label class="opt"><input type="radio" name="q9" value="a"> a. Menggunakan tanggal lahir agar mudah diingat</label>
+            <label class="opt"><input type="radio" name="q9" value="b"> b. Minimal 12 karakter dengan kombinasi huruf, angka, simbol</label>
+            <label class="opt"><input type="radio" name="q9" value="c"> c. Sama untuk semua akun agar tidak lupa</label>
+            <label class="opt"><input type="radio" name="q9" value="d"> d. Hanya angka sederhana seperti 123456</label></div>
+          <div class="q"><p>10. Menggunakan software bajakan melanggar prinsip Islam...</p>
+            <label class="opt"><input type="radio" name="q10" value="a"> a. Ihsan</label>
+            <label class="opt"><input type="radio" name="q10" value="b"> b. Haya'</label>
+            <label class="opt"><input type="radio" name="q10" value="c"> c. Amanah dan Adl (kejujuran & keadilan)</label>
+            <label class="opt"><input type="radio" name="q10" value="d"> d. Tabayyun</label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>✍️ Bagian B – Essay</legend>
+          <div class="q"><p>1. Jelaskan konsep netiket dan mengapa etika berinternet sama pentingnya dengan etika di dunia nyata! Berikan 3 contoh penerapan netiket dalam kehidupan sehari-hari!</p>
+            <textarea name="Essay_1" id="e1" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>2. Analisis ancaman phishing dan ransomware! Jelaskan cara kerjanya dan langkah-langkah praktis untuk mencegah kedua ancaman tersebut!</p>
+            <textarea name="Essay_2" id="e2" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>3. Jelaskan perbedaan hak cipta, merek, paten, dan rahasia dagang! Mengapa menghargai hak cipta merupakan bentuk kejujuran intelektual dan keadilan?</p>
+            <textarea name="Essay_3" id="e3" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>4. Uraikan 3 bentuk cyberbullying beserta dampaknya! Rancang langkah-langkah konkret yang dapat dilakukan santri untuk mencegah dan menghadapi cyberbullying di lingkungan pesantren!</p>
+            <textarea name="Essay_4" id="e4" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>5. Berdasarkan QS. Al-Isra' [17]: 36 dan QS. Al-Anfal [8]: 27, jelaskan bagaimana prinsip tabayyun dan amanah dapat menjadi "sistem operasi etika" bagi pengguna teknologi di era digital!</p>
+            <textarea name="Essay_5" id="e5" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+        </fieldset>
+
+        <!-- HASIL -->
+        <div class="hasil" id="hasil">
+          <p style="color:#cbd5e1;margin:0">📊 Hasil Uji Formatif</p>
+          <div class="num" id="hasilNum">0</div>
+          <div class="detail" id="hasilDetail">Bagian A (PG): 0/100 | Bagian B (Essay): dinilai guru (maks 100)</div>
+          <div class="status" id="hasilStatus"></div>
+        </div>
+
+        <div class="aksi">
+          <button type="button" class="btn btn-accent" onclick="kirimJawaban()">✉️ KIRIM JAWABAN &amp; LIHAT HASIL</button>
+          <button type="button" class="btn btn-primary" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-dark" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-outline" onclick="emailGuru()">✉️ KIRIM EMAIL GURU</button>
+          <button type="button" class="btn btn-outline" style="border-color:var(--red);color:var(--red)" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <div class="info-guru">
+          Jawaban terkirim ke <strong>rifaaderahmah3@gmail.com</strong> (Rifa Ade Rahmah — Pondok Pesantren ABI Center) dalam format email rapi via formSubmit.co. Bagian essay dinilai manual oleh guru.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Rifa Ade Rahmah — Pondok Pesantren ABI Center | <a href="index.html">Kembali ke Beranda</a></p>
+  <p style="font-style:italic;color:#cbd5e1">"Ilmu adalah cahaya, dan teknologi adalah sayap."</p>
+</footer>
+
+<script>
+/* ============ KONFIGURASI ============ */
+const EMAIL_GURU = "rifaaderahmah3@gmail.com";
+const KUNCI = {q1:"b",q2:"c",q3:"b",q4:"b",q5:"c",q6:"b",q7:"b",q8:"c",q9:"b",q10:"c"};
+const SOAL_PG = [
+ ["q1","Etika berinteraksi di internet disebut..."],
+ ["q2","Prinsip Islam 'cek-ricek sebelum bertindak'..."],
+ ["q3","Ancaman siber dengan email/pesan palsu..."],
+ ["q4","Cyberbullying dengan pesan berulang..."],
+ ["q5","Hak hukum melindungi karya cipta..."],
+ ["q6","Menulis dengan HURUF KAPITAL SEMUA diartikan..."],
+ ["q7","Langkah pertama menghadapi cyberbullying..."],
+ ["q8","Ayat Al-Qur'an tentang tidak mengikuti yang tidak diketahui..."],
+ ["q9","Password yang kuat seharusnya..."],
+ ["q10","Software bajakan melanggar prinsip Islam..."]
+];
+const ESSAY_NAMA = ["e1","e2","e3","e4","e5"];
+
+/* ============ UTILITAS ============ */
+function val(id){const el=document.getElementById(id);return el?el.value.trim():"";}
+function radioVal(name){const el=document.querySelector(`input[name="${name}"]:checked`);return el?el.value:"";}
+function tampilPeringatan(pesan){
+  const p=document.getElementById("peringatan");
+  p.innerHTML=pesan;p.style.display="block";
+  p.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function sembunyikanPeringatan(){document.getElementById("peringatan").style.display="none";}
+
+function validasi(){
+  const err=[];
+  if(!val("nama"))err.push("Nama Lengkap wajib diisi");
+  if(!val("nim"))err.push("NIS/NISN wajib diisi");
+  if(!val("kelas"))err.push("Kelas wajib diisi");
+  if(!val("sem"))err.push("Semester wajib dipilih");
+  if(!val("tanggal"))err.push("Tanggal Ujian wajib diisi");
+  let pgKosong=0;
+  for(let i=1;i<=10;i++){if(!radioVal("q"+i))pgKosong++;}
+  if(pgKosong)err.push(`Masih ada ${pgKosong} soal Pilihan Ganda yang belum dijawab`);
+  let esKosong=0;
+  ESSAY_NAMA.forEach(id=>{if(val(id).length<10)esKosong++;});
+  if(esKosong)err.push(`Masih ada ${esKosong} soal Essay yang belum dijawab (minimal 10 karakter)`);
+  if(err.length){
+    tampilPeringatan("⚠️ Mohon lengkapi data dan jawaban terlebih dahulu!<br>"+err.map(e=>"• "+e).join("<br>"));
+    return false;
+  }
+  sembunyikanPeringatan();return true;
+}
+
+function hitungSkor(){
+  let skor=0;const detail=[];
+  for(let i=1;i<=10;i++){
+    const nama="q"+i,jwb=radioVal(nama);
+    const benar=KUNCI[nama];
+    if(jwb===benar)skor+=10;
+    detail.push({no:i,soal:SOAL_PG[i-1][1],jwb:jwb,benar:benar,skor:jwb===benar?10:0});
+  }
+  return {skor,detail};
+}
+
+function tampilkanHasil(skor){
+  const h=document.getElementById("hasil");
+  h.style.display="block";
+  document.getElementById("hasilNum").textContent=skor;
+  document.getElementById("hasilDetail").textContent=
+    "Bagian A (PG): "+skor+"/100 | Bagian B (Essay): dinilai guru (maks 100)";
+  document.getElementById("hasilStatus").textContent="";
+  h.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ============ AKSI UTAMA ============ */
+function kirimJawaban(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  document.getElementById("skorPG").value=skor+" / 100";
+  tampilkanHasil(skor);
+  const btn=event.target;btn.disabled=true;btn.textContent="⏳ Mengirim...";
+  const form=document.getElementById("ujianForm");
+  fetch("https://formsubmit.co/ajax/"+EMAIL_GURU,{
+    method:"POST",body:new FormData(form)
+  }).then(r=>r.json()).then(()=>{
+    document.getElementById("hasilStatus").textContent="✅ Jawaban berhasil dikirim ke email guru. Terima kasih!";
+    btn.textContent="✅ TERKIRIM";
+  }).catch(()=>{
+    document.getElementById("hasilStatus").textContent="⚠️ Kirim via AJAX gagal, beralih ke form email...";
+    form.submit();
+  });
+}
+
+function unduhPDF(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  tampilkanHasil(skor);
+  const rowsPG=detail.map(d=>`<tr><td>${d.no}</td><td>${d.soal}</td>
+    <td>${d.jwb||"—"}</td><td>${d.benar}</td><td>${d.skor}</td></tr>`).join("");
+  const es=ESSAY_NAMA.map((id,i)=>`<div class="essay"><b>${i+1}. ${["Netiket & contoh penerapan","Phishing & ransomware + pencegahan","Hak cipta, merek, paten, rahasia dagang","Cyberbullying + langkah pencegahan","QS Al-Isra' 36 & Al-Anfal 27: tabayyun & amanah"][i]}</b><br><i>Jawaban:</i> ${val(id).replace(/\n/g,"<br>")}</div>`).join("");
+  const html=`<html><head><meta charset="utf-8"><title>Uji Formatif 3 - ${val("nama")}</title>
+  <style>body{font-family:Georgia,serif;padding:30px;color:#111}h1{font-size:18px}table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}th,td{border:1px solid #999;padding:6px;text-align:left}.essay{border:1px solid #ccc;padding:10px;margin:8px 0;font-size:12px}.skor{font-size:16px;font-weight:bold;color:#0f766e}</style>
+  </head><body>
+  <h1>UJI FORMATIF 3 — ETIKA PENGGUNAAN KOMPUTER<br><small>Informatika Kelas X — Rifa Ade Rahmah | Pondok Pesantren ABI Center</small></h1>
+  <p>Nama: <b>${val("nama")}</b> | NIS: ${val("nim")} | Kelas: ${val("kelas")} | Semester: ${val("sem")} | Tanggal: ${val("tanggal")}</p>
+  <p class="skor">Skor Bagian A (PG): ${skor}/100 — Bagian B (Essay): dinilai guru</p>
+  <h3>Bagian A — Pilihan Ganda</h3>
+  <table><tr><th>No</th><th>Soal</th><th>Jawaban</th><th>Kunci</th><th>Skor</th></tr>${rowsPG}</table>
+  <h3>Bagian B — Essay</h3>${es}
+  <script>window.onload=function(){window.print();}<\/script>
+  </body></html>`;
+  const w=window.open("","_blank");w.document.write(html);w.document.close();
+}
+
+function unduhSkor(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  const baris=detail.map(d=>`${d.no}. Jawaban: ${d.jwb||"—"} | Kunci: ${d.benar} | Skor: ${d.skor}`).join("\n");
+  const teks=`HASIL UJI FORMATIF 3 — ETIKA PENGGUNAAN KOMPUTER
+Informatika Kelas X — Rifa Ade Rahmah (Pondok Pesantren ABI Center)
+=====================================================
+Nama    : ${val("nama")}
+NIS     : ${val("nim")}
+Kelas   : ${val("kelas")}
+Semester: ${val("sem")}
+Tanggal : ${val("tanggal")}
+-----------------------------------------------------
+SKOR BAGIAN A (PG): ${skor}/100
+SKOR BAGIAN B (Essay): Dinilai guru (maks 100)
+-----------------------------------------------------
+${baris}`;
+  const blob=new Blob([teks],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="Skor_UjiFormatif3_"+(val("nama").replace(/\s+/g,"_")||"peserta")+".txt";
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+function emailGuru(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  const subjek=encodeURIComponent("Hasil Uji Formatif 3 - "+val("nama")+" ("+val("kelas")+")");
+  const isi=encodeURIComponent("Nama: "+val("nama")+"\nNIS: "+val("nim")+"\nKelas: "+val("kelas")+"\nSemester: "+val("sem")+"\nTanggal: "+val("tanggal")+"\n\nSkor PG: "+skor+"/100\nEssay: dinilai manual\n\n(Jawaban lengkap terkirim otomatis via tombol KIRIM JAWABAN)");
+  window.open("mailto:"+EMAIL_GURU+"?subject="+subjek+"&body="+isi,"_blank");
+}
+
+function mulaiUlang(){
+  if(!confirm("Yakin ingin mengosongkan semua jawaban dan memulai ulang?"))return;
+  document.getElementById("ujianForm").reset();
+  document.getElementById("hasil").style.display="none";
+  sembunyikanPeringatan();
+  window.scrollTo({top:document.getElementById("ujian").offsetTop-70,behavior:"smooth"});
+}
+
+/* Isi tanggal otomatis */
+document.addEventListener("DOMContentLoaded",()=>{
+  const t=document.getElementById("tanggal");
+  if(t&&!t.value)t.value=new Date().toISOString().slice(0,10);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 6: Ribbon File dan Home — Informatika Kelas X</title>
+<style>
+  :root{--primary:#0d9488;--primary-dark:#0f766e;--accent:#f59e0b;--dark:#0f172a;--gray:#475569;--light:#f8fafc;--border:#e2e8f0;--green:#16a34a;--red:#dc2626}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--dark);background:var(--light);line-height:1.7}
+  a{text-decoration:none}
+  .container{max-width:960px;margin:0 auto;padding:0 20px}
+
+  nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);color:#fff}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:960px;margin:0 auto;flex-wrap:wrap;gap:10px}
+  .nav-brand{font-weight:700;color:var(--accent)}
+  .nav-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .nav-links a{color:#cbd5e1;font-size:.9rem;transition:.2s}
+  .nav-links a:hover{color:#fff}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-accent{background:var(--accent);color:var(--dark)}
+  .btn-accent:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .btn-outline{border:2px solid var(--primary);color:var(--primary);background:#fff}
+  .btn-outline:hover{background:var(--primary);color:#fff}
+  .btn-dark{background:var(--dark);color:#fff}
+  .btn-dark:hover{background:#1e293b}
+  .nav-links .btn{padding:7px 16px;font-size:.82rem}
+
+  .hero{background:linear-gradient(135deg,var(--dark) 0%,#1e3a5f 60%,var(--primary-dark) 100%);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:var(--accent);color:var(--dark);font-weight:700;font-size:.8rem;padding:5px 16px;border-radius:20px;margin-bottom:16px;letter-spacing:.5px}
+  .hero h1{font-size:2.4rem;margin-bottom:12px}
+  .hero p{color:#cbd5e1;max-width:720px;margin:0 auto 26px;font-size:1.05rem}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  section.content{padding:50px 0}
+  h2.sec{font-size:1.7rem;color:var(--primary-dark);margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid var(--accent)}
+  h3{font-size:1.25rem;color:var(--dark);margin:28px 0 12px}
+  h4{font-size:1.05rem;color:var(--primary-dark);margin:22px 0 10px}
+  p{margin-bottom:14px;color:#334155}
+  ul,ol{margin:0 0 16px 26px;color:#334155}
+  li{margin-bottom:8px}
+
+  .box{border-radius:14px;padding:24px 26px;margin:26px 0;border-left:6px solid var(--primary);background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .box h4{margin-top:0}
+  .box.konsep{border-color:var(--accent);background:#fffbeb}
+  .box.kasus{border-color:#6366f1;background:#eef2ff}
+  .box.refleksi{border-color:#a855f7;background:#faf5ff}
+  .box.tips{border-color:var(--green);background:#f0fdf4}
+  .box.waspada{border-color:var(--red);background:#fef2f2}
+  .box.dalil{border-color:var(--primary-dark);background:#f0fdfa}
+  .box.dalil .arab{font-size:1.5rem;text-align:right;direction:rtl;font-family:'Traditional Arabic','Scheherazade',serif;line-height:2.2;color:var(--dark);margin:10px 0;background:#fff;padding:14px 18px;border-radius:10px;border:1px solid var(--border)}
+  .box.dalil .tr{font-style:italic;color:var(--gray)}
+
+  .video-card{background:var(--dark);color:#fff;border-radius:14px;padding:26px;margin:26px 0;text-align:center}
+  .video-card h4{color:var(--accent);margin:0 0 8px}
+  .video-card p{color:#cbd5e1;font-size:.9rem}
+  .video-card a{color:#fff;font-weight:700;border-bottom:2px solid var(--accent)}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06);font-size:.92rem}
+  th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left}
+  td{padding:11px 14px;border-bottom:1px solid var(--border);color:#334155;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#f8fafc}
+
+  .nav-bottom{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:20px 0 50px}
+
+  /* ===== UJI FORMATIF ===== */
+  .ujian{background:linear-gradient(180deg,#f0fdfa,#fff);border-top:4px solid var(--primary);padding:50px 0 70px}
+  .ujian-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .ujian-head{text-align:center;margin-bottom:8px}
+  .ujian-head h2{color:var(--primary-dark);font-size:1.5rem}
+  .ujian-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .ujian-tabs span{background:var(--dark);color:#fff;font-size:.8rem;font-weight:600;padding:7px 16px;border-radius:20px}
+  .ujian-note{text-align:center;font-size:.85rem;color:var(--red);font-weight:600;margin-bottom:20px}
+  fieldset{border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:26px}
+  legend{font-weight:700;color:var(--primary-dark);padding:0 10px;font-size:1.05rem}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px;color:var(--dark)}
+  .field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:.93rem;background:#fff}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .q{border:1px solid var(--border);border-radius:11px;padding:16px 18px;margin-bottom:14px;background:#fcfcfd}
+  .q p{font-weight:600;margin-bottom:10px;color:var(--dark)}
+  .q .opt{display:block;margin-bottom:7px;cursor:pointer;font-size:.92rem;color:#334155}
+  .q .opt input{width:auto;margin-right:8px;accent-color:var(--primary)}
+  .q textarea{min-height:90px}
+  .peringatan{display:none;background:#fef2f2;border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:14px 18px;margin-bottom:20px;font-weight:600;font-size:.9rem}
+  .hasil{display:none;background:var(--dark);color:#fff;border-radius:14px;padding:26px;text-align:center;margin:26px 0}
+  .hasil .num{font-size:3rem;font-weight:800;color:var(--accent)}
+  .hasil .detail{color:#cbd5e1;margin-top:6px}
+  .hasil .status{margin-top:12px;font-size:.9rem;color:#86efac}
+  .aksi{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .info-guru{margin-top:22px;background:#fffbeb;border:1px dashed var(--accent);border-radius:10px;padding:14px 18px;font-size:.85rem;color:var(--gray);text-align:center}
+
+  footer{background:var(--dark);color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem}
+  footer a{color:var(--accent)}
+
+  @media(max-width:700px){.hero h1{font-size:1.7rem}.grid2{grid-template-columns:1fr}}
+  @media print{nav,.hero-btns,.aksi,.video-card a,.peringatan{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body id="top">
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">INFORMATIKA KELAS X</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+      <a href="respon-pembaca.html" target="_blank" rel="noopener" class="btn btn-accent">💬 Respon Pembaca</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="container">
+    <span class="badge">📗 BAB 1 • SEMESTER 1 • PERTEMUAN 6</span>
+    <h1>Ribbon File dan Home</h1>
+    <p>Mendalami Backstage View (tab File) dan tab Home: manajemen dokumen, clipboard, format font, paragraf, styles, serta editing sebagai fondasi dokumen profesional</p>
+    <div class="hero-btns">
+      <a href="sem1-5.html" class="btn btn-outline" style="border-color:#fff;color:#fff">← Pertemuan 5</a>
+      <a href="#sub1" class="btn btn-accent">Mulai Membaca</a>
+      <a href="sem1-7.html" class="btn btn-primary">Pertemuan Berikutnya →</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ISI MATERI ================= -->
+<section class="content">
+  <div class="container">
+
+    <h2 class="sec">Pendahuluan</h2>
+    <p>Pada pertemuan kelima, kita telah mengenal <em>antarmuka Microsoft Word secara umum</em>. Kini, pada pertemuan keenam, kita akan membedah dua tab paling fundamental: <strong>tab File</strong> (yang mengelola dokumen secara keseluruhan) dan <strong>tab Home</strong> (yang mengelola isi dan tampilan teks di dalam dokumen). Kedua tab ini akan menjadi "senjata utama" dalam hampir setiap sesi mengetik.</p>
+    <p><strong>Tab File</strong> membuka <em>Backstage View</em> — pusat kendali level dokumen: membuat baru, membuka, menyimpan, mencetak, berbagi, mengekspor, dan mengatur opsi aplikasi. Sementara <strong>tab Home</strong> berisi perintah yang paling sering digunakan: clipboard (cut/copy/paste), font (jenis huruf, ukuran, tebal/miring/garis bawah), paragraf (perataan, spasi, bullet), styles (gaya heading), dan editing (find/replace/select).</p>
+    <p>Menguasai kedua tab ini berarti kita mampu <strong>mengelola dokumen dari lahir hingga mati</strong> — dari pembuatan, penyuntingan, hingga pencetakan. Dalam Islam, setiap pekerjaan yang dikerjakan dengan rapi dan profesional disebut <em>itqan</em>. Rasulullah ﷺ bersabda: <em>"Sesungguhnya Allah mencintai apabila salah seorang di antara kalian mengerjakan suatu pekerjaan, ia melakukannya dengan itqan."</em> (HR. Al-Baihaqi). Dokumen Word yang rapi — dengan format konsisten, ejaan benar, dan struktur jelas — adalah wujud itqan di era digital.</p>
+
+    <div class="box dalil">
+      <h4>🕌 Dalil Pembuka: Kemudahan dan Itqan dalam Bekerja</h4>
+      <div class="arab">يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ</div>
+      <p class="tr">"Allah menghendaki kemudahan bagimu, dan tidak menghendaki kesukaran bagimu." — (QS. Al-Baqarah [2]: 185)</p>
+      <div class="arab">إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ</div>
+      <p class="tr">"Sesungguhnya Allah mencintai apabila salah seorang di antara kalian mengerjakan suatu pekerjaan, ia melakukannya dengan itqan (profesional/sempurna)." — (HR. Al-Baihaqi)</p>
+      <p>Kedua dalil ini saling melengkapi: Allah memberikan <strong>kemudahan</strong> (shortcut, AutoSave, Format Painter) agar kita dapat bekerja dengan <strong>itqan</strong> (rapi, konsisten, profesional). Menguasai tab File dan Home adalah cara kita mensyukuri kemudahan tersebut.</p>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Mengenal Tab File dan Home di Microsoft Word</h4>
+      <p>Tour lengkap Backstage View dan semua grup perintah di tab Home.</p>
+      <a href="https://www.youtube.com/results?search_query=tab+file+home+microsoft+word+pemula" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <div class="box konsep">
+      <h4>🔑 Konsep Kunci</h4>
+      <p><strong>Backstage View:</strong> Tampilan penuh layar yang muncul saat tab File diklik, berisi perintah level dokumen (New, Open, Save, Print, dll.).</p>
+      <p><strong>Clipboard:</strong> Area penyimpanan sementara untuk Cut, Copy, Paste, dan Format Painter.</p>
+      <p><strong>Font:</strong> Jenis huruf (typeface), ukuran, dan gaya (Bold, Italic, Underline) teks.</p>
+      <p><strong>Paragraph:</strong> Pengaturan perataan, spasi, indentasi, bullet, dan numbering.</p>
+      <p><strong>Styles:</strong> Kumpulan format siap pakai (Heading 1, Heading 2, Normal) untuk konsistensi dokumen.</p>
+    </div>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 1: "Dokumen Berantakan karena Format Tidak Konsisten"</h4>
+      <p>Seorang santri bernama Aisyah mengetik makalah 15 halaman untuk tugas Fiqih. Ia menggunakan 5 jenis font berbeda (Times New Roman, Arial, Calibri, Comic Sans, dan Georgia), ukuran font bervariasi (10, 11, 12, 14, 16), dan perataan paragraf tidak konsisten (ada yang rata kiri, ada yang rata tengah, ada yang justify). Saat dikumpulkan, gurunya mengembalikan makalah tersebut dengan catatan: <em>"Format berantakan. Rapikan ulang."</em> Aisyah harus menghabiskan 3 jam hanya untuk merapikan format — padahal isinya sudah bagus.</p>
+      <p><strong>Pembelajaran:</strong> Konsistensi format adalah bagian dari itqan. Gunakan <strong>Styles</strong> (Heading 1, Heading 2, Normal) dan <strong>Format Painter</strong> untuk memastikan seluruh dokumen seragam. Lebih baik investasikan 10 menit di awal untuk mengatur styles daripada 3 jam di akhir untuk merapikan.</p>
+    </div>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 2: "Salah Kirim File yang Belum Difinalisasi"</h4>
+      <p>Ustadz meminta tugas dikumpulkan dalam format PDF. Seorang siswa mengirim file <code>.docx</code> yang masih dalam proses revisi — ada komentar margin, track changes aktif, dan beberapa paragraf masih berwarna merah (tanda belum final). Saat dibuka di komputer ustadz (yang menggunakan versi Word berbeda), formatnya berantakan: font berubah, gambar bergeser, dan nomor halaman hilang. Siswa tersebut diminta mengumpulkan ulang.</p>
+      <p><strong>Pembelajaran:</strong> Sebelum mengirim file, selalu lakukan <strong>Export to PDF</strong> (File → Export → Create PDF/XPS) atau <strong>Save As → PDF</strong>. PDF mengunci format agar tampil sama di semua perangkat. Juga, matikan Track Changes dan hapus komentar sebelum finalisasi.</p>
+    </div>
+
+    <div class="box refleksi">
+      <h4>💭 Refleksi untuk Peserta Didik &amp; Guru</h4>
+      <p>Guru dapat memulai praktik dengan tugas: <em>"Buka dokumen makalah terakhir yang kamu buat. Hitung berapa jenis font yang kamu gunakan. Jika lebih dari 2, rapikan menggunakan Styles."</em> Refleksi ini menyadarkan siswa bahwa konsistensi format adalah keterampilan yang perlu dilatih, bukan bakat alami.</p>
+    </div>
+
+    <!-- ============ 6.1 ============ -->
+    <h2 class="sec" id="sub1">6.1 Tab File: Backstage View</h2>
+    <p>Tab <strong>File</strong> berbeda dengan tab ribbon lainnya. Saat diklik, ia membuka <strong>Backstage View</strong> — tampilan penuh layar yang berisi perintah level dokumen (bukan level konten). Backstage View adalah "ruang kendali" untuk seluruh siklus hidup dokumen.</p>
+
+    <h3>6.1.1 Perintah Utama di Backstage View</h3>
+    <table>
+      <tr><th>Perintah</th><th>Shortcut</th><th>Fungsi</th><th>Kapan Digunakan</th></tr>
+      <tr><td><strong>Info</strong></td><td>—</td><td>Menampilkan metadata dokumen (penulis, ukuran, versi), proteksi, dan inspect document</td><td>Mengecek properti atau melindungi dokumen</td></tr>
+      <tr><td><strong>New</strong></td><td>Ctrl+N</td><td>Membuat dokumen baru (blank atau dari template)</td><td>Memulai dokumen baru</td></tr>
+      <tr><td><strong>Open</strong></td><td>Ctrl+O</td><td>Membuka dokumen yang sudah ada</td><td>Melanjutkan pekerjaan lama</td></tr>
+      <tr><td><strong>Save</strong></td><td>Ctrl+S</td><td>Menyimpan perubahan ke file yang sudah ada</td><td>Setiap beberapa menit — jadikan refleks</td></tr>
+      <tr><td><strong>Save As</strong></td><td>F12</td><td>Menyimpan salinan dengan nama/lokasi/format baru</td><td>Versi berbeda, ubah format (.docx → .pdf)</td></tr>
+      <tr><td><strong>Print</strong></td><td>Ctrl+P</td><td>Mencetak dokumen (dengan preview)</td><td>Sebelum mencetak fisik</td></tr>
+      <tr><td><strong>Share</strong></td><td>—</td><td>Membagikan via email, OneDrive, atau link</td><td>Kolaborasi atau pengiriman</td></tr>
+      <tr><td><strong>Export</strong></td><td>—</td><td>Mengekspor ke PDF/XPS atau mengubah tipe file</td><td>Mengunci format untuk distribusi</td></tr>
+      <tr><td><strong>Close</strong></td><td>—</td><td>Menutup dokumen (aplikasi tetap terbuka)</td><td>Selesai dengan satu file</td></tr>
+      <tr><td><strong>Account</strong></td><td>—</td><td>Informasi akun Microsoft dan tema Office</td><td>Mengelola lisensi dan preferensi</td></tr>
+      <tr><td><strong>Options</strong></td><td>—</td><td>Pengaturan lanjutan Word (AutoRecover, bahasa, proofing)</td><td>Kustomisasi aplikasi</td></tr>
+    </table>
+
+    <h3>6.1.2 Perbedaan Save, Save As, dan Export</h3>
+    <table>
+      <tr><th>Perintah</th><th>Perilaku</th><th>Format Hasil</th><th>Contoh Penggunaan</th></tr>
+      <tr><td><strong>Save</strong></td><td>Menimpa file yang sudah ada dengan perubahan terbaru</td><td>Sama dengan format asli (.docx)</td><td>Menyimpan progres kerja setiap 5 menit</td></tr>
+      <tr><td><strong>Save As</strong></td><td>Menyimpan salinan dengan nama/lokasi/format baru; file asli tetap utuh</td><td>Bisa .docx, .pdf, .txt, .rtf, dll.</td><td>Membuat versi revisi: <code>Makalah_v1.docx</code> → <code>Makalah_v2.docx</code></td></tr>
+      <tr><td><strong>Export → Create PDF</strong></td><td>Menghasilkan file PDF dengan format terkunci</td><td>.pdf</td><td>Mengumpulkan tugas ke guru agar format tidak berantakan</td></tr>
+    </table>
+    <p><strong>Tips:</strong> Gunakan <strong>Save As</strong> saat ingin membuat versi baru tanpa menghapus versi lama. Gunakan <strong>Export</strong> saat ingin mengunci format untuk distribusi.</p>
+
+    <h3>6.1.3 Print Preview dan Pengaturan Cetak</h3>
+    <ul>
+      <li><strong>Ctrl+P</strong> membuka Print Preview — pratinjau hasil cetak sebelum benar-benar mencetak.</li>
+      <li>Pilih <strong>printer</strong>, <strong>jumlah kopi</strong>, <strong>halaman yang dicetak</strong> (semua/halaman tertentu).</li>
+      <li>Atur <strong>orientasi</strong> (Portrait/Landscape), <strong>ukuran kertas</strong> (A4/Letter), dan <strong>margin</strong>.</li>
+      <li>Opsi <strong>Print One Sided</strong> vs <strong>Print on Both Sides</strong> (bolak-balik).</li>
+    </ul>
+
+    <!-- ============ 6.2 ============ -->
+    <h2 class="sec" id="sub2">6.2 Tab Home: Grup Clipboard</h2>
+    <p>Grup <strong>Clipboard</strong> di tab Home berisi perintah untuk menyalin dan memindahkan konten:</p>
+    <table>
+      <tr><th>Perintah</th><th>Shortcut</th><th>Fungsi</th><th>Ikon</th></tr>
+      <tr><td><strong>Cut</strong></td><td>Ctrl+X</td><td>Memotong (memindahkan) teks/objek ke clipboard</td><td>Gunting</td></tr>
+      <tr><td><strong>Copy</strong></td><td>Ctrl+C</td><td>Menyalin teks/objek ke clipboard (asli tetap ada)</td><td>Dua kertas</td></tr>
+      <tr><td><strong>Paste</strong></td><td>Ctrl+V</td><td>Menempelkan isi clipboard ke posisi kursor</td><td>Papan klip</td></tr>
+      <tr><td><strong>Paste Special</strong></td><td>Ctrl+Alt+V</td><td>Menempel dengan opsi format (teks saja, gambar saja, dll.)</td><td>—</td></tr>
+      <tr><td><strong>Format Painter</strong></td><td>—</td><td>Menyalin format (font, warna, ukuran) dari satu teks ke teks lain</td><td>Kuas cat</td></tr>
+    </table>
+
+    <h3>6.2.1 Format Painter: Alat Ajaib untuk Konsistensi</h3>
+    <p><strong>Format Painter</strong> adalah salah satu fitur paling berguna di Word. Ia menyalin <strong>format</strong> (jenis font, ukuran, warna, bold/italic, alignment) dari satu teks ke teks lain — tanpa menyalin isinya.</p>
+    <ol>
+      <li>Blok teks yang formatnya ingin disalin.</li>
+      <li>Klik <strong>Format Painter</strong> (ikon kuas di grup Clipboard).</li>
+      <li>Blok teks tujuan — format otomatis tersalin.</li>
+    </ol>
+    <p><strong>Tips:</strong> Klik <strong>dua kali</strong> pada Format Painter untuk mengaktifkan mode "terus-menerus" — bisa menerapkan format ke banyak teks tanpa harus mengulang langkah 1–2. Tekan <strong>Esc</strong> untuk keluar mode.</p>
+
+    <!-- ============ 6.3 ============ -->
+    <h2 class="sec" id="sub3">6.3 Tab Home: Grup Font</h2>
+    <p>Grup <strong>Font</strong> mengatur tampilan karakter (huruf, angka, simbol):</p>
+    <table>
+      <tr><th>Perintah</th><th>Shortcut</th><th>Fungsi</th></tr>
+      <tr><td><strong>Font</strong> (jenis huruf)</td><td>—</td><td>Memilih typeface: Times New Roman, Arial, Calibri, dll.</td></tr>
+      <tr><td><strong>Font Size</strong> (ukuran)</td><td>—</td><td>Mengatur ukuran: 10, 11, 12, 14, 16, dst.</td></tr>
+      <tr><td><strong>Bold</strong> (tebal)</td><td>Ctrl+B</td><td>Menebalkan teks</td></tr>
+      <tr><td><strong>Italic</strong> (miring)</td><td>Ctrl+I</td><td>Memiringkan teks</td></tr>
+      <tr><td><strong>Underline</strong> (garis bawah)</td><td>Ctrl+U</td><td>Memberi garis bawah</td></tr>
+      <tr><td><strong>Strikethrough</strong> (coret)</td><td>—</td><td>Mencoret teks (~~dicoret~~)</td></tr>
+      <tr><td><strong>Subscript</strong> (subskrip)</td><td>Ctrl+=</td><td>Teks kecil di bawah (H₂O)</td></tr>
+      <tr><td><strong>Superscript</strong> (superskrip)</td><td>Ctrl+Shift+=</td><td>Teks kecil di atas (x²)</td></tr>
+      <tr><td><strong>Font Color</strong></td><td>—</td><td>Mengubah warna teks</td></tr>
+      <tr><td><strong>Text Highlight Color</strong></td><td>—</td><td>Menandai teks dengan warna stabilo</td></tr>
+      <tr><td><strong>Change Case</strong></td><td>Shift+F3</td><td>Mengubah huruf besar/kecil (Sentence case, UPPERCASE, lowercase, Capitalize Each Word, tOGGLE cASE)</td></tr>
+      <tr><td><strong>Clear All Formatting</strong></td><td>Ctrl+Space</td><td>Menghapus semua format, kembali ke default</td></tr>
+    </table>
+
+    <h3>6.3.1 Change Case: Mengubah Huruf Besar/Kecil</h3>
+    <p>Fitur <strong>Change Case</strong> (Shift+F3) sangat berguna saat kita perlu mengubah kapitalisasi teks secara massal:</p>
+    <ul>
+      <li><strong>Sentence case.</strong> — Huruf pertama kalimat besar, sisanya kecil.</li>
+      <li><strong>lowercase.</strong> — Semua huruf kecil.</li>
+      <li><strong>UPPERCASE.</strong> — Semua huruf besar.</li>
+      <li><strong>Capitalize Each Word.</strong> — Huruf pertama setiap kata besar.</li>
+      <li><strong>tOGGLE cASE.</strong> — Membalikkan kapitalisasi yang ada.</li>
+    </ul>
+
+    <!-- ============ 6.4 ============ -->
+    <h2 class="sec" id="sub4">6.4 Tab Home: Grup Paragraph</h2>
+    <p>Grup <strong>Paragraph</strong> mengatur tata letak paragraf:</p>
+    <table>
+      <tr><th>Perintah</th><th>Shortcut</th><th>Fungsi</th></tr>
+      <tr><td><strong>Bullets</strong></td><td>—</td><td>Daftar dengan simbol (•, ○, ■)</td></tr>
+      <tr><td><strong>Numbering</strong></td><td>—</td><td>Daftar bernomor (1, 2, 3 atau a, b, c)</td></tr>
+      <tr><td><strong>Multilevel List</strong></td><td>—</td><td>Daftar bertingkat (1, 1.1, 1.1.1)</td></tr>
+      <tr><td><strong>Decrease/Increase Indent</strong></td><td>—</td><td>Menggeser paragraf ke kiri/kanan</td></tr>
+      <tr><td><strong>Sort</strong></td><td>—</td><td>Mengurutkan paragraf (A-Z atau Z-A)</td></tr>
+      <tr><td><strong>Show/Hide ¶</strong></td><td>Ctrl+*</td><td>Menampilkan/menyembunyikan tanda paragraf</td></tr>
+      <tr><td><strong>Align Left</strong></td><td>Ctrl+L</td><td>Rata kiri</td></tr>
+      <tr><td><strong>Center</strong></td><td>Ctrl+E</td><td>Rata tengah</td></tr>
+      <tr><td><strong>Align Right</strong></td><td>Ctrl+R</td><td>Rata kanan</td></tr>
+      <tr><td><strong>Justify</strong></td><td>Ctrl+J</td><td>Rata kiri-kanan (justify)</td></tr>
+      <tr><td><strong>Line Spacing</strong></td><td>—</td><td>Jarak antar baris (1.0, 1.15, 1.5, 2.0)</td></tr>
+      <tr><td><strong>Shading</strong></td><td>—</td><td>Warna latar paragraf</td></tr>
+      <tr><td><strong>Borders</strong></td><td>—</td><td>Garis tepi paragraf</td></tr>
+    </table>
+
+    <h3>6.4.1 Line Spacing vs Paragraph Spacing</h3>
+    <table>
+      <tr><th>Konsep</th><th>Definisi</th><th>Contoh</th><th>Cara Mengatur</th></tr>
+      <tr><td><strong>Line Spacing</strong></td><td>Jarak antar baris <em>dalam satu paragraf</em></td><td>1.0 (single), 1.5, 2.0 (double)</td><td>Home → Line and Paragraph Spacing</td></tr>
+      <tr><td><strong>Paragraph Spacing (Before/After)</strong></td><td>Jarak <em>antar paragraf</em></td><td>6 pt before, 6 pt after</td><td>Home → Paragraph → Spacing</td></tr>
+    </table>
+    <p><strong>Tips:</strong> Untuk makalah akademis, gunakan <strong>line spacing 1.5</strong> dan <strong>paragraph spacing 6 pt after</strong> agar mudah dibaca.</p>
+
+    <!-- ============ 6.5 ============ -->
+    <h2 class="sec" id="sub5">6.5 Tab Home: Grup Styles dan Editing</h2>
+
+    <h3>6.5.1 Styles: Kunci Konsistensi Dokumen</h3>
+    <p><strong>Styles</strong> adalah kumpulan format siap pakai yang dapat diterapkan dengan satu klik. Styles memastikan <strong>konsistensi</strong> di seluruh dokumen dan memungkinkan pembuatan <strong>Daftar Isi otomatis</strong> (akan dibahas di Pertemuan 8).</p>
+    <table>
+      <tr><th>Style</th><th>Penggunaan</th><th>Format Default</th></tr>
+      <tr><td><strong>Normal</strong></td><td>Teks tubuh paragraf biasa</td><td>Calibri 11pt, rata kiri</td></tr>
+      <tr><td><strong>Heading 1</strong></td><td>Judul bab/bagian utama</td><td>Calibri Light 16pt, biru</td></tr>
+      <tr><td><strong>Heading 2</strong></td><td>Sub-bab</td><td>Calibri Light 13pt, biru</td></tr>
+      <tr><td><strong>Heading 3</strong></td><td>Sub-sub-bab</td><td>Calibri Light 11pt, biru, italic</td></tr>
+      <tr><td><strong>Title</strong></td><td>Judul dokumen (halaman judul)</td><td>Calibri Light 26pt</td></tr>
+      <tr><td><strong>Subtitle</strong></td><td>Sub-judul di halaman judul</td><td>Calibri Light 14pt, abu-abu</td></tr>
+    </table>
+    <p><strong>Praktik terbaik:</strong> Selalu gunakan Styles untuk judul dan sub-judul — jangan hanya menebalkan dan membesarkan font secara manual. Dengan Styles, perubahan format dapat dilakukan sekali untuk seluruh dokumen (klik kanan Style → Modify).</p>
+
+    <h3>6.5.2 Grup Editing: Find, Replace, Select</h3>
+    <table>
+      <tr><th>Perintah</th><th>Shortcut</th><th>Fungsi</th><th>Contoh Penggunaan</th></tr>
+      <tr><td><strong>Find</strong></td><td>Ctrl+F</td><td>Mencari kata/frasa dalam dokumen</td><td>Mencari semua kemunculan kata "komputer"</td></tr>
+      <tr><td><strong>Replace</strong></td><td>Ctrl+H</td><td>Mencari dan mengganti kata/frasa secara massal</td><td>Mengganti semua "komputer" dengan "PC"</td></tr>
+      <tr><td><strong>Select</strong></td><td>—</td><td>Memilih objek/teks dengan kriteria tertentu</td><td>Select All Objects, Select Text with Similar Formatting</td></tr>
+    </table>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 3: "Mengganti 200 Kata dalam 5 Detik"</h4>
+      <p>Seorang siswa telah mengetik makalah 20 halaman dengan istilah "computer" (bahasa Inggris). Gurunya meminta semua istilah diganti menjadi "komputer" (bahasa Indonesia). Jika diganti satu per satu, butuh waktu berjam-jam. Dengan <strong>Ctrl+H (Replace)</strong>, ia mengganti semua kemunculan dalam 5 detik: <em>Find what: "computer" → Replace with: "komputer" → Replace All</em>.</p>
+      <p><strong>Pembelajaran:</strong> Replace adalah fitur penyelamat waktu. Namun, hati-hati: selalu centang <em>"Find whole words only"</em> agar kata "computerized" tidak ikut berubah menjadi "komputerized".</p>
+    </div>
+
+    <div class="box waspada">
+      <h4>⚠️ Miskonsepsi yang Sering Terjadi</h4>
+      <ul>
+        <li>"Format Painter hanya menyalin warna" — ia menyalin <strong>semua</strong> atribut format (font, size, bold, italic, color, alignment).</li>
+        <li>"Styles hanya untuk heading" — Styles juga untuk Normal, Quote, Caption, dan custom style.</li>
+        <li>"Save As dan Export PDF sama" — Save As menyimpan salinan (file asli tetap bisa diedit), Export mengunci format.</li>
+        <li>"Line spacing 2.0 = double space" — benar, tetapi paragraph spacing juga memengaruhi jarak visual.</li>
+        <li>"Clear Formatting menghapus teks" — tidak, hanya menghapus format; teks tetap ada.</li>
+      </ul>
+    </div>
+
+    <div class="box tips">
+      <h4>💡 Tips Praktis</h4>
+      <ul>
+        <li>Gunakan <strong>Styles</strong> untuk semua judul — jangan format manual.</li>
+        <li>Gunakan <strong>Format Painter</strong> (klik dua kali untuk mode terus-menerus) saat merapikan dokumen.</li>
+        <li>Gunakan <strong>Change Case</strong> (Shift+F3) untuk memperbaiki kapitalisasi massal.</li>
+        <li>Gunakan <strong>Replace</strong> (Ctrl+H) untuk koreksi istilah secara massal.</li>
+        <li>Simpan dengan <strong>Ctrl+S setiap 5 menit</strong> — jadikan refleks.</li>
+        <li>Sebelum mengirim file, <strong>Export ke PDF</strong> agar format terkunci.</li>
+        <li>Aktifkan <strong>Show/Hide ¶</strong> (Ctrl+*) untuk melihat spasi ganda atau enter yang tidak perlu.</li>
+      </ul>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Format Painter, Styles, dan Replace di Word</h4>
+      <p>Demonstrasi praktis menggunakan Format Painter, menerapkan Styles, dan Replace massal.</p>
+      <a href="https://www.youtube.com/results?search_query=format+painter+styles+replace+microsoft+word" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <h2 class="sec">Kesimpulan</h2>
+    <p>Tab <strong>File</strong> (Backstage View) adalah pusat kendali level dokumen: membuat, membuka, menyimpan, mencetak, berbagi, mengekspor, dan mengatur opsi aplikasi. Tab <strong>Home</strong> adalah pusat kendali level konten: clipboard (cut/copy/paste/format painter), font (jenis, ukuran, gaya), paragraph (perataan, spasi, bullet), styles (heading, normal), dan editing (find/replace/select).</p>
+    <p>Menguasai kedua tab ini berarti mampu mengelola dokumen dari awal hingga akhir dengan profesional. Konsistensi format melalui Styles dan Format Painter adalah wujud <em>itqan</em> — profesionalisme yang dicintai Allah. Dengan fondasi ini, pertemuan berikutnya — <strong>Ribbon Insert, Design, dan Layout</strong> — akan membawa kita ke penyisipan objek, tema visual, dan pengaturan halaman.</p>
+
+    <div class="box dalil">
+      <h4>🕌 Hikmah Penutup: Konsistensi dan Kesempurnaan</h4>
+      <div class="arab">وَأَحْسِنُوا ۛ إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ</div>
+      <p class="tr">"Dan berbuat baiklah, karena sesungguhnya Allah menyukai orang-orang yang berbuat baik." — (QS. Al-Baqarah [2]: 195)</p>
+      <p>Ihsan (berbuat baik/sempurna) dalam konteks dokumen berarti: format konsisten, ejaan benar, struktur jelas, dan mudah dibaca. Setiap dokumen yang kita hasilkan adalah cerminan karakter kita — rapikan dengan itqan, karena Allah menyukai orang-orang yang berbuat baik.</p>
+    </div>
+
+    <h2 class="sec">📚 Daftar Pustaka</h2>
+    <ul>
+      <li>Al-Qur'an Al-Karim — QS. Al-Baqarah [2]: 185, 195.</li>
+      <li>Hadits Riwayat Al-Baihaqi tentang itqan dalam bekerja.</li>
+      <li>Cox, J. (2022). <em>Microsoft Word 2019 Step by Step</em>. Microsoft Press.</li>
+      <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2021). <em>Informatika untuk SMA/MA Kelas X</em>. Jakarta: Kemdikbudristek.</li>
+      <li>Microsoft. (2024). <em>Word Help &amp; Training</em>. support.microsoft.com/word</li>
+      <li>Rebecca, M. (2020). <em>Belajar Mandiri Microsoft Word untuk Pemula</em>. Yogyakarta: Andi Offset.</li>
+      <li>Sutanto, E. (2019). <em>Panduan Lengkap Microsoft Word 2019</em>. Bandung: Informatika.</li>
+    </ul>
+
+    <div class="nav-bottom">
+      <a href="sem1-5.html" class="btn btn-outline">← Pertemuan 5: Pengenalan Microsoft Word</a>
+      <a href="#top" class="btn btn-dark">↑ Ke Atas</a>
+      <a href="sem1-7.html" class="btn btn-primary">Pertemuan 7: Ribbon Insert, Design, dan Layout →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UJI FORMATIF ================= -->
+<section class="ujian" id="ujian">
+  <div class="container">
+    <div class="ujian-card">
+      <div class="ujian-head">
+        <h2>📋 Uji Formatif 6: Ribbon File dan Home</h2>
+        <div class="ujian-tabs">
+          <span>📝 Bagian A: Pilihan Ganda (10 soal, skor 10/soal)</span>
+          <span>✍️ Bagian B: Essay (5 soal, skor 20/soal)</span>
+          <span>📚 Materi: Backstage View, Clipboard, Font, Paragraph, Styles, Editing</span>
+        </div>
+        <p class="ujian-note">⚠️ Mohon lengkapi semua data dan jawaban terlebih dahulu! Jawaban akan terkirim ke email guru.</p>
+      </div>
+
+      <div class="peringatan" id="peringatan"></div>
+
+      <form id="ujianForm" action="https://formsubmit.co/rifaaderahmah3@gmail.com" method="POST">
+        <!-- Konfigurasi formSubmit -->
+        <input type="hidden" name="_subject" value="Hasil Uji Formatif 6 - Ribbon File dan Home - Informatika Kelas X">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="Skor_PG" id="skorPG" value="">
+        <input type="hidden" name="Status_Essay" value="Menunggu penilaian guru (maks. 100)">
+        <input type="hidden" name="Sumber_Materi" value="sem1-6.html - Buku Informatika Kelas X">
+
+        <fieldset>
+          <legend>📋 Data Peserta Didik</legend>
+          <div class="grid2">
+            <div class="field"><label>* Nama Lengkap</label><input type="text" id="nama" name="Nama" placeholder="Nama lengkap santri/siswa"></div>
+            <div class="field"><label>* NIS / NISN</label><input type="text" id="nim" name="NIS" placeholder="Nomor induk"></div>
+            <div class="field"><label>* Kelas</label><input type="text" id="kelas" name="Kelas" placeholder="Contoh: X-1"></div>
+            <div class="field"><label>* Semester</label>
+              <select id="sem" name="Semester">
+                <option value="">Pilih Semester</option>
+                <option>Ganjil (Semester 1)</option>
+                <option>Genap (Semester 2)</option>
+              </select>
+            </div>
+            <div class="field"><label>📅 Tanggal Ujian</label><input type="date" id="tanggal" name="Tanggal"></div>
+            <div class="field"><label>Asrama / Program</label><input type="text" id="asrama" name="Asrama" placeholder="Opsional — contoh: Asrama Al-Khawarizmi"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>📋 Bagian A – Pilihan Ganda</legend>
+          <div class="q"><p>1. Tab File di Microsoft Word membuka tampilan yang disebut...</p>
+            <label class="opt"><input type="radio" name="q1" value="a"> a. Ribbon View</label>
+            <label class="opt"><input type="radio" name="q1" value="b"> b. Backstage View</label>
+            <label class="opt"><input type="radio" name="q1" value="c"> c. Print Preview</label>
+            <label class="opt"><input type="radio" name="q1" value="d"> d. Normal View</label></div>
+          <div class="q"><p>2. Shortcut untuk Save As (menyimpan dengan nama/format baru) adalah...</p>
+            <label class="opt"><input type="radio" name="q2" value="a"> a. Ctrl+S</label>
+            <label class="opt"><input type="radio" name="q2" value="b"> b. Ctrl+P</label>
+            <label class="opt"><input type="radio" name="q2" value="c"> c. F12</label>
+            <label class="opt"><input type="radio" name="q2" value="d"> d. Ctrl+N</label></div>
+          <div class="q"><p>3. Fitur yang digunakan untuk menyalin format (font, warna, ukuran) dari satu teks ke teks lain adalah...</p>
+            <label class="opt"><input type="radio" name="q3" value="a"> a. Copy</label>
+            <label class="opt"><input type="radio" name="q3" value="b"> b. Format Painter</label>
+            <label class="opt"><input type="radio" name="q3" value="c"> c. Paste Special</label>
+            <label class="opt"><input type="radio" name="q3" value="d"> d. Clear Formatting</label></div>
+          <div class="q"><p>4. Shortcut untuk Bold (menebalkan teks) adalah...</p>
+            <label class="opt"><input type="radio" name="q4" value="a"> a. Ctrl+I</label>
+            <label class="opt"><input type="radio" name="q4" value="b"> b. Ctrl+U</label>
+            <label class="opt"><input type="radio" name="q4" value="c"> c. Ctrl+B</label>
+            <label class="opt"><input type="radio" name="q4" value="d"> d. Ctrl+E</label></div>
+          <div class="q"><p>5. Shortcut untuk perataan rata tengah (center) adalah...</p>
+            <label class="opt"><input type="radio" name="q5" value="a"> a. Ctrl+L</label>
+            <label class="opt"><input type="radio" name="q5" value="b"> b. Ctrl+R</label>
+            <label class="opt"><input type="radio" name="q5" value="c"> c. Ctrl+E</label>
+            <label class="opt"><input type="radio" name="q5" value="d"> d. Ctrl+J</label></div>
+          <div class="q"><p>6. Fitur Change Case (Shift+F3) digunakan untuk...</p>
+            <label class="opt"><input type="radio" name="q6" value="a"> a. Mengubah warna teks</label>
+            <label class="opt"><input type="radio" name="q6" value="b"> b. Mengubah huruf besar/kecil</label>
+            <label class="opt"><input type="radio" name="q6" value="c"> c. Mengubah jenis font</label>
+            <label class="opt"><input type="radio" name="q6" value="d"> d. Mengubah ukuran font</label></div>
+          <div class="q"><p>7. Clear All Formatting (Ctrl+Space) berfungsi untuk...</p>
+            <label class="opt"><input type="radio" name="q7" value="a"> a. Menghapus teks</label>
+            <label class="opt"><input type="radio" name="q7" value="b"> b. Menghapus semua format, kembali ke default</label>
+            <label class="opt"><input type="radio" name="q7" value="c"> c. Menghapus paragraf</label>
+            <label class="opt"><input type="radio" name="q7" value="d"> d. Menghapus halaman</label></div>
+          <div class="q"><p>8. Line spacing mengatur...</p>
+            <label class="opt"><input type="radio" name="q8" value="a"> a. Jarak antar paragraf</label>
+            <label class="opt"><input type="radio" name="q8" value="b"> b. Jarak antar baris dalam satu paragraf</label>
+            <label class="opt"><input type="radio" name="q8" value="c"> c. Margin halaman</label>
+            <label class="opt"><input type="radio" name="q8" value="d"> d. Ukuran font</label></div>
+          <div class="q"><p>9. Style yang digunakan untuk judul bab/bagian utama adalah...</p>
+            <label class="opt"><input type="radio" name="q9" value="a"> a. Normal</label>
+            <label class="opt"><input type="radio" name="q9" value="b"> b. Heading 1</label>
+            <label class="opt"><input type="radio" name="q9" value="c"> c. Subtitle</label>
+            <label class="opt"><input type="radio" name="q9" value="d"> d. Quote</label></div>
+          <div class="q"><p>10. Hadits "Innallāha yuḥibbu iḍā 'amila ahadukum 'amalan an yutqinah" mengajarkan bahwa dalam memformat dokumen kita harus...</p>
+            <label class="opt"><input type="radio" name="q10" value="a"> a. Asal selesai</label>
+            <label class="opt"><input type="radio" name="q10" value="b"> b. Bekerja dengan itqan (profesional/sempurna)</label>
+            <label class="opt"><input type="radio" name="q10" value="c"> c. Terburu-buru</label>
+            <label class="opt"><input type="radio" name="q10" value="d"> d. Menunda pekerjaan</label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>✍️ Bagian B – Essay</legend>
+          <div class="q"><p>1. Jelaskan apa yang dimaksud dengan Backstage View dan sebutkan 5 perintah utama di dalamnya beserta fungsinya!</p>
+            <textarea name="Essay_1" id="e1" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>2. Bandingkan Save, Save As, dan Export to PDF! Kapan masing-masing sebaiknya digunakan?</p>
+            <textarea name="Essay_2" id="e2" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>3. Jelaskan cara menggunakan Format Painter untuk menyalin format dari satu paragraf ke paragraf lain! Bagaimana cara mengaktifkan mode "terus-menerus"?</p>
+            <textarea name="Essay_3" id="e3" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>4. Uraikan perbedaan Line Spacing dan Paragraph Spacing! Berikan contoh pengaturan yang tepat untuk makalah akademis!</p>
+            <textarea name="Essay_4" id="e4" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>5. Berdasarkan hadits tentang itqan (HR. Al-Baihaqi) dan QS. Al-Baqarah [2]: 195 tentang ihsan, jelaskan mengapa konsistensi format dokumen (menggunakan Styles, Format Painter) merupakan wujud profesionalisme yang dicintai Allah!</p>
+            <textarea name="Essay_5" id="e5" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+        </fieldset>
+
+        <!-- HASIL -->
+        <div class="hasil" id="hasil">
+          <p style="color:#cbd5e1;margin:0">📊 Hasil Uji Formatif</p>
+          <div class="num" id="hasilNum">0</div>
+          <div class="detail" id="hasilDetail">Bagian A (PG): 0/100 | Bagian B (Essay): dinilai guru (maks 100)</div>
+          <div class="status" id="hasilStatus"></div>
+        </div>
+
+        <div class="aksi">
+          <button type="button" class="btn btn-accent" onclick="kirimJawaban()">✉️ KIRIM JAWABAN &amp; LIHAT HASIL</button>
+          <button type="button" class="btn btn-primary" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-dark" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-outline" onclick="emailGuru()">✉️ KIRIM EMAIL GURU</button>
+          <button type="button" class="btn btn-outline" style="border-color:var(--red);color:var(--red)" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <div class="info-guru">
+          Jawaban terkirim ke <strong>rifaaderahmah3@gmail.com</strong> (Rifa Ade Rahmah — Pondok Pesantren ABI Center) dalam format email rapi via formSubmit.co. Bagian essay dinilai manual oleh guru.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Rifa Ade Rahmah — Pondok Pesantren ABI Center | <a href="index.html">Kembali ke Beranda</a></p>
+  <p style="font-style:italic;color:#cbd5e1">"Ilmu adalah cahaya, dan teknologi adalah sayap."</p>
+</footer>
+
+<script>
+/* ============ KONFIGURASI ============ */
+const EMAIL_GURU = "rifaaderahmah3@gmail.com";
+const KUNCI = {q1:"b",q2:"c",q3:"b",q4:"c",q5:"c",q6:"b",q7:"b",q8:"b",q9:"b",q10:"b"};
+const SOAL_PG = [
+ ["q1","Tab File membuka tampilan..."],
+ ["q2","Shortcut untuk Save As..."],
+ ["q3","Fitur menyalin format dari satu teks ke teks lain..."],
+ ["q4","Shortcut untuk Bold..."],
+ ["q5","Shortcut untuk perataan rata tengah..."],
+ ["q6","Fitur Change Case digunakan untuk..."],
+ ["q7","Clear All Formatting berfungsi untuk..."],
+ ["q8","Line spacing mengatur..."],
+ ["q9","Style untuk judul bab/bagian utama..."],
+ ["q10","Hadits itqan mengajarkan..."]
+];
+const ESSAY_NAMA = ["e1","e2","e3","e4","e5"];
+
+/* ============ UTILITAS ============ */
+function val(id){const el=document.getElementById(id);return el?el.value.trim():"";}
+function radioVal(name){const el=document.querySelector(`input[name="${name}"]:checked`);return el?el.value:"";}
+function tampilPeringatan(pesan){
+  const p=document.getElementById("peringatan");
+  p.innerHTML=pesan;p.style.display="block";
+  p.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function sembunyikanPeringatan(){document.getElementById("peringatan").style.display="none";}
+
+function validasi(){
+  const err=[];
+  if(!val("nama"))err.push("Nama Lengkap wajib diisi");
+  if(!val("nim"))err.push("NIS/NISN wajib diisi");
+  if(!val("kelas"))err.push("Kelas wajib diisi");
+  if(!val("sem"))err.push("Semester wajib dipilih");
+  if(!val("tanggal"))err.push("Tanggal Ujian wajib diisi");
+  let pgKosong=0;
+  for(let i=1;i<=10;i++){if(!radioVal("q"+i))pgKosong++;}
+  if(pgKosong)err.push(`Masih ada ${pgKosong} soal Pilihan Ganda yang belum dijawab`);
+  let esKosong=0;
+  ESSAY_NAMA.forEach(id=>{if(val(id).length<10)esKosong++;});
+  if(esKosong)err.push(`Masih ada ${esKosong} soal Essay yang belum dijawab (minimal 10 karakter)`);
+  if(err.length){
+    tampilPeringatan("⚠️ Mohon lengkapi data dan jawaban terlebih dahulu!<br>"+err.map(e=>"• "+e).join("<br>"));
+    return false;
+  }
+  sembunyikanPeringatan();return true;
+}
+
+function hitungSkor(){
+  let skor=0;const detail=[];
+  for(let i=1;i<=10;i++){
+    const nama="q"+i,jwb=radioVal(nama);
+    const benar=KUNCI[nama];
+    if(jwb===benar)skor+=10;
+    detail.push({no:i,soal:SOAL_PG[i-1][1],jwb:jwb,benar:benar,skor:jwb===benar?10:0});
+  }
+  return {skor,detail};
+}
+
+function tampilkanHasil(skor){
+  const h=document.getElementById("hasil");
+  h.style.display="block";
+  document.getElementById("hasilNum").textContent=skor;
+  document.getElementById("hasilDetail").textContent=
+    "Bagian A (PG): "+skor+"/100 | Bagian B (Essay): dinilai guru (maks 100)";
+  document.getElementById("hasilStatus").textContent="";
+  h.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ============ AKSI UTAMA ============ */
+function kirimJawaban(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  document.getElementById("skorPG").value=skor+" / 100";
+  tampilkanHasil(skor);
+  const btn=event.target;btn.disabled=true;btn.textContent="⏳ Mengirim...";
+  const form=document.getElementById("ujianForm");
+  fetch("https://formsubmit.co/ajax/"+EMAIL_GURU,{
+    method:"POST",body:new FormData(form)
+  }).then(r=>r.json()).then(()=>{
+    document.getElementById("hasilStatus").textContent="✅ Jawaban berhasil dikirim ke email guru. Terima kasih!";
+    btn.textContent="✅ TERKIRIM";
+  }).catch(()=>{
+    document.getElementById("hasilStatus").textContent="⚠️ Kirim via AJAX gagal, beralih ke form email...";
+    form.submit();
+  });
+}
+
+function unduhPDF(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  tampilkanHasil(skor);
+  const rowsPG=detail.map(d=>`<tr><td>${d.no}</td><td>${d.soal}</td>
+    <td>${d.jwb||"—"}</td><td>${d.benar}</td><td>${d.skor}</td></tr>`).join("");
+  const es=ESSAY_NAMA.map((id,i)=>`<div class="essay"><b>${i+1}. ${["Backstage View & 5 perintah utama","Save vs Save As vs Export PDF","Format Painter & mode terus-menerus","Line Spacing vs Paragraph Spacing","Itqan & ihsan dalam konsistensi format"][i]}</b><br><i>Jawaban:</i> ${val(id).replace(/\n/g,"<br>")}</div>`).join("");
+  const html=`<html><head><meta charset="utf-8"><title>Uji Formatif 6 - ${val("nama")}</title>
+  <style>body{font-family:Georgia,serif;padding:30px;color:#111}h1{font-size:18px}table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}th,td{border:1px solid #999;padding:6px;text-align:left}.essay{border:1px solid #ccc;padding:10px;margin:8px 0;font-size:12px}.skor{font-size:16px;font-weight:bold;color:#0f766e}</style>
+  </head><body>
+  <h1>UJI FORMATIF 6 — RIBBON FILE DAN HOME<br><small>Informatika Kelas X — Rifa Ade Rahmah | Pondok Pesantren ABI Center</small></h1>
+  <p>Nama: <b>${val("nama")}</b> | NIS: ${val("nim")} | Kelas: ${val("kelas")} | Semester: ${val("sem")} | Tanggal: ${val("tanggal")}</p>
+  <p class="skor">Skor Bagian A (PG): ${skor}/100 — Bagian B (Essay): dinilai guru</p>
+  <h3>Bagian A — Pilihan Ganda</h3>
+  <table><tr><th>No</th><th>Soal</th><th>Jawaban</th><th>Kunci</th><th>Skor</th></tr>${rowsPG}</table>
+  <h3>Bagian B — Essay</h3>${es}
+  <script>window.onload=function(){window.print();}<\/script>
+  </body></html>`;
+  const w=window.open("","_blank");w.document.write(html);w.document.close();
+}
+
+function unduhSkor(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  const baris=detail.map(d=>`${d.no}. Jawaban: ${d.jwb||"—"} | Kunci: ${d.benar} | Skor: ${d.skor}`).join("\n");
+  const teks=`HASIL UJI FORMATIF 6 — RIBBON FILE DAN HOME
+Informatika Kelas X — Rifa Ade Rahmah (Pondok Pesantren ABI Center)
+=====================================================
+Nama    : ${val("nama")}
+NIS     : ${val("nim")}
+Kelas   : ${val("kelas")}
+Semester: ${val("sem")}
+Tanggal : ${val("tanggal")}
+-----------------------------------------------------
+SKOR BAGIAN A (PG): ${skor}/100
+SKOR BAGIAN B (Essay): Dinilai guru (maks 100)
+-----------------------------------------------------
+${baris}`;
+  const blob=new Blob([teks],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="Skor_UjiFormatif6_"+(val("nama").replace(/\s+/g,"_")||"peserta")+".txt";
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+function emailGuru(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  const subjek=encodeURIComponent("Hasil Uji Formatif 6 - "+val("nama")+" ("+val("kelas")+")");
+  const isi=encodeURIComponent("Nama: "+val("nama")+"\nNIS: "+val("nim")+"\nKelas: "+val("kelas")+"\nSemester: "+val("sem")+"\nTanggal: "+val("tanggal")+"\n\nSkor PG: "+skor+"/100\nEssay: dinilai manual\n\n(Jawaban lengkap terkirim otomatis via tombol KIRIM JAWABAN)");
+  window.open("mailto:"+EMAIL_GURU+"?subject="+subjek+"&body="+isi,"_blank");
+}
+
+function mulaiUlang(){
+  if(!confirm("Yakin ingin mengosongkan semua jawaban dan memulai ulang?"))return;
+  document.getElementById("ujianForm").reset();
+  document.getElementById("hasil").style.display="none";
+  sembunyikanPeringatan();
+  window.scrollTo({top:document.getElementById("ujian").offsetTop-70,behavior:"smooth"});
+}
+
+/* Isi tanggal otomatis */
+document.addEventListener("DOMContentLoaded",()=>{
+  const t=document.getElementById("tanggal");
+  if(t&&!t.value)t.value=new Date().toISOString().slice(0,10);
+});
+</script>
+</body>
+</html>

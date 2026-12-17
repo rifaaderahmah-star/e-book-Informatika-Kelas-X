@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 2: Sejarah Perkembangan Komputer — Informatika Kelas X</title>
+<style>
+  :root{--primary:#0d9488;--primary-dark:#0f766e;--accent:#f59e0b;--dark:#0f172a;--gray:#475569;--light:#f8fafc;--border:#e2e8f0;--green:#16a34a;--red:#dc2626}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--dark);background:var(--light);line-height:1.7}
+  a{text-decoration:none}
+  .container{max-width:960px;margin:0 auto;padding:0 20px}
+
+  nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);color:#fff}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:960px;margin:0 auto;flex-wrap:wrap;gap:10px}
+  .nav-brand{font-weight:700;color:var(--accent)}
+  .nav-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .nav-links a{color:#cbd5e1;font-size:.9rem;transition:.2s}
+  .nav-links a:hover{color:#fff}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-accent{background:var(--accent);color:var(--dark)}
+  .btn-accent:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .btn-outline{border:2px solid var(--primary);color:var(--primary);background:#fff}
+  .btn-outline:hover{background:var(--primary);color:#fff}
+  .btn-dark{background:var(--dark);color:#fff}
+  .btn-dark:hover{background:#1e293b}
+  .nav-links .btn{padding:7px 16px;font-size:.82rem}
+
+  .hero{background:linear-gradient(135deg,var(--dark) 0%,#1e3a5f 60%,var(--primary-dark) 100%);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:var(--accent);color:var(--dark);font-weight:700;font-size:.8rem;padding:5px 16px;border-radius:20px;margin-bottom:16px;letter-spacing:.5px}
+  .hero h1{font-size:2.4rem;margin-bottom:12px}
+  .hero p{color:#cbd5e1;max-width:720px;margin:0 auto 26px;font-size:1.05rem}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  section.content{padding:50px 0}
+  h2.sec{font-size:1.7rem;color:var(--primary-dark);margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid var(--accent)}
+  h3{font-size:1.25rem;color:var(--dark);margin:28px 0 12px}
+  h4{font-size:1.05rem;color:var(--primary-dark);margin:22px 0 10px}
+  p{margin-bottom:14px;color:#334155}
+  ul,ol{margin:0 0 16px 26px;color:#334155}
+  li{margin-bottom:8px}
+
+  .box{border-radius:14px;padding:24px 26px;margin:26px 0;border-left:6px solid var(--primary);background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .box h4{margin-top:0}
+  .box.konsep{border-color:var(--accent);background:#fffbeb}
+  .box.kasus{border-color:#6366f1;background:#eef2ff}
+  .box.refleksi{border-color:#a855f7;background:#faf5ff}
+  .box.tips{border-color:var(--green);background:#f0fdf4}
+  .box.waspada{border-color:var(--red);background:#fef2f2}
+  .box.dalil{border-color:var(--primary-dark);background:#f0fdfa}
+  .box.dalil .arab{font-size:1.5rem;text-align:right;direction:rtl;font-family:'Traditional Arabic','Scheherazade',serif;line-height:2.2;color:var(--dark);margin:10px 0;background:#fff;padding:14px 18px;border-radius:10px;border:1px solid var(--border)}
+  .box.dalil .tr{font-style:italic;color:var(--gray)}
+
+  .video-card{background:var(--dark);color:#fff;border-radius:14px;padding:26px;margin:26px 0;text-align:center}
+  .video-card h4{color:var(--accent);margin:0 0 8px}
+  .video-card p{color:#cbd5e1;font-size:.9rem}
+  .video-card a{color:#fff;font-weight:700;border-bottom:2px solid var(--accent)}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06);font-size:.92rem}
+  th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left}
+  td{padding:11px 14px;border-bottom:1px solid var(--border);color:#334155;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#f8fafc}
+
+  .nav-bottom{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:20px 0 50px}
+
+  /* ===== UJI FORMATIF ===== */
+  .ujian{background:linear-gradient(180deg,#f0fdfa,#fff);border-top:4px solid var(--primary);padding:50px 0 70px}
+  .ujian-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .ujian-head{text-align:center;margin-bottom:8px}
+  .ujian-head h2{color:var(--primary-dark);font-size:1.5rem}
+  .ujian-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .ujian-tabs span{background:var(--dark);color:#fff;font-size:.8rem;font-weight:600;padding:7px 16px;border-radius:20px}
+  .ujian-note{text-align:center;font-size:.85rem;color:var(--red);font-weight:600;margin-bottom:20px}
+  fieldset{border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:26px}
+  legend{font-weight:700;color:var(--primary-dark);padding:0 10px;font-size:1.05rem}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px;color:var(--dark)}
+  .field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:.93rem;background:#fff}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .q{border:1px solid var(--border);border-radius:11px;padding:16px 18px;margin-bottom:14px;background:#fcfcfd}
+  .q p{font-weight:600;margin-bottom:10px;color:var(--dark)}
+  .q .opt{display:block;margin-bottom:7px;cursor:pointer;font-size:.92rem;color:#334155}
+  .q .opt input{width:auto;margin-right:8px;accent-color:var(--primary)}
+  .q textarea{min-height:90px}
+  .peringatan{display:none;background:#fef2f2;border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:14px 18px;margin-bottom:20px;font-weight:600;font-size:.9rem}
+  .hasil{display:none;background:var(--dark);color:#fff;border-radius:14px;padding:26px;text-align:center;margin:26px 0}
+  .hasil .num{font-size:3rem;font-weight:800;color:var(--accent)}
+  .hasil .detail{color:#cbd5e1;margin-top:6px}
+  .hasil .status{margin-top:12px;font-size:.9rem;color:#86efac}
+  .aksi{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .info-guru{margin-top:22px;background:#fffbeb;border:1px dashed var(--accent);border-radius:10px;padding:14px 18px;font-size:.85rem;color:var(--gray);text-align:center}
+
+  footer{background:var(--dark);color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem}
+  footer a{color:var(--accent)}
+
+  @media(max-width:700px){.hero h1{font-size:1.7rem}.grid2{grid-template-columns:1fr}}
+  @media print{nav,.hero-btns,.aksi,.video-card a,.peringatan{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body id="top">
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">INFORMATIKA KELAS X</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+      <a href="respon-pembaca.html" target="_blank" rel="noopener" class="btn btn-accent">💬 Respon Pembaca</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="container">
+    <span class="badge">📗 BAB 1 • SEMESTER 1 • PERTEMUAN 2</span>
+    <h1>Sejarah Perkembangan Komputer</h1>
+    <p>Menelusuri perjalanan panjang mesin hitung dari abacus hingga kecerdasan buatan, mengenal tokoh-tokoh pionir, dan memahami hukum Moore yang mengubah dunia</p>
+    <div class="hero-btns">
+      <a href="sem1-1.html" class="btn btn-outline" style="border-color:#fff;color:#fff">← Pertemuan 1</a>
+      <a href="#sub1" class="btn btn-accent">Mulai Membaca</a>
+      <a href="sem1-3.html" class="btn btn-primary">Pertemuan Berikutnya →</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ISI MATERI ================= -->
+<section class="content">
+  <div class="container">
+
+    <h2 class="sec">Pendahuluan</h2>
+    <p>Setelah pada pertemuan pertama kita memahami <em>apa itu komputer</em>, pertemuan kedua ini membawa kita menelusuri <strong>bagaimana komputer itu lahir dan berkembang</strong>. Sejarah komputer bukan sekadar kumpulan tanggal dan nama mesin; ia adalah cerita tentang <strong>kebutuhan manusia akan kecepatan, ketelitian, dan kemampuan mengolah informasi</strong> — sebuah dorongan yang sama dengan semangat menuntut ilmu dalam Islam.</p>
+    <p>Perjalanan komputer dimulai jauh sebelum listrik ditemukan. Manusia purba sudah menggunakan <strong>abacus (sempoa)</strong> di Mesopotamia (sekitar 2500 SM) untuk membantu perhitungan dagang. Ribuan tahun kemudian, Blaise Pascal (1642) menciptakan <em>Pascaline</em>, mesin hitung mekanik pertama. Charles Babbage (1837) merancang <em>Analytical Engine</em> yang konsepnya sangat mirip komputer modern, dan istrinya, <strong>Ada Lovelace</strong>, menulis program pertama di dunia — sehingga ia dinobatkan sebagai <em>programmer pertama</em>.</p>
+    <p>Abad ke-20 menjadi era percepatan: dari <strong>ENIAC</strong> (1946) seberat 30 ton yang hanya mampu menghitung lintasan peluru, hingga <strong>smartphone</strong> di genggaman kita hari ini yang jutaan kali lebih kuat. Memahami sejarah ini penting agar kita menghargai setiap fitur yang kita gunakan — dari tombol <em>Save</em> di Word hingga rumus <em>AVERAGE</em> di Excel — karena semuanya adalah hasil jerih payah para pionir selama berabad-abad.</p>
+
+    <div class="box dalil">
+      <h4>🕌 Dalil Pembuka: Mengambil Pelajaran dari Sejarah</h4>
+      <div class="arab">يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنْظُرْ نَفْسٌ مَا قَدَّمَتْ لِغَدٍ ۖ وَاتَّقُوا اللَّهَ ۚ إِنَّ اللَّهَ خَبِيرٌ بِمَا تَعْمَلُونَ</div>
+      <p class="tr">"Wahai orang-orang yang beriman! Bertakwalah kepada Allah dan hendaklah setiap diri memperhatikan apa yang telah diperbuatnya untuk hari esok (akhirat)..." — (QS. Al-Hasyr [59]: 18)</p>
+      <div class="arab">قُلْ سِيرُوا فِي الْأَرْضِ فَانْظُرُوا كَيْفَ كَانَ عَاقِبَةُ الَّذِينَ مِنْ قَبْلُ</div>
+      <p class="tr">"Katakanlah: Berjalanlah di muka bumi, lalu perhatikanlah bagaimana akibat orang-orang terdahulu." — (QS. Ar-Rum [30]: 42)</p>
+      <p>Kedua ayat ini mengajarkan kita untuk <strong>belajar dari jejak orang terdahulu</strong> (<em>sīrah</em>). Sejarah komputer adalah bagian dari jejak tersebut: bagaimana umat manusia — termasuk ilmuwan Muslim seperti <strong>Al-Khawarizmi</strong> (penemu algoritma) — menyumbang peradaban. Dengan mempelajari sejarah, kita tidak hanya menghafal, tetapi mengambil <em>ibrah</em> (pelajaran) untuk melangkah lebih baik.</p>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Sejarah Singkat Komputer dalam 10 Menit</h4>
+      <p>Saksikan perjalanan komputer dari abacus hingga AI dalam format visual yang menarik.</p>
+      <a href="https://www.youtube.com/results?search_query=sejarah+perkembangan+komputer+dari+generasi+1+sampai+5" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <div class="box konsep">
+      <h4>🔑 Konsep Kunci</h4>
+      <p><strong>Generasi Komputer:</strong> Pembabakan sejarah komputer berdasarkan teknologi utama yang digunakan (tabung hampa → transistor → IC → mikroprosesor → AI).</p>
+      <p><strong>Hukum Moore:</strong> Prediksi Gordon Moore (1965) bahwa jumlah transistor dalam chip akan berlipat ganda setiap ~2 tahun, membuat komputer semakin cepat dan murah.</p>
+      <p><strong>Algoritma:</strong> Urutan langkah logis untuk menyelesaikan masalah — istilah ini berasal dari nama ilmuwan Muslim <strong>Muhammad ibn Musa al-Khawarizmi</strong>.</p>
+    </div>
+
+    <div class="box kasus">
+      <h4>📖 Studi Kasus 1: "Mengapa Komputer Dulu Sebesar Ruangan?"</h4>
+      <p>Saat berkunjung ke museum teknologi, seorang santri bernama Raka terkejut melihat foto ENIAC — komputer pertama yang ukurannya sebesar ruangan besar, beratnya 30 ton, dan hanya mampu melakukan 5.000 penjumlahan per detik. "Laptop saya 1000 kali lebih cepat dari itu," gumamnya. Gurunya menjelaskan bahwa <strong>perubahan dari tabung hampa ke transistor, lalu ke chip, membuat ukuran mengecil sementara kekuatan melonjak</strong>. Raka pun sadar bahwa laptop yang ia gunakan untuk mengetik tugas adalah puncak dari ribuan tahun inovasi manusia.</p>
+      <p><strong>Pembelajaran:</strong> Mengenal sejarah membuat kita menghargai teknologi yang kita pakai dan termotivasi untuk ikut menyumbang peradaban — bukan sekadar menjadi konsumen pasif.</p>
+    </div>
+
+    <div class="box refleksi">
+      <h4>💭 Refleksi untuk Peserta Didik &amp; Guru</h4>
+      <p>Guru dapat mengajak siswa membandingkan "komputer" yang digunakan kakek-nenek mereka (mesin ketik, kalkulator meja) dengan yang digunakan hari ini. Pertanyaan reflektif: <em>"Jika 80 tahun lalu komputer seberat 30 ton hanya bisa menghitung, apa yang bisa kamu ciptakan 80 tahun ke depan dengan komputer di genggamanmu?"</em></p>
+    </div>
+
+    <!-- ============ 2.1 ============ -->
+    <h2 class="sec" id="sub1">2.1 Landasan Sejarah dan Tokoh Pionir</h2>
+
+    <h3>2.1.1 Pra-Sejarah Komputer: Alat Hitung Kuno</h3>
+    <p>Sebelum komputer elektronik lahir, manusia sudah menciptakan berbagai alat bantu hitung:</p>
+    <table>
+      <tr><th>Tahun (Perkiraan)</th><th>Alat</th><th>Penemu / Peradaban</th><th>Fungsi</th></tr>
+      <tr><td>2500 SM</td><td>Abacus (Sempoa)</td><td>Mesopotamia / Tiongkok</td><td>Perhitungan dagang sederhana</td></tr>
+      <tr><td>1642</td><td>Pascaline</td><td>Blaise Pascal (Prancis)</td><td>Mesin hitung mekanik penjumlahan &amp; pengurangan</td></tr>
+      <tr><td>1673</td><td>Stepped Reckoner</td><td>Gottfried Leibniz (Jerman)</td><td>Menambah perkalian &amp; pembagian</td></tr>
+      <tr><td>1822</td><td>Difference Engine</td><td>Charles Babbage (Inggris)</td><td>Menghitung tabel matematika otomatis</td></tr>
+      <tr><td>1837</td><td>Analytical Engine</td><td>Charles Babbage</td><td>Rancangan komputer umum pertama (belum terwujud)</td></tr>
+      <tr><td>1843</td><td>Program Pertama</td><td>Ada Lovelace (Inggris)</td><td>Algoritma untuk Analytical Engine — programmer pertama</td></tr>
+      <tr><td>1890</td><td>Tabulating Machine</td><td>Herman Hollerith (AS)</td><td>Mengolah data sensus AS; cikal bakal IBM</td></tr>
+    </table>
+
+    <h3>2.1.2 Tokoh Pionir Komputer Modern</h3>
+    <table>
+      <tr><th>Tokoh</th><th>Kontribusi Utama</th><th>Warisan Hari Ini</th></tr>
+      <tr><td><strong>Muhammad ibn Musa al-Khawarizmi</strong> (780–850 M)</td><td>Kitab <em>Al-Jabr</em> dan konsep algoritma</td><td>Istilah "algoritma" &amp; "aljabar" berasal dari namanya</td></tr>
+      <tr><td><strong>Alan Turing</strong> (1912–1954)</td><td>Mesin Turing, pemecah kode Enigma</td><td>Bapak ilmu komputer &amp; kecerdasan buatan</td></tr>
+      <tr><td><strong>John von Neumann</strong> (1903–1957)</td><td>Arsitektur "stored-program"</td><td>Desain hampir semua komputer modern</td></tr>
+      <tr><td><strong>Gordon Moore</strong> (1929–2023)</td><td>Hukum Moore (1965)</td><td>Prediksi perkembangan chip yang masih relevan</td></tr>
+      <tr><td><strong>Bill Gates</strong> (1955–)</td><td>Pendiri Microsoft</td><td>Windows, Office — perangkat lunak paling luas dipakai</td></tr>
+      <tr><td><strong>Steve Jobs</strong> (1955–2011)</td><td>Pendiri Apple</td><td>Mac, iPhone, iPad — revolusi antarmuka pengguna</td></tr>
+    </table>
+
+    <div class="box dalil">
+      <h4>🕌 Al-Khawarizmi: Ilmuwan Muslim yang Mengubah Dunia</h4>
+      <p>Abu Abdullah Muhammad ibn Musa al-Khawarizmi (lahir di Khwarazm, kini Uzbekistan, abad ke-8 M) adalah matematikawan Muslim yang bukunya <em>Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabalah</em> menjadi dasar aljabar modern. Kata <strong>"algoritma"</strong> berasal dari latinisasi namanya (<em>Algoritmi</em>), dan <strong>"aljabar"</strong> dari judul bukunya (<em>al-jabr</em>). Tanpa karyanya, komputer modern — yang bekerja berdasarkan algoritma — tidak akan ada.</p>
+      <p>Ini adalah bukti nyata bahwa <strong>peradaban Islam pernah menjadi pusat ilmu pengetahuan dunia</strong>, dan semangat itu dapat dihidupkan kembali oleh generasi santri hari ini.</p>
+    </div>
+
+    <!-- ============ 2.2 ============ -->
+    <h2 class="sec" id="sub2">2.2 Lima Generasi Komputer</h2>
+    <p>Sejarah komputer modern biasanya dibagi menjadi lima generasi berdasarkan teknologi utama yang digunakan. Pembagian ini membantu kita memahami lompatan besar yang terjadi dalam waktu kurang dari satu abad.</p>
+
+    <h3>2.2.1 Tabel Perbandingan Lima Generasi</h3>
+    <table>
+      <tr><th>Generasi</th><th>Tahun</th><th>Teknologi Utama</th><th>Ciri Khas</th><th>Contoh Mesin</th></tr>
+      <tr><td><strong>I</strong></td><td>1940–1959</td><td>Tabung hampa (vacuum tube)</td><td>Besar, panas, boros energi, bahasa mesin</td><td>ENIAC, EDVAC, UNIVAC I</td></tr>
+      <tr><td><strong>II</strong></td><td>1959–1965</td><td>Transistor</td><td>Lebih kecil, hemat energi, bahasa assembly</td><td>IBM 1401, PDP-8</td></tr>
+      <tr><td><strong>III</strong></td><td>1965–1971</td><td>Integrated Circuit (IC)</td><td>Ribuan transistor dalam satu chip, bahasa tingkat tinggi</td><td>IBM System/360, Apple I</td></tr>
+      <tr><td><strong>IV</strong></td><td>1971–sekarang</td><td>Mikroprosesor (VLSI)</td><td>Jutaan transistor, PC massal, internet</td><td>Intel 4004, IBM PC, laptop, smartphone</td></tr>
+      <tr><td><strong>V</strong></td><td>Sekarang–masa depan</td><td>AI, Quantum Computing</td><td>Kecerdasan buatan, pemrosesan kuantum</td><td>IBM Watson, Google Sycamore, ChatGPT</td></tr>
+    </table>
+
+    <h3>2.2.2 Generasi I: Era Tabung Hampa (1940–1959)</h3>
+    <p>Perang Dunia II memicu pengembangan komputer elektronik pertama. <strong>ENIAC</strong> (Electronic Numerical Integrator and Computer, 1946) di Universitas Pennsylvania adalah komputer elektronik umum pertama: berat 30 ton, menggunakan 17.468 tabung hampa, dan hanya mampu melakukan ~5.000 operasi per detik. Komputer ini dipakai untuk menghitung tabel tembakan artileri.</p>
+    <p>Mesin lain yang penting: <strong>EDVAC</strong> (1949) yang menerapkan arsitektur von Neumann, dan <strong>UNIVAC I</strong> (1951) yang menjadi komputer komersial pertama — famously memprediksi kemenangan Eisenhower dalam pemilu AS 1952.</p>
+
+    <h3>2.2.3 Generasi II: Era Transistor (1959–1965)</h3>
+    <p>Penemuan <strong>transistor</strong> oleh Bardeen, Brattain, dan Shockley (1947, Nobel 1956) merevolusi komputer: ukuran mengecil, daya turun drastis, keandalan naik. Bahasa pemrograman tingkat tinggi seperti <strong>FORTRAN</strong> (1957) dan <strong>COBOL</strong> (1959) lahir di era ini, membuat pemrograman tidak lagi harus dalam bahasa mesin.</p>
+
+    <h3>2.2.4 Generasi III: Era Integrated Circuit (1965–1971)</h3>
+    <p>Jack Kilby dan Robert Noyce menemukan <strong>IC (Integrated Circuit)</strong>: ribuan transistor dipadatkan dalam satu chip silikon. IBM System/360 (1964) menjadi komputer pertama yang menggunakan IC secara massal. Era ini juga melahirkan <strong>minicomputer</strong> yang lebih terjangkau untuk universitas dan perusahaan menengah.</p>
+
+    <h3>2.2.5 Generasi IV: Era Mikroprosesor (1971–sekarang)</h3>
+    <p>Intel merilis <strong>4004</strong> (1971), mikroprosesor pertama yang menampung seluruh CPU dalam satu chip. Ini memicu ledakan <strong>Personal Computer (PC)</strong>:</p>
+    <ul>
+      <li><strong>1976:</strong> Apple I oleh Steve Jobs &amp; Steve Wozniak</li>
+      <li><strong>1981:</strong> IBM PC dengan MS-DOS dari Microsoft</li>
+      <li><strong>1984:</strong> Macintosh dengan antarmuka grafis (GUI)</li>
+      <li><strong>1991:</strong> World Wide Web (Tim Berners-Lee)</li>
+      <li><strong>2007:</strong> iPhone — komputer dalam genggaman</li>
+    </ul>
+    <p>Hukum Moore terbukti: chip yang pada 1971 berisi ~2.300 transistor, pada 2020-an berisi lebih dari <strong>100 miliar transistor</strong>.</p>
+
+    <h3>2.2.6 Generasi V: Era AI &amp; Komputasi Kuantum</h3>
+    <p>Komputer generasi kelima dicirikan oleh kemampuan <strong>kecerdasan buatan (AI)</strong>, <strong>pemrosesan bahasa alami</strong>, dan <strong>komputasi kuantum</strong>. Contoh: IBM Watson (2011) yang mengalahkan juara kuis Jeopardy!, Google Sycamore (2019) yang mencapai <em>quantum supremacy</em>, serta model bahasa besar seperti GPT yang mampu menulis, menerjemahkan, dan berdialog.</p>
+
+    <!-- ============ 2.3 ============ -->
+    <h2 class="sec" id="sub3">2.3 Hukum Moore dan Dampaknya</h2>
+    <p>Pada 1965, Gordon Moore (co-founder Intel) mengamati bahwa <strong>jumlah transistor dalam chip berlipat ganda setiap ~2 tahun</strong> sementara harganya turun. Prediksi ini — dikenal sebagai <strong>Hukum Moore</strong> — terbukti akurat selama lebih dari 50 tahun dan menjadi "kompas" industri semikonduktor dunia.</p>
+    <table>
+      <tr><th>Tahun</th><th>Jumlah Transistor (perkiraan)</th><th>Dampak Nyata</th></tr>
+      <tr><td>1971 (Intel 4004)</td><td>~2.300</td><td>Kalkulator elektronik pertama</td></tr>
+      <tr><td>1978 (Intel 8086)</td><td>~29.000</td><td>PC pertama (IBM PC 1981)</td></tr>
+      <tr><td>1993 (Pentium)</td><td>~3,1 juta</td><td>Multimedia &amp; game 3D</td></tr>
+      <tr><td>2006 (Core 2 Duo)</td><td>~291 juta</td><td>Laptop tipis, video HD</td></tr>
+      <tr><td>2023 (Apple M2 Ultra)</td><td>~134 miliar</td><td>AI di perangkat, editing 8K</td></tr>
+    </table>
+    <p>Hukum Moore menjelaskan mengapa laptop yang kita beli hari ini <strong>jauh lebih kuat dari supercomputer 30 tahun lalu</strong>, namun harganya justru lebih murah. Namun, para ahli memperingatkan bahwa hukum ini akan melambat karena batas fisik ukuran transistor (mendekati ukuran atom).</p>
+
+    <!-- ============ 2.4 ============ -->
+    <h2 class="sec" id="sub4">2.4 Sejarah Komputer di Indonesia</h2>
+    <p>Perkembangan komputer di Indonesia berjalan seiring dengan pembangunan nasional:</p>
+    <ul>
+      <li><strong>1960-an:</strong> Komputer pertama di Indonesia (IBM 1620) digunakan di ITB untuk riset.</li>
+      <li><strong>1970-an:</strong> LIPI dan beberapa universitas mulai mengadopsi mainframe.</li>
+      <li><strong>1980-an:</strong> PC mulai masuk ke kantor pemerintahan dan bank.</li>
+      <li><strong>1990-an:</strong> Internet masuk Indonesia (1994, via ITB); warnet bermunculan.</li>
+      <li><strong>2000-an:</strong> E-government, e-commerce (Tokopedia 2009, Gojek 2010).</li>
+      <li><strong>2010-an–sekarang:</strong> Startup digital, AI lokal, dan dorongan <em>Making Indonesia 4.0</em>.</li>
+    </ul>
+    <p>Indonesia juga memiliki tokoh TIK seperti <strong>Onno W. Purbo</strong> (bapak internet &amp; open source Indonesia) dan <strong>Budi Rahardjo</strong> (pakar keamanan siber) yang menginspirasi generasi muda.</p>
+
+    <!-- ============ 2.5 ============ -->
+    <h2 class="sec" id="sub5">2.5 Pelajaran dari Sejarah untuk Generasi Santri</h2>
+    <p>Sejarah komputer mengajarkan beberapa pelajaran berharga:</p>
+    <ol>
+      <li><strong>Inovasi lahir dari kebutuhan.</strong> ENIAC lahir karena Perang Dunia II; Excel lahir karena kebutuhan akuntansi. Begitu pula, santri bisa menciptakan solusi TIK untuk masalah pesantren.</li>
+      <li><strong>Kolaborasi lintas budaya.</strong> Al-Khawarizmi (Muslim) → Babbage (Inggris) → Turing (Inggris) → von Neumann (Hongaria-AS) → Gates (AS). Ilmu tidak mengenal batas bangsa.</li>
+      <li><strong>Kegagalan adalah bagian dari proses.</strong> Analytical Engine Babbage tidak pernah selesai dibangun, namun idenya menginspirasi komputer modern.</li>
+      <li><strong>Itqan dalam setiap generasi.</strong> Setiap pionir bekerja dengan kesungguhan luar biasa — sesuai hadits tentang itqan.</li>
+    </ol>
+
+    <div class="box waspada">
+      <h4>⚠️ Miskonsepsi yang Sering Terjadi</h4>
+      <ul>
+        <li>"Komputer pertama adalah ENIAC" — padahal ada mesin mekanik Babbage dan mesin Hollerith sebelumnya.</li>
+        <li>"Bill Gates menciptakan komputer" — ia menciptakan <em>perangkat lunak</em> (MS-DOS, Windows), bukan hardware.</li>
+        <li>"Hukum Moore berarti komputer akan cepat selamanya" — ada batas fisik yang sedang dihadapi industri.</li>
+        <li>"AI akan menggantikan manusia sepenuhnya" — AI adalah alat; manusia tetap memegang kendali etis.</li>
+      </ul>
+    </div>
+
+    <div class="box tips">
+      <h4>💡 Tips Praktis</h4>
+      <ul>
+        <li>Hafalkan lima generasi komputer beserta teknologi utamanya — ini fondasi untuk memahami materi selanjutnya.</li>
+        <li>Kunjungi museum teknologi atau tonton dokumenter untuk melihat komputer kuno secara langsung.</li>
+        <li>Baca biografi singkat Al-Khawarizmi, Turing, dan Lovelace untuk inspirasi.</li>
+        <li>Coba jalankan emulator ENIAC atau Apple I online untuk merasakan "komputer kuno".</li>
+      </ul>
+    </div>
+
+    <div class="video-card">
+      <h4>🎬 Video: Dari ENIAC ke Smartphone dalam 7 Menit</h4>
+      <p>Visualisasi perbandingan ukuran, kecepatan, dan harga komputer dari masa ke masa.</p>
+      <a href="https://www.youtube.com/results?search_query=evolution+of+computers+ENIAC+to+smartphone" target="_blank" rel="noopener">▶ Tonton di YouTube — Sumber: Kanal Pendidikan</a>
+    </div>
+
+    <h2 class="sec">Kesimpulan</h2>
+    <p>Sejarah komputer adalah perjalanan panjang dari alat hitung sederhana (abacus) hingga mesin cerdas (AI) yang mengubah wajah peradaban. Lima generasi komputer — tabung hampa, transistor, IC, mikroprosesor, dan AI/kuantum — menunjukkan percepatan luar biasa dalam ukuran, kecepatan, dan kemampuan.</p>
+    <p>Tokoh-tokoh pionir seperti Al-Khawarizmi, Babbage, Lovelace, Turing, von Neumann, Moore, Gates, dan Jobs masing-masing menyumbang batu bata bagi gedung teknologi modern. Hukum Moore menjelaskan mengapa komputer menjadi semakin kecil, cepat, dan murah — fenomena yang kita nikmati setiap hari.</p>
+    <p>Bagi santri, sejarah ini adalah <em>ibrah</em>: bahwa ilmu yang kita pelajari hari ini adalah warisan ribuan tahun, dan kita punya tanggung jawab untuk meneruskannya dengan itqan. Pertemuan berikutnya — <strong>Etika Penggunaan Komputer</strong> — akan membahas bagaimana menggunakan warisan agung ini dengan cara yang bertanggung jawab.</p>
+
+    <div class="box dalil">
+      <h4>🕌 Hikmah Penutup: Perubahan dan Usaha</h4>
+      <div class="arab">إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ</div>
+      <p class="tr">"Sesungguhnya Allah tidak akan mengubah keadaan suatu kaum sebelum mereka mengubah keadaan diri mereka sendiri." — (QS. Ar-Ra'd [13]: 11)</p>
+      <p>Perkembangan komputer adalah bukti nyata ayat ini: manusia tidak puas dengan alat hitung lambat, lalu berusaha menciptakan yang lebih cepat. Semangat perubahan ini harus hidup dalam diri setiap santri yang belajar Informatika.</p>
+    </div>
+
+    <h2 class="sec">📚 Daftar Pustaka</h2>
+    <ul>
+      <li>Al-Qur'an Al-Karim — QS. Al-Hasyr [59]: 18; QS. Ar-Rum [30]: 42; QS. Ar-Ra'd [13]: 11.</li>
+      <li>Ceruzzi, P. E. (2003). <em>A History of Modern Computing</em> (2nd ed.). MIT Press.</li>
+      <li>Haigh, T., Priestley, M., &amp; Rope, C. (2016). <em>Eniac: The Triumphs and Tragedies of the World's First Computer</em>. Johns Hopkins University Press.</li>
+      <li>Isaacson, W. (2014). <em>The Innovators: How a Group of Hackers, Geniuses, and Geeks Created the Digital Revolution</em>. Simon &amp; Schuster.</li>
+      <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2021). <em>Informatika untuk SMA/MA Kelas X</em>. Jakarta: Kemdikbudristek.</li>
+      <li>Moore, G. E. (1965). Cramming More Components onto Integrated Circuits. <em>Electronics</em>, 38(8).</li>
+      <li>Sutanto, E. (2019). <em>Sejarah Komputer: Dari Abacus hingga Artificial Intelligence</em>. Bandung: Informatika.</li>
+      <li>Turing, A. M. (1936). On Computable Numbers, with an Application to the Entscheidungsproblem. <em>Proceedings of the London Mathematical Society</em>.</li>
+      <li>Zegura, M. (2020). <em>The History of Computing in Indonesia</em>. Jakarta: Gramedia.</li>
+    </ul>
+
+    <div class="nav-bottom">
+      <a href="sem1-1.html" class="btn btn-outline">← Pertemuan 1: Pengenalan Komputer</a>
+      <a href="#top" class="btn btn-dark">↑ Ke Atas</a>
+      <a href="sem1-3.html" class="btn btn-primary">Pertemuan 3: Etika Penggunaan Komputer →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UJI FORMATIF ================= -->
+<section class="ujian" id="ujian">
+  <div class="container">
+    <div class="ujian-card">
+      <div class="ujian-head">
+        <h2>📋 Uji Formatif 2: Sejarah Perkembangan Komputer</h2>
+        <div class="ujian-tabs">
+          <span>📝 Bagian A: Pilihan Ganda (10 soal, skor 10/soal)</span>
+          <span>✍️ Bagian B: Essay (5 soal, skor 20/soal)</span>
+          <span>📚 Materi: Generasi komputer, tokoh pionir, Hukum Moore, sejarah Indonesia</span>
+        </div>
+        <p class="ujian-note">⚠️ Mohon lengkapi semua data dan jawaban terlebih dahulu! Jawaban akan terkirim ke email guru.</p>
+      </div>
+
+      <div class="peringatan" id="peringatan"></div>
+
+      <form id="ujianForm" action="https://formsubmit.co/rifaaderahmah3@gmail.com" method="POST">
+        <!-- Konfigurasi formSubmit -->
+        <input type="hidden" name="_subject" value="Hasil Uji Formatif 2 - Sejarah Perkembangan Komputer - Informatika Kelas X">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="Skor_PG" id="skorPG" value="">
+        <input type="hidden" name="Status_Essay" value="Menunggu penilaian guru (maks. 100)">
+        <input type="hidden" name="Sumber_Materi" value="sem1-2.html - Buku Informatika Kelas X">
+
+        <fieldset>
+          <legend>📋 Data Peserta Didik</legend>
+          <div class="grid2">
+            <div class="field"><label>* Nama Lengkap</label><input type="text" id="nama" name="Nama" placeholder="Nama lengkap santri/siswa"></div>
+            <div class="field"><label>* NIS / NISN</label><input type="text" id="nim" name="NIS" placeholder="Nomor induk"></div>
+            <div class="field"><label>* Kelas</label><input type="text" id="kelas" name="Kelas" placeholder="Contoh: X-1"></div>
+            <div class="field"><label>* Semester</label>
+              <select id="sem" name="Semester">
+                <option value="">Pilih Semester</option>
+                <option>Ganjil (Semester 1)</option>
+                <option>Genap (Semester 2)</option>
+              </select>
+            </div>
+            <div class="field"><label>📅 Tanggal Ujian</label><input type="date" id="tanggal" name="Tanggal"></div>
+            <div class="field"><label>Asrama / Program</label><input type="text" id="asrama" name="Asrama" placeholder="Opsional — contoh: Asrama Al-Khawarizmi"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>📋 Bagian A – Pilihan Ganda</legend>
+          <div class="q"><p>1. Alat hitung kuno yang digunakan di Mesopotamia sekitar 2500 SM adalah...</p>
+            <label class="opt"><input type="radio" name="q1" value="a"> a. Pascaline</label>
+            <label class="opt"><input type="radio" name="q1" value="b"> b. Abacus (sempoa)</label>
+            <label class="opt"><input type="radio" name="q1" value="c"> c. Analytical Engine</label>
+            <label class="opt"><input type="radio" name="q1" value="d"> d. ENIAC</label></div>
+          <div class="q"><p>2. Ilmuwan Muslim yang namanya menjadi asal kata "algoritma" dan "aljabar" adalah...</p>
+            <label class="opt"><input type="radio" name="q2" value="a"> a. Ibnu Sina</label>
+            <label class="opt"><input type="radio" name="q2" value="b"> b. Al-Farabi</label>
+            <label class="opt"><input type="radio" name="q2" value="c"> c. Al-Khawarizmi</label>
+            <label class="opt"><input type="radio" name="q2" value="d"> d. Ibnu Rusyd</label></div>
+          <div class="q"><p>3. Komputer elektronik pertama yang beratnya 30 ton dan diluncurkan tahun 1946 adalah...</p>
+            <label class="opt"><input type="radio" name="q3" value="a"> a. UNIVAC I</label>
+            <label class="opt"><input type="radio" name="q3" value="b"> b. EDVAC</label>
+            <label class="opt"><input type="radio" name="q3" value="c"> c. IBM 1401</label>
+            <label class="opt"><input type="radio" name="q3" value="d"> d. ENIAC</label></div>
+          <div class="q"><p>4. Teknologi utama yang membedakan komputer generasi II dari generasi I adalah...</p>
+            <label class="opt"><input type="radio" name="q4" value="a"> a. Tabung hampa</label>
+            <label class="opt"><input type="radio" name="q4" value="b"> b. Transistor</label>
+            <label class="opt"><input type="radio" name="q4" value="c"> c. Integrated Circuit</label>
+            <label class="opt"><input type="radio" name="q4" value="d"> d. Mikroprosesor</label></div>
+          <div class="q"><p>5. Intel 4004 (1971) adalah contoh komputer generasi...</p>
+            <label class="opt"><input type="radio" name="q5" value="a"> a. II</label>
+            <label class="opt"><input type="radio" name="q5" value="b"> b. III</label>
+            <label class="opt"><input type="radio" name="q5" value="c"> c. IV</label>
+            <label class="opt"><input type="radio" name="q5" value="d"> d. V</label></div>
+          <div class="q"><p>6. Hukum Moore menyatakan bahwa jumlah transistor dalam chip akan...</p>
+            <label class="opt"><input type="radio" name="q6" value="a"> a. Berkurang separuh setiap 2 tahun</label>
+            <label class="opt"><input type="radio" name="q6" value="b"> b. Berlipat ganda setiap ~2 tahun</label>
+            <label class="opt"><input type="radio" name="q6" value="c"> c. Tetap konstan setiap dekade</label>
+            <label class="opt"><input type="radio" name="q6" value="d"> d. Berlipat setiap 10 tahun</label></div>
+          <div class="q"><p>7. Tokoh yang dijuluki "programmer pertama di dunia" karena menulis program untuk Analytical Engine adalah...</p>
+            <label class="opt"><input type="radio" name="q7" value="a"> a. Grace Hopper</label>
+            <label class="opt"><input type="radio" name="q7" value="b"> b. Marie Curie</label>
+            <label class="opt"><input type="radio" name="q7" value="c"> c. Ada Lovelace</label>
+            <label class="opt"><input type="radio" name="q7" value="d"> d. Rosalind Franklin</label></div>
+          <div class="q"><p>8. Komputer generasi kelima dicirikan oleh teknologi...</p>
+            <label class="opt"><input type="radio" name="q8" value="a"> a. Tabung hampa</label>
+            <label class="opt"><input type="radio" name="q8" value="b"> b. Transistor</label>
+            <label class="opt"><input type="radio" name="q8" value="c"> c. AI &amp; komputasi kuantum</label>
+            <label class="opt"><input type="radio" name="q8" value="d"> d. Integrated Circuit</label></div>
+          <div class="q"><p>9. Tokoh Indonesia yang dijuluki "bapak internet &amp; open source Indonesia" adalah...</p>
+            <label class="opt"><input type="radio" name="q9" value="a"> a. B. J. Habibie</label>
+            <label class="opt"><input type="radio" name="q9" value="b"> b. Onno W. Purbo</label>
+            <label class="opt"><input type="radio" name="q9" value="c"> c. Nadiem Makarim</label>
+            <label class="opt"><input type="radio" name="q9" value="d"> d. William Tanuwijaya</label></div>
+          <div class="q"><p>10. Ayat Al-Qur'an yang mengajarkan untuk mengambil pelajaran dari sejarah (sīrah) adalah...</p>
+            <label class="opt"><input type="radio" name="q10" value="a"> a. QS. Al-Fatihah: 1</label>
+            <label class="opt"><input type="radio" name="q10" value="b"> b. QS. Al-Hasyr: 18</label>
+            <label class="opt"><input type="radio" name="q10" value="c"> c. QS. Al-Ikhlas: 1</label>
+            <label class="opt"><input type="radio" name="q10" value="d"> d. QS. An-Nas: 1</label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>✍️ Bagian B – Essay</legend>
+          <div class="q"><p>1. Jelaskan lima generasi komputer beserta teknologi utama dan ciri khas masing-masing! Berikan satu contoh mesin untuk setiap generasi!</p>
+            <textarea name="Essay_1" id="e1" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>2. Uraikan kontribusi Muhammad ibn Musa al-Khawarizmi terhadap perkembangan komputer modern! Mengapa namanya diabadikan dalam istilah "algoritma"?</p>
+            <textarea name="Essay_2" id="e2" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>3. Jelaskan Hukum Moore dan berikan contoh konkret bagaimana hukum ini memengaruhi perangkat yang kamu gunakan sehari-hari!</p>
+            <textarea name="Essay_3" id="e3" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>4. Bandingkan ENIAC (1946) dengan smartphone modern dari segi ukuran, kecepatan, dan fungsi! Apa pelajaran yang bisa diambil dari perbandingan ini?</p>
+            <textarea name="Essay_4" id="e4" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+          <div class="q"><p>5. Berdasarkan QS. Ar-Ra'd [13]: 11, jelaskan bagaimana semangat perubahan (taghyīr) tercermin dalam sejarah perkembangan komputer, dan bagaimana santri dapat meneruskan semangat ini!</p>
+            <textarea name="Essay_5" id="e5" placeholder="Tulis jawaban Anda di sini..."></textarea></div>
+        </fieldset>
+
+        <!-- HASIL -->
+        <div class="hasil" id="hasil">
+          <p style="color:#cbd5e1;margin:0">📊 Hasil Uji Formatif</p>
+          <div class="num" id="hasilNum">0</div>
+          <div class="detail" id="hasilDetail">Bagian A (PG): 0/100 | Bagian B (Essay): dinilai guru (maks 100)</div>
+          <div class="status" id="hasilStatus"></div>
+        </div>
+
+        <div class="aksi">
+          <button type="button" class="btn btn-accent" onclick="kirimJawaban()">✉️ KIRIM JAWABAN &amp; LIHAT HASIL</button>
+          <button type="button" class="btn btn-primary" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-dark" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-outline" onclick="emailGuru()">✉️ KIRIM EMAIL GURU</button>
+          <button type="button" class="btn btn-outline" style="border-color:var(--red);color:var(--red)" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <div class="info-guru">
+          Jawaban terkirim ke <strong>rifaaderahmah3@gmail.com</strong> (Rifa Ade Rahmah — Pondok Pesantren ABI Center) dalam format email rapi via formSubmit.co. Bagian essay dinilai manual oleh guru.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Rifa Ade Rahmah — Pondok Pesantren ABI Center | <a href="index.html">Kembali ke Beranda</a></p>
+  <p style="font-style:italic;color:#cbd5e1">"Ilmu adalah cahaya, dan teknologi adalah sayap."</p>
+</footer>
+
+<script>
+/* ============ KONFIGURASI ============ */
+const EMAIL_GURU = "rifaaderahmah3@gmail.com";
+const KUNCI = {q1:"b",q2:"c",q3:"d",q4:"b",q5:"c",q6:"b",q7:"c",q8:"c",q9:"b",q10:"b"};
+const SOAL_PG = [
+ ["q1","Alat hitung kuno yang digunakan di Mesopotamia ~2500 SM..."],
+ ["q2","Ilmuwan Muslim asal kata 'algoritma' & 'aljabar'..."],
+ ["q3","Komputer elektronik pertama 30 ton, 1946..."],
+ ["q4","Teknologi utama komputer generasi II..."],
+ ["q5","Intel 4004 (1971) adalah contoh generasi..."],
+ ["q6","Hukum Moore menyatakan..."],
+ ["q7","Programmer pertama di dunia..."],
+ ["q8","Ciri komputer generasi kelima..."],
+ ["q9","Bapak internet & open source Indonesia..."],
+ ["q10","Ayat Al-Qur'an tentang mengambil pelajaran dari sejarah..."]
+];
+const ESSAY_NAMA = ["e1","e2","e3","e4","e5"];
+
+/* ============ UTILITAS ============ */
+function val(id){const el=document.getElementById(id);return el?el.value.trim():"";}
+function radioVal(name){const el=document.querySelector(`input[name="${name}"]:checked`);return el?el.value:"";}
+function tampilPeringatan(pesan){
+  const p=document.getElementById("peringatan");
+  p.innerHTML=pesan;p.style.display="block";
+  p.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function sembunyikanPeringatan(){document.getElementById("peringatan").style.display="none";}
+
+function validasi(){
+  const err=[];
+  if(!val("nama"))err.push("Nama Lengkap wajib diisi");
+  if(!val("nim"))err.push("NIS/NISN wajib diisi");
+  if(!val("kelas"))err.push("Kelas wajib diisi");
+  if(!val("sem"))err.push("Semester wajib dipilih");
+  if(!val("tanggal"))err.push("Tanggal Ujian wajib diisi");
+  let pgKosong=0;
+  for(let i=1;i<=10;i++){if(!radioVal("q"+i))pgKosong++;}
+  if(pgKosong)err.push(`Masih ada ${pgKosong} soal Pilihan Ganda yang belum dijawab`);
+  let esKosong=0;
+  ESSAY_NAMA.forEach(id=>{if(val(id).length<10)esKosong++;});
+  if(esKosong)err.push(`Masih ada ${esKosong} soal Essay yang belum dijawab (minimal 10 karakter)`);
+  if(err.length){
+    tampilPeringatan("⚠️ Mohon lengkapi data dan jawaban terlebih dahulu!<br>"+err.map(e=>"• "+e).join("<br>"));
+    return false;
+  }
+  sembunyikanPeringatan();return true;
+}
+
+function hitungSkor(){
+  let skor=0;const detail=[];
+  for(let i=1;i<=10;i++){
+    const nama="q"+i,jwb=radioVal(nama);
+    const benar=KUNCI[nama];
+    if(jwb===benar)skor+=10;
+    detail.push({no:i,soal:SOAL_PG[i-1][1],jwb:jwb,benar:benar,skor:jwb===benar?10:0});
+  }
+  return {skor,detail};
+}
+
+function tampilkanHasil(skor){
+  const h=document.getElementById("hasil");
+  h.style.display="block";
+  document.getElementById("hasilNum").textContent=skor;
+  document.getElementById("hasilDetail").textContent=
+    "Bagian A (PG): "+skor+"/100 | Bagian B (Essay): dinilai guru (maks 100)";
+  document.getElementById("hasilStatus").textContent="";
+  h.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ============ AKSI UTAMA ============ */
+function kirimJawaban(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  document.getElementById("skorPG").value=skor+" / 100";
+  tampilkanHasil(skor);
+  const btn=event.target;btn.disabled=true;btn.textContent="⏳ Mengirim...";
+  const form=document.getElementById("ujianForm");
+  fetch("https://formsubmit.co/ajax/"+EMAIL_GURU,{
+    method:"POST",body:new FormData(form)
+  }).then(r=>r.json()).then(()=>{
+    document.getElementById("hasilStatus").textContent="✅ Jawaban berhasil dikirim ke email guru. Terima kasih!";
+    btn.textContent="✅ TERKIRIM";
+  }).catch(()=>{
+    document.getElementById("hasilStatus").textContent="⚠️ Kirim via AJAX gagal, beralih ke form email...";
+    form.submit();
+  });
+}
+
+function unduhPDF(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  tampilkanHasil(skor);
+  const rowsPG=detail.map(d=>`<tr><td>${d.no}</td><td>${d.soal}</td>
+    <td>${d.jwb||"—"}</td><td>${d.benar}</td><td>${d.skor}</td></tr>`).join("");
+  const es=ESSAY_NAMA.map((id,i)=>`<div class="essay"><b>${i+1}. ${["Lima generasi komputer + contoh","Kontribusi Al-Khawarizmi & algoritma","Hukum Moore + contoh nyata","ENIAC vs smartphone + pelajaran","QS Ar-Ra'd 11 & semangat perubahan"][i]}</b><br><i>Jawaban:</i> ${val(id).replace(/\n/g,"<br>")}</div>`).join("");
+  const html=`<html><head><meta charset="utf-8"><title>Uji Formatif 2 - ${val("nama")}</title>
+  <style>body{font-family:Georgia,serif;padding:30px;color:#111}h1{font-size:18px}table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}th,td{border:1px solid #999;padding:6px;text-align:left}.essay{border:1px solid #ccc;padding:10px;margin:8px 0;font-size:12px}.skor{font-size:16px;font-weight:bold;color:#0f766e}</style>
+  </head><body>
+  <h1>UJI FORMATIF 2 — SEJARAH PERKEMBANGAN KOMPUTER<br><small>Informatika Kelas X — Rifa Ade Rahmah | Pondok Pesantren ABI Center</small></h1>
+  <p>Nama: <b>${val("nama")}</b> | NIS: ${val("nim")} | Kelas: ${val("kelas")} | Semester: ${val("sem")} | Tanggal: ${val("tanggal")}</p>
+  <p class="skor">Skor Bagian A (PG): ${skor}/100 — Bagian B (Essay): dinilai guru</p>
+  <h3>Bagian A — Pilihan Ganda</h3>
+  <table><tr><th>No</th><th>Soal</th><th>Jawaban</th><th>Kunci</th><th>Skor</th></tr>${rowsPG}</table>
+  <h3>Bagian B — Essay</h3>${es}
+  <script>window.onload=function(){window.print();}<\/script>
+  </body></html>`;
+  const w=window.open("","_blank");w.document.write(html);w.document.close();
+}
+
+function unduhSkor(){
+  if(!validasi())return;
+  const {skor,detail}=hitungSkor();
+  const baris=detail.map(d=>`${d.no}. Jawaban: ${d.jwb||"—"} | Kunci: ${d.benar} | Skor: ${d.skor}`).join("\n");
+  const teks=`HASIL UJI FORMATIF 2 — SEJARAH PERKEMBANGAN KOMPUTER
+Informatika Kelas X — Rifa Ade Rahmah (Pondok Pesantren ABI Center)
+=====================================================
+Nama    : ${val("nama")}
+NIS     : ${val("nim")}
+Kelas   : ${val("kelas")}
+Semester: ${val("sem")}
+Tanggal : ${val("tanggal")}
+-----------------------------------------------------
+SKOR BAGIAN A (PG): ${skor}/100
+SKOR BAGIAN B (Essay): Dinilai guru (maks 100)
+-----------------------------------------------------
+${baris}`;
+  const blob=new Blob([teks],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="Skor_UjiFormatif2_"+(val("nama").replace(/\s+/g,"_")||"peserta")+".txt";
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+function emailGuru(){
+  if(!validasi())return;
+  const {skor}=hitungSkor();
+  const subjek=encodeURIComponent("Hasil Uji Formatif 2 - "+val("nama")+" ("+val("kelas")+")");
+  const isi=encodeURIComponent("Nama: "+val("nama")+"\nNIS: "+val("nim")+"\nKelas: "+val("kelas")+"\nSemester: "+val("sem")+"\nTanggal: "+val("tanggal")+"\n\nSkor PG: "+skor+"/100\nEssay: dinilai manual\n\n(Jawaban lengkap terkirim otomatis via tombol KIRIM JAWABAN)");
+  window.open("mailto:"+EMAIL_GURU+"?subject="+subjek+"&body="+isi,"_blank");
+}
+
+function mulaiUlang(){
+  if(!confirm("Yakin ingin mengosongkan semua jawaban dan memulai ulang?"))return;
+  document.getElementById("ujianForm").reset();
+  document.getElementById("hasil").style.display="none";
+  sembunyikanPeringatan();
+  window.scrollTo({top:document.getElementById("ujian").offsetTop-70,behavior:"smooth"});
+}
+
+/* Isi tanggal otomatis */
+document.addEventListener("DOMContentLoaded",()=>{
+  const t=document.getElementById("tanggal");
+  if(t&&!t.value)t.value=new Date().toISOString().slice(0,10);
+});
+</script>
+</body>
+</html>

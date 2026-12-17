@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTS Semester 1 — Informatika Kelas X</title>
+<style>
+  :root{--primary:#0d9488;--primary-dark:#0f766e;--accent:#f59e0b;--dark:#0f172a;--gray:#475569;--light:#f8fafc;--border:#e2e8f0;--green:#16a34a;--red:#dc2626}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--dark);background:var(--light);line-height:1.7}
+  a{text-decoration:none}
+  .container{max-width:960px;margin:0 auto;padding:0 20px}
+
+  nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);color:#fff}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:960px;margin:0 auto;flex-wrap:wrap;gap:10px}
+  .nav-brand{font-weight:700;color:var(--accent)}
+  .nav-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .nav-links a{color:#cbd5e1;font-size:.9rem;transition:.2s}
+  .nav-links a:hover{color:#fff}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:600;transition:.25s;border:none;cursor:pointer;font-size:.95rem}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-accent{background:var(--accent);color:var(--dark)}
+  .btn-accent:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  .btn-outline{border:2px solid var(--primary);color:var(--primary);background:#fff}
+  .btn-outline:hover{background:var(--primary);color:#fff}
+  .btn-dark{background:var(--dark);color:#fff}
+  .btn-dark:hover{background:#1e293b}
+  .nav-links .btn{padding:7px 16px;font-size:.82rem}
+
+  .hero{background:linear-gradient(135deg,var(--dark) 0%,#1e3a5f 60%,var(--primary-dark) 100%);color:#fff;padding:60px 0 70px;text-align:center}
+  .hero .badge{display:inline-block;background:var(--accent);color:var(--dark);font-weight:700;font-size:.8rem;padding:5px 16px;border-radius:20px;margin-bottom:16px;letter-spacing:.5px}
+  .hero h1{font-size:2.4rem;margin-bottom:12px}
+  .hero p{color:#cbd5e1;max-width:720px;margin:0 auto 26px;font-size:1.05rem}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  section.content{padding:50px 0}
+  h2.sec{font-size:1.7rem;color:var(--primary-dark);margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid var(--accent)}
+  h3{font-size:1.25rem;color:var(--dark);margin:28px 0 12px}
+  p{margin-bottom:14px;color:#334155}
+
+  .box{border-radius:14px;padding:24px 26px;margin:26px 0;border-left:6px solid var(--primary);background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .box.dalil{border-color:var(--primary-dark);background:#f0fdfa}
+  .box.dalil .arab{font-size:1.5rem;text-align:right;direction:rtl;font-family:'Traditional Arabic','Scheherazade',serif;line-height:2.2;color:var(--dark);margin:10px 0;background:#fff;padding:14px 18px;border-radius:10px;border:1px solid var(--border)}
+  .box.dalil .tr{font-style:italic;color:var(--gray)}
+
+  .info-box{background:#fffbeb;border:1px dashed var(--accent);border-radius:12px;padding:20px;margin:26px 0}
+  .info-box h4{color:var(--primary-dark);margin-bottom:10px}
+  .info-box ul{margin:0 0 0 20px}
+  .info-box li{margin-bottom:6px;color:var(--gray)}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06);font-size:.92rem}
+  th{background:var(--primary-dark);color:#fff;padding:12px 14px;text-align:left}
+  td{padding:11px 14px;border-bottom:1px solid var(--border);color:#334155;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#f8fafc}
+
+  .nav-bottom{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:20px 0 50px}
+
+  /* ===== UJI FORMATIF ===== */
+  .ujian{background:linear-gradient(180deg,#f0fdfa,#fff);border-top:4px solid var(--primary);padding:50px 0 70px}
+  .ujian-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .ujian-head{text-align:center;margin-bottom:8px}
+  .ujian-head h2{color:var(--primary-dark);font-size:1.5rem}
+  .ujian-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .ujian-tabs span{background:var(--dark);color:#fff;font-size:.8rem;font-weight:600;padding:7px 16px;border-radius:20px}
+  .ujian-note{text-align:center;font-size:.85rem;color:var(--red);font-weight:600;margin-bottom:20px}
+  fieldset{border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:26px}
+  legend{font-weight:700;color:var(--primary-dark);padding:0 10px;font-size:1.05rem}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px;color:var(--dark)}
+  .field input,.field select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:.93rem;background:#fff}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--primary)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .q{border:1px solid var(--border);border-radius:11px;padding:16px 18px;margin-bottom:14px;background:#fcfcfd}
+  .q p{font-weight:600;margin-bottom:10px;color:var(--dark)}
+  .q .opt{display:block;margin-bottom:7px;cursor:pointer;font-size:.92rem;color:#334155}
+  .q .opt input{width:auto;margin-right:8px;accent-color:var(--primary)}
+  .q select{width:100%;padding:9px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:.92rem;background:#fff}
+  .q select:focus{outline:none;border-color:var(--primary)}
+  .peringatan{display:none;background:#fef2f2;border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:14px 18px;margin-bottom:20px;font-weight:600;font-size:.9rem}
+  .hasil{display:none;background:var(--dark);color:#fff;border-radius:14px;padding:26px;text-align:center;margin:26px 0}
+  .hasil .num{font-size:3rem;font-weight:800;color:var(--accent)}
+  .hasil .detail{color:#cbd5e1;margin-top:6px}
+  .hasil .status{margin-top:12px;font-size:.9rem;color:#86efac}
+  .hasil .rincian{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px;text-align:center}
+  .hasil .rincian div{background:rgba(255,255,255,.08);border-radius:10px;padding:12px}
+  .hasil .rincian div strong{display:block;font-size:1.3rem;color:var(--accent)}
+  .hasil .rincian div span{font-size:.82rem;color:#cbd5e1}
+  .aksi{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .info-guru{margin-top:22px;background:#fffbeb;border:1px dashed var(--accent);border-radius:10px;padding:14px 18px;font-size:.85rem;color:var(--gray);text-align:center}
+
+  footer{background:var(--dark);color:#94a3b8;text-align:center;padding:30px 20px;font-size:.88rem}
+  footer a{color:var(--accent)}
+
+  @media(max-width:700px){.hero h1{font-size:1.7rem}.grid2{grid-template-columns:1fr}}
+  @media print{nav,.hero-btns,.aksi,.peringatan{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body id="top">
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">INFORMATIKA KELAS X</div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang</a>
+      <a href="index.html#toc">Daftar Bab</a>
+      <a href="index.html#author">Penulis</a>
+      <a href="respon-pembaca.html" target="_blank" rel="noopener" class="btn btn-accent">💬 Respon Pembaca</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="container">
+    <span class="badge">📗 BAB 1 • SEMESTER 1 • UJIAN TENGAH SEMESTER</span>
+    <h1>Ujian Tengah Semester (UTS)</h1>
+    <p>Evaluasi komprehensif materi Pertemuan 1–7: Pengenalan Komputer, Sejarah Komputer, Etika Digital, Mengetik 10 Jari, Pengenalan Microsoft Word, Ribbon File &amp; Home, serta Ribbon Insert, Design, dan Layout</p>
+    <div class="hero-btns">
+      <a href="sem1-8.html" class="btn btn-outline" style="border-color:#fff;color:#fff">← Pertemuan 8</a>
+      <a href="#ujian" class="btn btn-accent">Mulai Ujian</a>
+      <a href="sem1-10.html" class="btn btn-primary">Pertemuan Berikutnya →</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= PENGANTAR ================= -->
+<section class="content">
+  <div class="container">
+
+    <h2 class="sec">Pengantar Ujian</h2>
+    <p>Ujian Tengah Semester ini menguji pemahaman Anda terhadap materi <strong>Pertemuan 1 sampai 7</strong> dari Buku Informatika Kelas X. Ujian terdiri dari <strong>40 soal</strong> dengan empat format berbeda untuk menguji berbagai tingkat kemampuan kognitif:</p>
+
+    <div class="info-box">
+      <h4>📋 Struktur Ujian</h4>
+      <ul>
+        <li><strong>Bagian A:</strong> 20 soal Pilihan Ganda (skor 5/soal, total 100)</li>
+        <li><strong>Bagian B:</strong> 10 soal Pilihan Ganda Kompleks — pilih lebih dari satu jawaban benar (skor 5/soal, total 100)</li>
+        <li><strong>Bagian C:</strong> 5 soal Benar/Salah (skor 10/soal, total 50)</li>
+        <li><strong>Bagian D:</strong> 5 soal Menjodohkan — cocokkan pernyataan dengan pilihan yang tepat (skor 10/soal, total 50)</li>
+      </ul>
+      <p style="margin-top:14px"><strong>Skor Akhir</strong> = rata-rata dari keempat bagian (skala 0–100).</p>
+    </div>
+
+    <div class="box dalil">
+      <h4>🕌 Doa Sebelum Ujian</h4>
+      <div class="arab">رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي</div>
+      <p class="tr">"Ya Tuhanku, lapangkanlah dadaku, dan mudahkanlah urusanku, dan lepaskanlah kekakuan dari lidahku, agar mereka mengerti perkataanku." — (QS. Taha [20]: 25–28)</p>
+      <p>Mohon kemudahan dari Allah sebelum memulai ujian. Kerjakan dengan jujur, teliti, dan itqan.</p>
+    </div>
+
+    <h2 class="sec">📚 Ruang Lingkup Materi</h2>
+    <table>
+      <tr><th>Pertemuan</th><th>Topik</th><th>Fokus Soal</th></tr>
+      <tr><td>1</td><td>Pengenalan Komputer</td><td>Definisi, komponen (hardware/software/brainware), siklus IPO, klasifikasi</td></tr>
+      <tr><td>2</td><td>Sejarah Perkembangan Komputer</td><td>5 generasi, tokoh pionir, Hukum Moore, sejarah Indonesia</td></tr>
+      <tr><td>3</td><td>Etika Penggunaan Komputer</td><td>Netiket, keamanan data, hak cipta, cyberbullying, prinsip Islam</td></tr>
+      <tr><td>4</td><td>Teknik Mengetik 10 Jari</td><td>Home row, pembagian jari, postur ergonomis, tahapan latihan</td></tr>
+      <tr><td>5</td><td>Pengenalan Microsoft Word</td><td>Antarmuka, komponen jendela, membuat/menyimpan/membuka dokumen</td></tr>
+      <tr><td>6</td><td>Ribbon File dan Home</td><td>Backstage view, format teks, paragraf, clipboard, styles</td></tr>
+      <tr><td>7</td><td>Ribbon Insert, Design, dan Layout</td><td>Menyisipkan objek, tema, margin, orientasi, ukuran kertas</td></tr>
+    </table>
+
+    <div class="nav-bottom">
+      <a href="sem1-8.html" class="btn btn-outline">← Pertemuan 8: Ribbon References, Mailings, View</a>
+      <a href="#ujian" class="btn btn-accent">Mulai Ujian ↓</a>
+      <a href="sem1-10.html" class="btn btn-primary">Pertemuan 10: Pengenalan Microsoft Excel →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UJIAN ================= -->
+<section class="ujian" id="ujian">
+  <div class="container">
+    <div class="ujian-card">
+      <div class="ujian-head">
+        <h2>📋 UJIAN TENGAH SEMESTER 1 — INFORMATIKA KELAS X</h2>
+        <div class="ujian-tabs">
+          <span>📝 A: 20 PG (skor 5/soal)</span>
+          <span>☑️ B: 10 PG Kompleks (skor 5/soal)</span>
+          <span>✅ C: 5 Benar/Salah (skor 10/soal)</span>
+          <span>🔗 D: 5 Menjodohkan (skor 10/soal)</span>
+        </div>
+        <p class="ujian-note">⚠️ Mohon lengkapi SEMUA data dan SEMUA jawaban. Jawaban akan terkirim otomatis ke email guru.</p>
+      </div>
+
+      <div class="peringatan" id="peringatan"></div>
+
+      <form id="ujianForm" action="https://formsubmit.co/rifaaderahmah3@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Hasil UTS Semester 1 - Informatika Kelas X">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="Skor_PG" id="skorPG" value="">
+        <input type="hidden" name="Skor_PGK" id="skorPGK" value="">
+        <input type="hidden" name="Skor_BS" id="skorBS" value="">
+        <input type="hidden" name="Skor_JODOH" id="skorJodoh" value="">
+        <input type="hidden" name="Skor_Akhir" id="skorAkhir" value="">
+        <input type="hidden" name="Status_Essay" value="UTS ini tanpa essay — semua objektif">
+        <input type="hidden" name="Sumber_Materi" value="sem1-9.html - Pertemuan 1 s.d. 7">
+
+        <fieldset>
+          <legend>📋 Data Peserta Didik</legend>
+          <div class="grid2">
+            <div class="field"><label>* Nama Lengkap</label><input type="text" id="nama" name="Nama" placeholder="Nama lengkap santri/siswa"></div>
+            <div class="field"><label>* NIS / NISN</label><input type="text" id="nim" name="NIS" placeholder="Nomor induk"></div>
+            <div class="field"><label>* Kelas</label><input type="text" id="kelas" name="Kelas" placeholder="Contoh: X-1"></div>
+            <div class="field"><label>* Semester</label>
+              <select id="sem" name="Semester">
+                <option value="">Pilih Semester</option>
+                <option>Ganjil (Semester 1)</option>
+                <option>Genap (Semester 2)</option>
+              </select>
+            </div>
+            <div class="field"><label>📅 Tanggal Ujian</label><input type="date" id="tanggal" name="Tanggal"></div>
+            <div class="field"><label>Asrama / Program</label><input type="text" id="asrama" name="Asrama" placeholder="Opsional"></div>
+          </div>
+        </fieldset>
+
+        <!-- ============ BAGIAN A: PILIHAN GANDA ============ -->
+        <fieldset>
+          <legend>📝 Bagian A — Pilihan Ganda (20 soal, skor 5/soal)</legend>
+          <p style="font-size:.88rem;color:var(--gray);margin-bottom:14px">Pilih satu jawaban yang paling tepat.</p>
+
+          <div class="q"><p>1. Perangkat lunak yang mengelola hardware dan menjadi dasar aplikasi lain disebut...</p>
+            <label class="opt"><input type="radio" name="a1" value="a"> a. Aplikasi perkantoran</label>
+            <label class="opt"><input type="radio" name="a1" value="b"> b. Sistem operasi</label>
+            <label class="opt"><input type="radio" name="a1" value="c"> c. Bahasa pemrograman</label>
+            <label class="opt"><input type="radio" name="a1" value="d"> d. Software utility</label></div>
+
+          <div class="q"><p>2. Komputer yang memproses data kontinyu seperti tegangan listrik disebut...</p>
+            <label class="opt"><input type="radio" name="a2" value="a"> a. Analog</label>
+            <label class="opt"><input type="radio" name="a2" value="b"> b. Digital</label>
+            <label class="opt"><input type="radio" name="a2" value="c"> c. Hybrid</label>
+            <label class="opt"><input type="radio" name="a2" value="d"> d. Microcomputer</label></div>
+
+          <div class="q"><p>3. Ilmuwan Muslim yang namanya menjadi asal kata "algoritma" adalah...</p>
+            <label class="opt"><input type="radio" name="a3" value="a"> a. Ibnu Sina</label>
+            <label class="opt"><input type="radio" name="a3" value="b"> b. Al-Farabi</label>
+            <label class="opt"><input type="radio" name="a3" value="c"> c. Al-Khawarizmi</label>
+            <label class="opt"><input type="radio" name="a3" value="d"> d. Ibnu Rusyd</label></div>
+
+          <div class="q"><p>4. Komputer generasi III dicirikan oleh penggunaan...</p>
+            <label class="opt"><input type="radio" name="a4" value="a"> a. Tabung hampa</label>
+            <label class="opt"><input type="radio" name="a4" value="b"> b. Transistor</label>
+            <label class="opt"><input type="radio" name="a4" value="c"> c. Integrated Circuit (IC)</label>
+            <label class="opt"><input type="radio" name="a4" value="d"> d. Mikroprosesor</label></div>
+
+          <div class="q"><p>5. Hukum Moore menyatakan bahwa jumlah transistor dalam chip akan...</p>
+            <label class="opt"><input type="radio" name="a5" value="a"> a. Berkurang separuh setiap 2 tahun</label>
+            <label class="opt"><input type="radio" name="a5" value="b"> b. Berlipat ganda setiap ~2 tahun</label>
+            <label class="opt"><input type="radio" name="a5" value="c"> c. Tetap konstan setiap dekade</label>
+            <label class="opt"><input type="radio" name="a5" value="d"> d. Berlipat setiap 10 tahun</label></div>
+
+          <div class="q"><p>6. Prinsip Islam yang berarti "cek-ricek sebelum bertindak" dan relevan dengan etika digital adalah...</p>
+            <label class="opt"><input type="radio" name="a6" value="a"> a. Amanah</label>
+            <label class="opt"><input type="radio" name="a6" value="b"> b. Ihsan</label>
+            <label class="opt"><input type="radio" name="a6" value="c"> c. Tabayyun</label>
+            <label class="opt"><input type="radio" name="a6" value="d"> d. Haya'</label></div>
+
+          <div class="q"><p>7. Ancaman siber yang menggunakan email/pesan palsu untuk mencuri data pribadi disebut...</p>
+            <label class="opt"><input type="radio" name="a7" value="a"> a. Malware</label>
+            <label class="opt"><input type="radio" name="a7" value="b"> b. Phishing</label>
+            <label class="opt"><input type="radio" name="a7" value="c"> c. Ransomware</label>
+            <label class="opt"><input type="radio" name="a7" value="d"> d. Spyware</label></div>
+
+          <div class="q"><p>8. Hak hukum yang melindungi karya cipta (tulisan, musik, software) dari penggunaan tanpa izin disebut...</p>
+            <label class="opt"><input type="radio" name="a8" value="a"> a. Paten</label>
+            <label class="opt"><input type="radio" name="a8" value="b"> b. Merek</label>
+            <label class="opt"><input type="radio" name="a8" value="c"> c. Hak cipta</label>
+            <label class="opt"><input type="radio" name="a8" value="d"> d. Rahasia dagang</label></div>
+
+          <div class="q"><p>9. Posisi dasar jari dalam mengetik 10 jari disebut...</p>
+            <label class="opt"><input type="radio" name="a9" value="a"> a. Top row</label>
+            <label class="opt"><input type="radio" name="a9" value="b"> b. Home row</label>
+            <label class="opt"><input type="radio" name="a9" value="c"> c. Bottom row</label>
+            <label class="opt"><input type="radio" name="a9" value="d"> d. Function row</label></div>
+
+          <div class="q"><p>10. Tombol keyboard yang memiliki tonjolan kecil sebagai panduan taktil untuk telunjuk adalah...</p>
+            <label class="opt"><input type="radio" name="a10" value="a"> a. A dan ;</label>
+            <label class="opt"><input type="radio" name="a10" value="b"> b. F dan J</label>
+            <label class="opt"><input type="radio" name="a10" value="c"> c. D dan K</label>
+            <label class="opt"><input type="radio" name="a10" value="d"> d. S dan L</label></div>
+
+          <div class="q"><p>11. Satuan kecepatan mengetik yang umum digunakan adalah...</p>
+            <label class="opt"><input type="radio" name="a11" value="a"> a. RPM</label>
+            <label class="opt"><input type="radio" name="a11" value="b"> b. KPM</label>
+            <label class="opt"><input type="radio" name="a11" value="c"> c. BPS</label>
+            <label class="opt"><input type="radio" name="a11" value="d"> d. FPS</label></div>
+
+          <div class="q"><p>12. Microsoft Word termasuk kategori perangkat lunak...</p>
+            <label class="opt"><input type="radio" name="a12" value="a"> a. Spreadsheet</label>
+            <label class="opt"><input type="radio" name="a12" value="b"> b. Word processing</label>
+            <label class="opt"><input type="radio" name="a12" value="c"> c. Database</label>
+            <label class="opt"><input type="radio" name="a12" value="d"> d. Presentation</label></div>
+
+          <div class="q"><p>13. Ekstensi file default Microsoft Word sejak versi 2007 adalah...</p>
+            <label class="opt"><input type="radio" name="a13" value="a"> a. .doc</label>
+            <label class="opt"><input type="radio" name="a13" value="b"> b. .txt</label>
+            <label class="opt"><input type="radio" name="a13" value="c"> c. .docx</label>
+            <label class="opt"><input type="radio" name="a13" value="d"> d. .pdf</label></div>
+
+          <div class="q"><p>14. Shortcut untuk menyimpan dokumen Word adalah...</p>
+            <label class="opt"><input type="radio" name="a14" value="a"> a. Ctrl+P</label>
+            <label class="opt"><input type="radio" name="a14" value="b"> b. Ctrl+S</label>
+            <label class="opt"><input type="radio" name="a14" value="c"> c. Ctrl+N</label>
+            <label class="opt"><input type="radio" name="a14" value="d"> d. Ctrl+Z</label></div>
+
+          <div class="q"><p>15. Kumpulan tombol perintah yang dikelompokkan dalam tab-tab (Home, Insert, dst.) di Word disebut...</p>
+            <label class="opt"><input type="radio" name="a15" value="a"> a. Ribbon</label>
+            <label class="opt"><input type="radio" name="a15" value="b"> b. Taskbar</label>
+            <label class="opt"><input type="radio" name="a15" value="c"> c. Menu bar</label>
+            <label class="opt"><input type="radio" name="a15" value="d"> d. Status bar</label></div>
+
+          <div class="q"><p>16. Tab ribbon yang digunakan untuk menyisipkan gambar, tabel, dan nomor halaman adalah...</p>
+            <label class="opt"><input type="radio" name="a16" value="a"> a. Home</label>
+            <label class="opt"><input type="radio" name="a16" value="b"> b. Insert</label>
+            <label class="opt"><input type="radio" name="a16" value="c"> c. Design</label>
+            <label class="opt"><input type="radio" name="a16" value="d"> d. Layout</label></div>
+
+          <div class="q"><p>17. Tab ribbon yang digunakan untuk mengatur margin, orientasi, dan ukuran kertas adalah...</p>
+            <label class="opt"><input type="radio" name="a17" value="a"> a. Home</label>
+            <label class="opt"><input type="radio" name="a17" value="b"> b. Insert</label>
+            <label class="opt"><input type="radio" name="a17" value="c"> c. Design</label>
+            <label class="opt"><input type="radio" name="a17" value="d"> d. Layout</label></div>
+
+          <div class="q"><p>18. Fitur AutoSave di Word bekerja penuh ketika file disimpan di...</p>
+            <label class="opt"><input type="radio" name="a18" value="a"> a. Desktop</label>
+            <label class="opt"><input type="radio" name="a18" value="b"> b. OneDrive/SharePoint</label>
+            <label class="opt"><input type="radio" name="a18" value="c"> c. Flashdisk</label>
+            <label class="opt"><input type="radio" name="a18" value="d"> d. Folder Downloads</label></div>
+
+          <div class="q"><p>19. Untuk menyimpan salinan dokumen dengan nama/format berbeda, gunakan perintah...</p>
+            <label class="opt"><input type="radio" name="a19" value="a"> a. Save</label>
+            <label class="opt"><input type="radio" name="a19" value="b"> b. Save As</label>
+            <label class="opt"><input type="radio" name="a19" value="c"> c. Print</label>
+            <label class="opt"><input type="radio" name="a19" value="d"> d. Close</label></div>
+
+          <div class="q"><p>20. Surat Al-Qur'an yang berisi sumpah Allah demi pena ("Nun, demi kalam dan apa yang mereka tulis") adalah...</p>
+            <label class="opt"><input type="radio" name="a20" value="a"> a. QS. Al-Fatihah</label>
+            <label class="opt"><input type="radio" name="a20" value="b"> b. QS. Al-Qalam</label>
+            <label class="opt"><input type="radio" name="a20" value="c"> c. QS. Al-Ikhlas</label>
+            <label class="opt"><input type="radio" name="a20" value="d"> d. QS. An-Nas</label></div>
+        </fieldset>
+
+        <!-- ============ BAGIAN B: PILIHAN GANDA KOMPLEKS ============ -->
+        <fieldset>
+          <legend>☑️ Bagian B — Pilihan Ganda Kompleks (10 soal, skor 5/soal)</legend>
+          <p style="font-size:.88rem;color:var(--gray);margin-bottom:14px">Pilih <strong>SEMUA</strong> jawaban yang benar (boleh lebih dari satu). Semua pilihan harus tepat untuk mendapat skor penuh.</p>
+
+          <div class="q"><p>1. Manakah yang termasuk komponen <strong>hardware</strong> (perangkat keras)?</p>
+            <label class="opt"><input type="checkbox" name="b1" value="a"> a. Keyboard</label>
+            <label class="opt"><input type="checkbox" name="b1" value="b"> b. Microsoft Word</label>
+            <label class="opt"><input type="checkbox" name="b1" value="c"> c. Monitor</label>
+            <label class="opt"><input type="checkbox" name="b1" value="d"> d. Windows 11</label>
+            <label class="opt"><input type="checkbox" name="b1" value="e"> e. Mouse</label></div>
+
+          <div class="q"><p>2. Manakah yang termasuk <strong>software sistem</strong>?</p>
+            <label class="opt"><input type="checkbox" name="b2" value="a"> a. Windows 10</label>
+            <label class="opt"><input type="checkbox" name="b2" value="b"> b. Linux Ubuntu</label>
+            <label class="opt"><input type="checkbox" name="b2" value="c"> c. Microsoft Excel</label>
+            <label class="opt"><input type="checkbox" name="b2" value="d"> d. Android</label>
+            <label class="opt"><input type="checkbox" name="b2" value="e"> e. Adobe Photoshop</label></div>
+
+          <div class="q"><p>3. Manakah yang merupakan ciri komputer <strong>generasi I</strong>?</p>
+            <label class="opt"><input type="checkbox" name="b3" value="a"> a. Menggunakan tabung hampa</label>
+            <label class="opt"><input type="checkbox" name="b3" value="b"> b. Ukuran sangat besar</label>
+            <label class="opt"><input type="checkbox" name="b3" value="c"> c. Menggunakan transistor</label>
+            <label class="opt"><input type="checkbox" name="b3" value="d"> d. Boros energi dan cepat panas</label>
+            <label class="opt"><input type="checkbox" name="b3" value="e"> e. Menggunakan Integrated Circuit</label></div>
+
+          <div class="q"><p>4. Manakah yang termasuk contoh <strong>cyberbullying</strong>?</p>
+            <label class="opt"><input type="checkbox" name="b4" value="a"> a. Mengirim pesan ancaman berulang</label>
+            <label class="opt"><input type="checkbox" name="b4" value="b"> b. Menyebarkan foto memalukan teman</label>
+            <label class="opt"><input type="checkbox" name="b4" value="c"> c. Memberi komentar pujian di postingan</label>
+            <label class="opt"><input type="checkbox" name="b4" value="d"> d. Membuat akun palsu mengatasnamakan teman</label>
+            <label class="opt"><input type="checkbox" name="b4" value="e"> e. Mengucilkan teman dari grup kelas</label></div>
+
+          <div class="q"><p>5. Manakah yang merupakan <strong>praktik keamanan data</strong> yang baik?</p>
+            <label class="opt"><input type="checkbox" name="b5" value="a"> a. Menggunakan password minimal 12 karakter</label>
+            <label class="opt"><input type="checkbox" name="b5" value="b"> b. Mengaktifkan Two-Factor Authentication (2FA)</label>
+            <label class="opt"><input type="checkbox" name="b5" value="c"> c. Menggunakan password "123456" agar mudah diingat</label>
+            <label class="opt"><input type="checkbox" name="b5" value="d"> d. Melakukan backup data secara rutin</label>
+            <label class="opt"><input type="checkbox" name="b5" value="e"> e. Membuka attachment email dari pengirim tidak dikenal</label></div>
+
+          <div class="q"><p>6. Manakah yang termasuk <strong>shortcut keyboard</strong> yang benar di Microsoft Word?</p>
+            <label class="opt"><input type="checkbox" name="b6" value="a"> a. Ctrl+S = Save</label>
+            <label class="opt"><input type="checkbox" name="b6" value="b"> b. Ctrl+P = Print</label>
+            <label class="opt"><input type="checkbox" name="b6" value="c"> c. Ctrl+Z = Redo</label>
+            <label class="opt"><input type="checkbox" name="b6" value="d"> d. Ctrl+B = Bold</label>
+            <label class="opt"><input type="checkbox" name="b6" value="e"> e. Ctrl+A = Pilih semua</label></div>
+
+          <div class="q"><p>7. Manakah yang merupakan <strong>komponen jendela Microsoft Word</strong>?</p>
+            <label class="opt"><input type="checkbox" name="b7" value="a"> a. Title bar</label>
+            <label class="opt"><input type="checkbox" name="b7" value="b"> b. Ribbon</label>
+            <label class="opt"><input type="checkbox" name="b7" value="c"> c. Taskbar Windows</label>
+            <label class="opt"><input type="checkbox" name="b7" value="d"> d. Status bar</label>
+            <label class="opt"><input type="checkbox" name="b7" value="e"> e. Ruler</label></div>
+
+          <div class="q"><p>8. Manakah yang termasuk <strong>fitur tab Home</strong> di Microsoft Word?</p>
+            <label class="opt"><input type="checkbox" name="b8" value="a"> a. Bold, Italic, Underline</label>
+            <label class="opt"><input type="checkbox" name="b8" value="b"> b. Alignment (rata kiri/kanan/tengah)</label>
+            <label class="opt"><input type="checkbox" name="b8" value="c"> c. Insert Table</label>
+            <label class="opt"><input type="checkbox" name="b8" value="d"> d. Font size dan Font color</label>
+            <label class="opt"><input type="checkbox" name="b8" value="e"> e. Bullets and Numbering</label></div>
+
+          <div class="q"><p>9. Manakah yang dapat disisipkan melalui <strong>tab Insert</strong> di Word?</p>
+            <label class="opt"><input type="checkbox" name="b9" value="a"> a. Tabel</label>
+            <label class="opt"><input type="checkbox" name="b9" value="b"> b. Gambar</label>
+            <label class="opt"><input type="checkbox" name="b9" value="c"> c. Header &amp; Footer</label>
+            <label class="opt"><input type="checkbox" name="b9" value="d"> d. Page Color</label>
+            <label class="opt"><input type="checkbox" name="b9" value="e"> e. Nomor Halaman</label></div>
+
+          <div class="q"><p>10. Manakah yang termasuk pengaturan di <strong>tab Layout</strong>?</p>
+            <label class="opt"><input type="checkbox" name="b10" value="a"> a. Margin</label>
+            <label class="opt"><input type="checkbox" name="b10" value="b"> b. Orientation (Portrait/Landscape)</label>
+            <label class="opt"><input type="checkbox" name="b10" value="c"> c. Font style</label>
+            <label class="opt"><input type="checkbox" name="b10" value="d"> d. Size (ukuran kertas)</label>
+            <label class="opt"><input type="checkbox" name="b10" value="e"> e. Columns</label></div>
+        </fieldset>
+
+        <!-- ============ BAGIAN C: BENAR/SALAH ============ -->
+        <fieldset>
+          <legend>✅ Bagian C — Benar/Salah (5 soal, skor 10/soal)</legend>
+          <p style="font-size:.88rem;color:var(--gray);margin-bottom:14px">Pilih <strong>Benar</strong> jika pernyataan tepat, atau <strong>Salah</strong> jika pernyataan keliru.</p>
+
+          <div class="q"><p>1. Komputer generasi IV menggunakan teknologi mikroprosesor (VLSI) dan melahirkan era Personal Computer (PC).</p>
+            <label class="opt"><input type="radio" name="c1" value="benar"> Benar</label>
+            <label class="opt"><input type="radio" name="c1" value="salah"> Salah</label></div>
+
+          <div class="q"><p>2. AutoSave di Microsoft Word aktif secara otomatis untuk SEMUA file, baik yang disimpan di hardisk lokal maupun di OneDrive.</p>
+            <label class="opt"><input type="radio" name="c2" value="benar"> Benar</label>
+            <label class="opt"><input type="radio" name="c2" value="salah"> Salah</label></div>
+
+          <div class="q"><p>3. Dalam netiket, menulis pesan dengan HURUF KAPITAL SEMUA diartikan sebagai sopan santun dan formalitas.</p>
+            <label class="opt"><input type="radio" name="c3" value="benar"> Benar</label>
+            <label class="opt"><input type="radio" name="c3" value="salah"> Salah</label></div>
+
+          <div class="q"><p>4. Jari telunjuk kiri bertanggung jawab menekan tombol "F" dan beberapa tombol di sekitarnya (R, T, V, G, B, 4, 5).</p>
+            <label class="opt"><input type="radio" name="c4" value="benar"> Benar</label>
+            <label class="opt"><input type="radio" name="c4" value="salah"> Salah</label></div>
+
+          <div class="q"><p>5. Tab Design di Microsoft Word digunakan untuk mengatur margin, orientasi halaman, dan ukuran kertas.</p>
+            <label class="opt"><input type="radio" name="c5" value="benar"> Benar</label>
+            <label class="opt"><input type="radio" name="c5" value="salah"> Salah</label></div>
+        </fieldset>
+
+        <!-- ============ BAGIAN D: MENJODOHKAN ============ -->
+        <fieldset>
+          <legend>🔗 Bagian D — Menjodohkan (5 soal, skor 10/soal)</legend>
+          <p style="font-size:.88rem;color:var(--gray);margin-bottom:14px">Cocokkan setiap pernyataan di kiri dengan pilihan yang paling tepat di kanan. Setiap pilihan hanya digunakan <strong>satu kali</strong>.</p>
+
+          <div class="q">
+            <p><strong>Pernyataan:</strong></p>
+            <p style="font-weight:400">1. Ilmuwan Muslim yang namanya menjadi asal kata "algoritma"</p>
+            <p style="font-weight:400">2. Komputer elektronik pertama (1946) seberat 30 ton</p>
+            <p style="font-weight:400">3. Programmer pertama di dunia (menulis program untuk Analytical Engine)</p>
+            <p style="font-weight:400">4. Tokoh yang merumuskan Hukum Moore</p>
+            <p style="font-weight:400">5. Bapak internet &amp; open source Indonesia</p>
+            <p style="margin-top:14px"><strong>Pasangkan dengan:</strong></p>
+            <div class="grid2">
+              <div class="field"><label>1 →</label>
+                <select name="d1"><option value="">-- Pilih --</option><option value="A">A. Charles Babbage</option><option value="B">B. ENIAC</option><option value="C">C. Ada Lovelace</option><option value="D">D. Al-Khawarizmi</option><option value="E">E. Gordon Moore</option><option value="F">F. Onno W. Purbo</option><option value="G">G. Alan Turing</option></select></div>
+              <div class="field"><label>2 →</label>
+                <select name="d2"><option value="">-- Pilih --</option><option value="A">A. Charles Babbage</option><option value="B">B. ENIAC</option><option value="C">C. Ada Lovelace</option><option value="D">D. Al-Khawarizmi</option><option value="E">E. Gordon Moore</option><option value="F">F. Onno W. Purbo</option><option value="G">G. Alan Turing</option></select></div>
+              <div class="field"><label>3 →</label>
+                <select name="d3"><option value="">-- Pilih --</option><option value="A">A. Charles Babbage</option><option value="B">B. ENIAC</option><option value="C">C. Ada Lovelace</option><option value="D">D. Al-Khawarizmi</option><option value="E">E. Gordon Moore</option><option value="F">F. Onno W. Purbo</option><option value="G">G. Alan Turing</option></select></div>
+              <div class="field"><label>4 →</label>
+                <select name="d4"><option value="">-- Pilih --</option><option value="A">A. Charles Babbage</option><option value="B">B. ENIAC</option><option value="C">C. Ada Lovelace</option><option value="D">D. Al-Khawarizmi</option><option value="E">E. Gordon Moore</option><option value="F">F. Onno W. Purbo</option><option value="G">G. Alan Turing</option></select></div>
+              <div class="field"><label>5 →</label>
+                <select name="d5"><option value="">-- Pilih --</option><option value="A">A. Charles Babbage</option><option value="B">B. ENIAC</option><option value="C">C. Ada Lovelace</option><option value="D">D. Al-Khawarizmi</option><option value="E">E. Gordon Moore</option><option value="F">F. Onno W. Purbo</option><option value="G">G. Alan Turing</option></select></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- HASIL -->
+        <div class="hasil" id="hasil">
+          <p style="color:#cbd5e1;margin:0">📊 Hasil Ujian Tengah Semester</p>
+          <div class="num" id="hasilNum">0</div>
+          <div class="detail" id="hasilDetail">Skor Akhir (skala 100)</div>
+          <div class="rincian">
+            <div><strong id="rPG">0</strong><span>Bagian A: PG</span></div>
+            <div><strong id="rPGK">0</strong><span>Bagian B: PG Kompleks</span></div>
+            <div><strong id="rBS">0</strong><span>Bagian C: Benar/Salah</span></div>
+            <div><strong id="rJODOH">0</strong><span>Bagian D: Menjodohkan</span></div>
+          </div>
+          <div class="status" id="hasilStatus"></div>
+        </div>
+
+        <div class="aksi">
+          <button type="button" class="btn btn-accent" onclick="kirimJawaban()">✉️ KIRIM JAWABAN &amp; LIHAT HASIL</button>
+          <button type="button" class="btn btn-primary" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-dark" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-outline" onclick="emailGuru()">✉️ KIRIM EMAIL GURU</button>
+          <button type="button" class="btn btn-outline" style="border-color:var(--red);color:var(--red)" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+
+        <div class="info-guru">
+          Jawaban terkirim ke <strong>rifaaderahmah3@gmail.com</strong> (Rifa Ade Rahmah — Pondok Pesantren ABI Center) dalam format email rapi via formSubmit.co. Semua soal objektif — tidak ada essay.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Rifa Ade Rahmah — Pondok Pesantren ABI Center | <a href="index.html">Kembali ke Beranda</a></p>
+  <p style="font-style:italic;color:#cbd5e1">"Ilmu adalah cahaya, dan teknologi adalah sayap."</p>
+</footer>
+
+<script>
+/* ============ KONFIGURASI ============ */
+const EMAIL_GURU = "rifaaderahmah3@gmail.com";
+
+// Kunci Jawaban Bagian A (PG)
+const KUNCI_A = {
+  a1:"b", a2:"a", a3:"c", a4:"c", a5:"b", a6:"c", a7:"b", a8:"c", a9:"b", a10:"b",
+  a11:"b", a12:"b", a13:"c", a14:"b", a15:"a", a16:"b", a17:"d", a18:"b", a19:"b", a20:"b"
+};
+const SOAL_A = [
+ ["a1","Perangkat lunak pengelola hardware & dasar aplikasi lain..."],
+ ["a2","Komputer pemroses data kontinyu..."],
+ ["a3","Ilmuwan Muslim asal kata 'algoritma'..."],
+ ["a4","Ciri komputer generasi III..."],
+ ["a5","Hukum Moore menyatakan..."],
+ ["a6","Prinsip Islam 'cek-ricek sebelum bertindak'..."],
+ ["a7","Ancaman siber dengan email/pesan palsu..."],
+ ["a8","Hak hukum melindungi karya cipta..."],
+ ["a9","Posisi dasar jari mengetik 10 jari..."],
+ ["a10","Tombol dengan tonjolan kecil untuk telunjuk..."],
+ ["a11","Satuan kecepatan mengetik..."],
+ ["a12","Microsoft Word termasuk kategori..."],
+ ["a13","Ekstensi file default Word sejak 2007..."],
+ ["a14","Shortcut menyimpan dokumen..."],
+ ["a15","Kumpulan tombol perintah dalam tab-tab..."],
+ ["a16","Tab untuk menyisipkan gambar, tabel..."],
+ ["a17","Tab untuk margin, orientasi, ukuran kertas..."],
+ ["a18","AutoSave bekerja penuh ketika file di..."],
+ ["a19","Menyimpan salinan dengan nama/format berbeda..."],
+ ["a20","Surat Al-Qur'an berisi sumpah demi pena..."]
+];
+
+// Kunci Jawaban Bagian B (PG Kompleks) - array
+const KUNCI_B = {
+  b1:["a","c","e"],
+  b2:["a","b","d"],
+  b3:["a","b","d"],
+  b4:["a","b","d","e"],
+  b5:["a","b","d"],
+  b6:["a","b","d","e"],
+  b7:["a","b","d","e"],
+  b8:["a","b","d","e"],
+  b9:["a","b","c","e"],
+  b10:["a","b","d","e"]
+};
+const SOAL_B = [
+ ["b1","Komponen hardware..."],
+ ["b2","Software sistem..."],
+ ["b3","Ciri komputer generasi I..."],
+ ["b4","Contoh cyberbullying..."],
+ ["b5","Praktik keamanan data yang baik..."],
+ ["b6","Shortcut keyboard yang benar..."],
+ ["b7","Komponen jendela Word..."],
+ ["b8","Fitur tab Home..."],
+ ["b9","Dapat disisipkan via tab Insert..."],
+ ["b10","Pengaturan di tab Layout..."]
+];
+
+// Kunci Jawaban Bagian C (Benar/Salah)
+const KUNCI_C = {c1:"benar", c2:"salah", c3:"salah", c4:"benar", c5:"salah"};
+const SOAL_C = [
+ ["c1","Komputer generasi IV menggunakan mikroprosesor & melahirkan PC..."],
+ ["c2","AutoSave aktif untuk SEMUA file (lokal & OneDrive)..."],
+ ["c3","HURUF KAPITAL SEMUA = sopan santun..."],
+ ["c4","Jari telunjuk kiri menekan F dan sekitarnya..."],
+ ["c5","Tab Design untuk margin, orientasi, ukuran kertas..."]
+];
+
+// Kunci Jawaban Bagian D (Menjodohkan)
+const KUNCI_D = {d1:"D", d2:"B", d3:"C", d4:"E", d5:"F"};
+const SOAL_D = [
+ ["d1","Ilmuwan Muslim asal kata 'algoritma'"],
+ ["d2","Komputer elektronik pertama 1946 seberat 30 ton"],
+ ["d3","Programmer pertama di dunia"],
+ ["d4","Tokoh perumus Hukum Moore"],
+ ["d5","Bapak internet & open source Indonesia"]
+];
+const OPSI_D = {A:"Charles Babbage", B:"ENIAC", C:"Ada Lovelace", D:"Al-Khawarizmi", E:"Gordon Moore", F:"Onno W. Purbo", G:"Alan Turing"};
+
+/* ============ UTILITAS ============ */
+function val(id){const el=document.getElementById(id);return el?el.value.trim():"";}
+function radioVal(name){const el=document.querySelector(`input[name="${name}"]:checked`);return el?el.value:"";}
+function checkboxVals(name){
+  const els=document.querySelectorAll(`input[name="${name}"]:checked`);
+  return Array.from(els).map(e=>e.value).sort();
+}
+function tampilPeringatan(pesan){
+  const p=document.getElementById("peringatan");
+  p.innerHTML=pesan;p.style.display="block";
+  p.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function sembunyikanPeringatan(){document.getElementById("peringatan").style.display="none";}
+
+function validasi(){
+  const err=[];
+  if(!val("nama"))err.push("Nama Lengkap wajib diisi");
+  if(!val("nim"))err.push("NIS/NISN wajib diisi");
+  if(!val("kelas"))err.push("Kelas wajib diisi");
+  if(!val("sem"))err.push("Semester wajib dipilih");
+  if(!val("tanggal"))err.push("Tanggal Ujian wajib diisi");
+
+  // Bagian A
+  let aKosong=0;
+  for(let i=1;i<=20;i++){if(!radioVal("a"+i))aKosong++;}
+  if(aKosong)err.push(`Bagian A: masih ada ${aKosong} soal PG yang belum dijawab`);
+
+  // Bagian B
+  let bKosong=0;
+  for(let i=1;i<=10;i++){if(checkboxVals("b"+i).length===0)bKosong++;}
+  if(bKosong)err.push(`Bagian B: masih ada ${bKosong} soal PG Kompleks yang belum dijawab`);
+
+  // Bagian C
+  let cKosong=0;
+  for(let i=1;i<=5;i++){if(!radioVal("c"+i))cKosong++;}
+  if(cKosong)err.push(`Bagian C: masih ada ${cKosong} soal Benar/Salah yang belum dijawab`);
+
+  // Bagian D
+  let dKosong=0;
+  for(let i=1;i<=5;i++){if(!val("d"+i))dKosong++;}
+  if(dKosong)err.push(`Bagian D: masih ada ${dKosong} soal Menjodohkan yang belum dijawab`);
+
+  if(err.length){
+    tampilPeringatan("⚠️ Mohon lengkapi SEMUA data dan SEMUA jawaban!<br>"+err.map(e=>"• "+e).join("<br>"));
+    return false;
+  }
+  sembunyikanPeringatan();return true;
+}
+
+/* ============ HITUNG SKOR ============ */
+function hitungSkorA(){
+  let skor=0;const detail=[];
+  for(let i=1;i<=20;i++){
+    const nama="a"+i,jwb=radioVal(nama),benar=KUNCI_A[nama];
+    const poin=5;
+    if(jwb===benar)skor+=poin;
+    detail.push({no:i,soal:SOAL_A[i-1][1],jwb:jwb||"—",benar:benar,skor:jwb===benar?poin:0});
+  }
+  return {skor,detail};
+}
+
+function hitungSkorB(){
+  let skor=0;const detail=[];
+  for(let i=1;i<=10;i++){
+    const nama="b"+i,jwb=checkboxVals(nama),benar=KUNCI_B[nama];
+    const sama=JSON.stringify(jwb)===JSON.stringify(benar);
+    const poin=5;
+    if(sama)skor+=poin;
+    detail.push({no:i,soal:SOAL_B[i-1][1],jwb:jwb.length?jwb.join(", "):"—",benar:benar.join(", "),skor:sama?poin:0});
+  }
+  return {skor,detail};
+}
+
+function hitungSkorC(){
+  let skor=0;const detail=[];
+  for(let i=1;i<=5;i++){
+    const nama="c"+i,jwb=radioVal(nama),benar=KUNCI_C[nama];
+    const poin=10;
+    if(jwb===benar)skor+=poin;
+    detail.push({no:i,soal:SOAL_C[i-1][1],jwb:jwb||"—",benar:benar,skor:jwb===benar?poin:0});
+  }
+  return {skor,detail};
+}
+
+function hitungSkorD(){
+  let skor=0;const detail=[];
+  for(let i=1;i<=5;i++){
+    const nama="d"+i,jwb=val(nama),benar=KUNCI_D[nama];
+    const poin=10;
+    if(jwb===benar)skor+=poin;
+    detail.push({no:i,soal:SOAL_D[i-1][1],jwb:jwb?jwb+" ("+OPSI_D[jwb]+")":"—",benar:benar+" ("+OPSI_D[benar]+")",skor:jwb===benar?poin:0});
+  }
+  return {skor,detail};
+}
+
+function tampilkanHasil(skorAkhir,skorA,skorB,skorC,skorD){
+  const h=document.getElementById("hasil");
+  h.style.display="block";
+  document.getElementById("hasilNum").textContent=skorAkhir;
+  document.getElementById("hasilDetail").textContent="Skor Akhir (rata-rata 4 bagian, skala 100)";
+  document.getElementById("rPG").textContent=skorA;
+  document.getElementById("rPGK").textContent=skorB;
+  document.getElementById("rBS").textContent=skorC;
+  document.getElementById("rJODOH").textContent=skorD;
+  document.getElementById("hasilStatus").textContent="";
+  h.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ============ AKSI UTAMA ============ */
+function kirimJawaban(){
+  if(!validasi())return;
+  const {skor:skorA}=hitungSkorA();
+  const {skor:skorB}=hitungSkorB();
+  const {skor:skorC}=hitungSkorC();
+  const {skor:skorD}=hitungSkorD();
+  const skorAkhir=Math.round((skorA+skorB+skorC+skorD)/4);
+
+  document.getElementById("skorPG").value=skorA+" / 100";
+  document.getElementById("skorPGK").value=skorB+" / 100";
+  document.getElementById("skorBS").value=skorC+" / 50";
+  document.getElementById("skorJodoh").value=skorD+" / 50";
+  document.getElementById("skorAkhir").value=skorAkhir+" / 100";
+
+  tampilkanHasil(skorAkhir,skorA,skorB,skorC,skorD);
+
+  const btn=event.target;btn.disabled=true;btn.textContent="⏳ Mengirim...";
+  const form=document.getElementById("ujianForm");
+  fetch("https://formsubmit.co/ajax/"+EMAIL_GURU,{
+    method:"POST",body:new FormData(form)
+  }).then(r=>r.json()).then(()=>{
+    document.getElementById("hasilStatus").textContent="✅ Jawaban berhasil dikirim ke email guru. Terima kasih!";
+    btn.textContent="✅ TERKIRIM";
+  }).catch(()=>{
+    document.getElementById("hasilStatus").textContent="⚠️ Kirim via AJAX gagal, beralih ke form email...";
+    form.submit();
+  });
+}
+
+function unduhPDF(){
+  if(!validasi())return;
+  const {skor:skorA,detail:detA}=hitungSkorA();
+  const {skor:skorB,detail:detB}=hitungSkorB();
+  const {skor:skorC,detail:detC}=hitungSkorC();
+  const {skor:skorD,detail:detD}=hitungSkorD();
+  const skorAkhir=Math.round((skorA+skorB+skorC+skorD)/4);
+  tampilkanHasil(skorAkhir,skorA,skorB,skorC,skorD);
+
+  const rowsA=detA.map(d=>`<tr><td>${d.no}</td><td>${d.soal}</td><td>${d.jwb}</td><td>${d.benar}</td><td>${d.skor}/5</td></tr>`).join("");
+  const rowsB=detB.map(d=>`<tr><td>${d.no}</td><td>${d.soal}</td><td>${d.jwb}</td><td>${d.benar}</td><td>${d.skor}/5</td></tr>`).join("");
+  const rowsC=detC.map(d=>`<tr><td>${d.no}</td><td>${d.soal}</td><td>${d.jwb}</td><td>${d.benar}</td><td>${d.skor}/10</td></tr>`).join("");
+  const rowsD=detD.map(d=>`<tr><td>${d.no}</td><td>${d.soal}</td><td>${d.jwb}</td><td>${d.benar}</td><td>${d.skor}/10</td></tr>`).join("");
+
+  const html=`<html><head><meta charset="utf-8"><title>UTS Semester 1 - ${val("nama")}</title>
+  <style>body{font-family:Georgia,serif;padding:30px;color:#111}h1{font-size:17px}h2{font-size:14px;margin-top:18px}table{width:100%;border-collapse:collapse;font-size:11px;margin:10px 0}th,td{border:1px solid #999;padding:5px;text-align:left}.skor{font-size:15px;font-weight:bold;color:#0f766e}.rincian{display:flex;gap:10px;margin:10px 0}.rincian div{border:1px solid #999;padding:6px;flex:1;text-align:center}</style>
+  </head><body>
+  <h1>UJIAN TENGAH SEMESTER 1 — INFORMATIKA KELAS X<br><small>Pertemuan 1 s.d. 7 | Rifa Ade Rahmah | Pondok Pesantren ABI Center</small></h1>
+  <p>Nama: <b>${val("nama")}</b> | NIS: ${val("nim")} | Kelas: ${val("kelas")} | Semester: ${val("sem")} | Tanggal: ${val("tanggal")}</p>
+  <div class="rincian">
+    <div><b>Bagian A (PG)</b><br>${skorA}/100</div>
+    <div><b>Bagian B (PG Kompleks)</b><br>${skorB}/100</div>
+    <div><b>Bagian C (Benar/Salah)</b><br>${skorC}/50</div>
+    <div><b>Bagian D (Menjodohkan)</b><br>${skorD}/50</div>
+  </div>
+  <p class="skor">SKOR AKHIR: ${skorAkhir} / 100</p>
+  <h2>Bagian A — Pilihan Ganda (20 soal)</h2>
+  <table><tr><th>No</th><th>Soal</th><th>Jawaban</th><th>Kunci</th><th>Skor</th></tr>${rowsA}</table>
+  <h2>Bagian B — Pilihan Ganda Kompleks (10 soal)</h2>
+  <table><tr><th>No</th><th>Soal</th><th>Jawaban</th><th>Kunci</th><th>Skor</th></tr>${rowsB}</table>
+  <h2>Bagian C — Benar/Salah (5 soal)</h2>
+  <table><tr><th>No</th><th>Soal</th><th>Jawaban</th><th>Kunci</th><th>Skor</th></tr>${rowsC}</table>
+  <h2>Bagian D — Menjodohkan (5 soal)</h2>
+  <table><tr><th>No</th><th>Pernyataan</th><th>Jawaban</th><th>Kunci</th><th>Skor</th></tr>${rowsD}</table>
+  <script>window.onload=function(){window.print();}<\/script>
+  </body></html>`;
+  const w=window.open("","_blank");w.document.write(html);w.document.close();
+}
+
+function unduhSkor(){
+  if(!validasi())return;
+  const {skor:skorA,detail:detA}=hitungSkorA();
+  const {skor:skorB,detail:detB}=hitungSkorB();
+  const {skor:skorC,detail:detC}=hitungSkorC();
+  const {skor:skorD,detail:detD}=hitungSkorD();
+  const skorAkhir=Math.round((skorA+skorB+skorC+skorD)/4);
+
+  const barisA=detA.map(d=>`${d.no}. ${d.jwb} | Kunci: ${d.benar} | ${d.skor}/5`).join("\n");
+  const barisB=detB.map(d=>`${d.no}. ${d.jwb} | Kunci: ${d.benar} | ${d.skor}/5`).join("\n");
+  const barisC=detC.map(d=>`${d.no}. ${d.jwb} | Kunci: ${d.benar} | ${d.skor}/10`).join("\n");
+  const barisD=detD.map(d=>`${d.no}. ${d.jwb} | Kunci: ${d.benar} | ${d.skor}/10`).join("\n");
+
+  const teks=`HASIL UJIAN TENGAH SEMESTER 1 — INFORMATIKA KELAS X
+(Pertemuan 1 s.d. 7)
+Rifa Ade Rahmah — Pondok Pesantren ABI Center
+=====================================================
+Nama    : ${val("nama")}
+NIS     : ${val("nim")}
+Kelas   : ${val("kelas")}
+Semester: ${val("sem")}
+Tanggal : ${val("tanggal")}
+-----------------------------------------------------
+BAGIAN A — PILIHAN GANDA (20 soal × 5 poin = 100)
+Skor: ${skorA}/100
+${barisA}
+-----------------------------------------------------
+BAGIAN B — PILIHAN GANDA KOMPLEKS (10 soal × 5 poin = 100)
+Skor: ${skorB}/100
+${barisB}
+-----------------------------------------------------
+BAGIAN C — BENAR/SALAH (5 soal × 10 poin = 50)
+Skor: ${skorC}/50
+${barisC}
+-----------------------------------------------------
+BAGIAN D — MENJODOHKAN (5 soal × 10 poin = 50)
+Skor: ${skorD}/50
+${barisD}
+=====================================================
+SKOR AKHIR (rata-rata 4 bagian): ${skorAkhir} / 100
+=====================================================`;
+
+  const blob=new Blob([teks],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="Skor_UTS_Sem1_"+(val("nama").replace(/\s+/g,"_")||"peserta")+".txt";
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+function emailGuru(){
+  if(!validasi())return;
+  const {skor:skorA}=hitungSkorA();
+  const {skor:skorB}=hitungSkorB();
+  const {skor:skorC}=hitungSkorC();
+  const {skor:skorD}=hitungSkorD();
+  const skorAkhir=Math.round((skorA+skorB+skorC+skorD)/4);
+  const subjek=encodeURIComponent("Hasil UTS Semester 1 - "+val("nama")+" ("+val("kelas")+")");
+  const isi=encodeURIComponent("Nama: "+val("nama")+"\nNIS: "+val("nim")+"\nKelas: "+val("kelas")+"\nSemester: "+val("sem")+"\nTanggal: "+val("tanggal")+"\n\nSkor Bagian A (PG): "+skorA+"/100\nSkor Bagian B (PG Kompleks): "+skorB+"/100\nSkor Bagian C (Benar/Salah): "+skorC+"/50\nSkor Bagian D (Menjodohkan): "+skorD+"/50\n\nSKOR AKHIR: "+skorAkhir+"/100\n\n(Jawaban lengkap terkirim otomatis via tombol KIRIM JAWABAN)");
+  window.open("mailto:"+EMAIL_GURU+"?subject="+subjek+"&body="+isi,"_blank");
+}
+
+function mulaiUlang(){
+  if(!confirm("Yakin ingin mengosongkan SEMUA jawaban dan memulai ulang?"))return;
+  document.getElementById("ujianForm").reset();
+  document.getElementById("hasil").style.display="none";
+  sembunyikanPeringatan();
+  window.scrollTo({top:document.getElementById("ujian").offsetTop-70,behavior:"smooth"});
+}
+
+/* Isi tanggal otomatis */
+document.addEventListener("DOMContentLoaded",()=>{
+  const t=document.getElementById("tanggal");
+  if(t&&!t.value)t.value=new Date().toISOString().slice(0,10);
+});
+</script>
+</body>
+</html>
